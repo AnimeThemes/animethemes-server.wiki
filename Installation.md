@@ -59,11 +59,13 @@ DB_PASSWORD=
 
 Also in your `.env` file, configure the following for object storage if you have access.
 
+```
 AWS_ACCESS_KEY_ID=<Your Access Key Here>
 AWS_SECRET_ACCESS_KEY=<Your Secret Key Here>
 AWS_DEFAULT_REGION=<Region>
 AWS_ENDPOINT=<Endpoint>
 AWS_BUCKET=<Bucket>
+```
 
 Also in your `.env` file, specify the environment as local.
 
