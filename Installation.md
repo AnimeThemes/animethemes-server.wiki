@@ -192,24 +192,7 @@ Run the following commands to set up search indexing with elastic:
 
 ```sh
 # Create search indices
-php artisan elastic:create-index "App\ScoutElastic\AnimeIndexConfigurator"
-php artisan elastic:create-index "App\ScoutElastic\ArtistIndexConfigurator"
-php artisan elastic:create-index "App\ScoutElastic\EntryIndexConfigurator"
-php artisan elastic:create-index "App\ScoutElastic\SeriesIndexConfigurator"
-php artisan elastic:create-index "App\ScoutElastic\SongIndexConfigurator"
-php artisan elastic:create-index "App\ScoutElastic\SynonymIndexConfigurator"
-php artisan elastic:create-index "App\ScoutElastic\ThemeIndexConfigurator"
-php artisan elastic:create-index "App\ScoutElastic\VideoIndexConfigurator"
-
-# Update Mappings
-php artisan elastic:update-mapping "App\Models\Anime"
-php artisan elastic:update-mapping "App\Models\Artist"
-php artisan elastic:update-mapping "App\Models\Entry"
-php artisan elastic:update-mapping "App\Models\Series"
-php artisan elastic:update-mapping "App\Models\Song"
-php artisan elastic:update-mapping "App\Models\Synonym"
-php artisan elastic:update-mapping "App\Models\Theme"
-php artisan elastic:update-mapping "App\Models\Video"
+php artisan elastic:migrate
 
 # Import Models
 php artisan scout:import "App\Models\Anime"
