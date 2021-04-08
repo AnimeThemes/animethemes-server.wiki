@@ -1,3 +1,4 @@
 - [Home](/AnimeThemes/animethemes-server/wiki)
 - [Installation](/AnimeThemes/animethemes-server/wiki/Installation)
+  - [Server Setup](/AnimeThemes/animethemes-server/wiki/Server-Setup)
   - [Database Setup](/AnimeThemes/animethemes-server/wiki/Database-Setup)
