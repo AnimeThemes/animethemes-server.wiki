@@ -22,7 +22,7 @@ This guide exists to help developers set up a local instance of AnimeThemes.
 [Nginx](https://www.nginx.com/resources/wiki/start/topics/tutorials/install/)
 * PHP 8.0
 * An RDBMS such as MySQL, PostgreSQL or SQLite
-* [composer](https://getcomposer.org/download/) for Laravel vendor dependencies
+* [composer](https://getcomposer.org/download/) for vendor dependencies
 * [Node.js and NPM](https://nodejs.org/en/download/) for compiling assets
 
 A LAMP stack, such as [XAMPP](https://www.apachefriends.org/download.html), can
@@ -45,75 +45,11 @@ Copy the contents of the `.env.example` file to a new file `.env`.
 
 ### Web Server
 
-#### Apache
-
-To customize your VirtualHost in Apache, replace the blocks in the
-`httpd-vhosts.conf` file located in Apache's configuration directory.
-
-For XAMPP, this file is located at
-`<XAMPP Installation Directory>/apache/conf/extra/httpd-vhosts.conf`.
-
-```apache
-<VirtualHost *:80>
-    DocumentRoot "/path/to/htdocs"
-    ServerName localhost
-</VirtualHost>
-
-<VirtualHost *:80>
-    DocumentRoot "/path/to/htdocs/animethemes-server/public"
-    ServerName animethemes.local
-</VirtualHost>
-```
-
-#### Nginx
-
-Install `php-fpm` and create a `server` block in your Nginx config with the
-desired hostname in the `server_name` directive like the following example:
-
-```nginx
-server {
-    listen 80;
-    listen [::]:80;
-
-    server_name animethemes.local;
-
-    root /var/www/animethemes-server/public;
-    index index.php index.html index.htm;
-
-    location / {
-        try_files $uri $uri/ /index.php?$query_string;
-    }
-
-    location ~ \.php$ {
-        include snippets/fastcgi-php.conf;
-        fastcgi_pass unix:/run/php/php8.0-fpm.sock;
-    }
-
-    location ~ /\.ht {
-        deny all;
-    }
-}
-```
+Next, we will configure our web server [here](/AnimeThemes/animethemes-server/wiki/Server-Setup) to serve the application.
 
 ### Database
 
-Create the database for your development environment.
-
-Start MySQL and visit `localhost/phpmyadmin` (or wherever phpMyAdmin is
-installed) to create the database `animethemes`. If you don't have phpMyAdmin
-installed or choose not to install it, you could also use the `mysql` command
-to directly create the database.
-
-In your `.env` file, configure the following for your local database access:
-
-```sh
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=animethemes
-DB_USERNAME=root
-DB_PASSWORD=
-```
+Next, we will create the database for our development environment. Follow the configuration guide [here](/AnimeThemes/animethemes-server/wiki/Database-Setup) to define the database connection.
 
 ## Configuration
 
