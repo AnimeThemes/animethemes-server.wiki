@@ -20,13 +20,10 @@ This guide exists to help developers set up a local instance of AnimeThemes.
 
 * A webserver such as [Apache](https://httpd.apache.org/download.cgi) or
 [Nginx](https://www.nginx.com/resources/wiki/start/topics/tutorials/install/)
-* PHP 8.0 or higher and MySQL
+* PHP 8.0
+* An RDBMS such as MySQL, PostgreSQL or SQLite
 * [composer](https://getcomposer.org/download/) for Laravel vendor dependencies
-* [Node.js and NPM](https://nodejs.org/en/download/) for Laravel Mix which
-provides a fluent API for defining Webpack build steps for Laravel applications
-using common CSS and Javascript pre-processors
-* [Elasticsearch](https://www.elastic.co/downloads/elasticsearch?latest) driver
-for Laravel Scout to provide full-text search to Elequent models
+* [Node.js and NPM](https://nodejs.org/en/download/) for compiling assets
 
 A LAMP stack, such as [XAMPP](https://www.apachefriends.org/download.html), can
 also be used to set up Apache, MySQL, and PHP.
