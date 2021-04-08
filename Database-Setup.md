@@ -4,7 +4,7 @@ information.
 
 ---
 
-Here we will create the database for our development environment. We will assume that have installed our RDBMS of choice.
+Here we will create the database for our development environment. We will assume that we have installed our RDBMS of choice.
 
 - [MySQL](#mysql)
 - [PostgreSQL](#postgresql)
