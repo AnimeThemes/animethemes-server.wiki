@@ -7,7 +7,139 @@ information.
 Here we will configure the application for our development environment.
 
 - [Application](#application)
+- [Auditing](#auditing)
+- [Broadcasting](#broadcasting)
+- [Cache](#cache)
+- [Database](#database)
+- [Enlightn](#enlightn)
+- [Filesystems](#filesystems)
+- [Horizon](#horizon)
+- [Jetstream](#jetstream)
+- [Logging](#logging)
+- [Mail](#mail)
+- [Nova](#nova)
+- [Queue](#queue)
 
 ## Application
 
 These properties define basic attributes of the application. They are enumerated [here](/AnimeThemes/animethemes-server/wiki/Application-Configuration).
+
+**File:** `config/app.php`
+
+## Auditing
+
+Audits are the records of changes made to models. Audit logs are viewable from the admin panel for users with the Administrator role in the `NOVA_TEAM_ID` team.
+
+By default, this feature is enabled through the `AUDITING_ENABLED` property. It can be disabled by setting this property to `false`.
+
+**File:** `config/audit.php`
+
+## Broadcasting
+
+These properties define the behavior of event broadcasting in the application. At the time of this writing, the application does not make use of event broadcasting, so these properties will not have an effect on behavior.
+
+**File:** `config/broadcasting.php`
+
+## Cache
+
+These properties define the driver-based cache store used by the application. No action is needed for the default `file` cache store. For instructions on how to set up other driver, use \[this]() guide.
+
+**File:** `config/cache.php`
+
+## Database
+
+These properties define the database connection used by the application. The setup guide can be found [here](/AnimeThemes/animethemes-server/wiki/Database-Setup).
+
+We may want to make use of a Redis database for performing functions such as cache storing and rate limiting. Follow \[this]() guide to set up Redis.
+
+**File:** `config/database.php`
+
+## Enlightn
+
+Enlightn scans the application to provide actionable recommendations on improving its performance & security. There are some analyzers that are meant to be run for specific environments. There is a `ENLIGHTN_SKIP_ENVIRONMENT_SPECIFIC` property to specify whether we should skip environment specific analyzers if the environment does not match. This is set to `false` by default.
+
+**File:** `config/enlightn.php`
+
+## Filesystems
+
+These properties define "disks" that represent a particular storage driver and storage location. They are enumerated \[here](), including setup instructions for `videos` and `images` disks if we want to utilize them.
+
+**File:** `config/filesystems.php`
+
+## Hashing
+
+These properties define the behavior for the driver used to hash passwords. The property `BCRYPT_ROUNDS` defines the amount of time it takes to hash a given password. By default, this is set to `10`.
+
+**File:** `config/hashing.php`
+
+## Horizon
+
+Horizon provides a dashboard and code-driven configuration for our Redis queues. Horizon allows us to easily monitor key metrics of our queue system such as job throughput, runtime, and job failures. In our application, we authorize access to horizon through a team identified by the `HORIZON_TEAM_ID` property.
+
+**Remark:** Horizon is dependent on Redis and PHP extensions `pcntl` and `posix` which are not ported to Windows. A linux environment and Redis are required configurations for utilization. Horizon can still be accessed if not properly configured. The application will still function without Horizon being properly configured. In fact, composer is configured to ignore the platform requirements that Horizon needs.
+
+**File:** `config/horizon.php`
+
+## Jetstream
+
+Jetstream is an application starter kit for Laravel that provides the implementation login, registration, email verification, two-factor authentication, session management, API via Laravel Sanctum, and optional team management features.
+
+By default, Jetstream creates a personal team for each user and allows every user to create new teams. In our application, we disable personal teams and only allow the user identified by the `TEAM_CREATOR_ID` property to create teams. We must specify this property before we can create teams.
+
+**File:** `config/jetstream.php`
+
+## Logging
+
+These properties define the service that logs application messages.
+
+`LOG_CHANNEL` defines the default log channel that gets used when writing messages to the logs. By dfeault, we set our logging to the `daily` channel so that the logfile is rotated every day. The available driver list can be found [here](https://laravel.com/docs/8.x/logging#available-channel-drivers).
+
+`LOG_LEVEL` determines the minimum "level" a message must be in order to be logged by the channel. By default, we set our level to `debug` so that we can see all messages. Monolog, which powers Laravel's logging services, offers all of the log levels defined in the RFC 5424 specification: emergency, alert, critical, error, warning, notice, info, and debug.
+
+**File:** `config/logging.php`
+
+## Mail
+
+These properties define the email services that our application uses.
+
+By default, the `MAIL_MAILER` is set to `log` so that mailables are written to our log file. This way, we can inspect and respond to emails without needing to configure a external service. Additionally, we can inspect mailables in Telescope if we don't want to dig in the log file.
+
+Configuration for other drivers are detailed [here](https://laravel.com/docs/8.x/mail#driver-prerequisites).
+
+**File:** `config/mail.php`
+
+## Nova
+
+Nova is a code-driven administration panel that allows us to manage our repository.
+
+`NOVA_DOMAIN_NAME` is the "domain name" associated with the application. This can be used to prevent Nova's internal routes from being registered on subdomains which do not need access to your admin application. We do not make use of subdomains in our application so we can leave this as `null`.
+
+`NOVA_GUARD` defines the authentication guard that will be used to protect Nova routes. We can leave this as `null` to use the default auth guard.
+
+`NOVA_PASSWORDS` defines the password broker that will be used when passwords are reset. We can leave this as `null` to use the default broker.
+
+`NOVA_TEAM_ID` defines the team that we authorize access to nova through. By default, this gate is bypassed on local environments, so if we need quick access to nova for our development needs, we can leave this as `null`.
+
+**File:** `config/nova.php`
+
+## Queue
+
+These properties configure the service that process dispatched background tasks.
+
+By default, we set the property `QUEUE_CONNECTION` to `sync` so that tasks are processed synchronously without the need to configure an external service.
+
+Follow \[this]() guide to configure other queue drivers.
+
+**File:** `config/queue.php`
+
+## Scout
+
+Scout provides a simple, driver based solution for adding full-text search to our Eloquent models. Using model observers, Scout will automatically keep search indexes in sync with our Eloquent records.
+
+By default, we set the property `SCOUT_DRIVER` to `null` to disabled scout.
+
+Follow \[this]() guide to enable scout and configure supported drivers.
+
+**File:** `config/scout.php`
+
+## Secure headers
