@@ -57,7 +57,21 @@ These properties define the driver-based cache store used by the application. No
 
 These properties define the database connection used by the application. The setup guide can be found [here](/AnimeThemes/animethemes-server/wiki/Database-Setup).
 
-We may want to make use of a Redis database for performing functions such as cache storing and rate limiting. Follow \[this]() guide to set up Redis.
+We may want to make use of a Redis database for performing functions such as cache storing and rate limiting. Follow [this](https://laravel.com/docs/8.x/redis#configuration) guide to set up Redis.
+
+`REDIS_CLIENT` defines the client that the application uses to interface with Redis. We recommend using `predis` for development environments and `phpredis` for staging and production environments.
+
+`REDIS_CLUSTER` defines the name of the cluster we are using if configured. We do not configure clusters at this time, so this can be left to the default value `redis`.
+
+`REDIS_URL` can be used to identify the name, host and port all-in-one. By default, we do not use this option and leave it as `null`.
+
+`REDIS_HOST` defines the host of our Redis database. By default, we assume that Redis is running on the same machine.
+
+`REDIS_PASSWORD` defines the password of our Redis database. By default, we do not assume that a password has been set. Please ensure that you set this value if you define a password for your database.
+
+`REDIS_PORT` defines the port that the database runs on. By default, this port is `6379`.
+
+`REDIS_SCHEME` defines the URI used for the database connection. By default, we use the `tcp` scheme. We may optimize our connection in Linux environments if the database is running on the same machine by using [sockets](https://www.laravel-enlightn.com/docs/performance/redis-single-server-analyzer.html), in which case this property should be set to `unix` and the client property should be set to `phpredis`.
 
 **File:** `config/database.php`
 
