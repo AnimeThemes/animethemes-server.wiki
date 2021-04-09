@@ -7,6 +7,7 @@ information.
 This page exists to help developers perform additional setup for a running instance of AnimeThemes.
 
 - [Structure](#structure)
+- [Routes](#routes)
 - [Users](#users)
 - [Teams](#teams)
 
