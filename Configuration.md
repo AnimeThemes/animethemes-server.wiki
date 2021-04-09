@@ -159,7 +159,7 @@ Scout provides a simple, driver based solution for adding full-text search to ou
 
 By default, we set the property `SCOUT_DRIVER` to `null` to disable scout.
 
-At the time of this writing, we support an Elasticsearch driver to interface with an Elasticsearch engine and its indices and documents. Follow \[this]() guide to configure Elasticsearch.
+At the time of this writing, we support an Elasticsearch driver to interface with an Elasticsearch engine and its indices and documents. Follow [this](https://github.com/AnimeThemes/animethemes-server/wiki/Elasticsearch) guide to configure Elasticsearch.
 
 **File:** `config/scout.php`
 
