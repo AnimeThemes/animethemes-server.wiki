@@ -151,6 +151,18 @@ Follow \[this]() guide to enable scout and configure supported drivers.
 
 ## Secure Headers
 
+These settings toggle security header features that are injected into responses from the application. These are disabled by default as they may not be applicable for local environments.
+
+`ENABLE_CLEAR_SITE_DATA` enables/disables [Clear-Site-Data](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Clear-Site-Data).
+
+`ENABLE_HSTS` enables/disables [HTTP Strict Transport Security](https://developer.mozilla.org/en-US/docs/Web/Security/HTTP_strict_transport_security). SSL/TLS setup is a required prerequisite.
+
+`ENABLE_EXPECT_CT` enables/disables [Expect_CT](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Expect-CT).
+
+`ENABLE_PERMISSIONS_POLICY` enables/disables [Permissions Policy](https://w3c.github.io/webappsec-permissions-policy/).
+
+`ENABLE_CSP` enables/disables [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP).
+
 **File:** `config/secure-headers.php`
 
 ## Services
