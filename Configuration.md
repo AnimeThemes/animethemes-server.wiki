@@ -157,9 +157,9 @@ By default, we set the property `QUEUE_CONNECTION` to `sync` so that tasks are p
 
 Scout provides a simple, driver based solution for adding full-text search to our Eloquent models. Using model observers, Scout will automatically keep search indexes in sync with our Eloquent records.
 
-By default, we set the property `SCOUT_DRIVER` to `null` to disabled scout.
+By default, we set the property `SCOUT_DRIVER` to `null` to disable scout.
 
-Follow \[this]() guide to enable scout and configure supported drivers.
+At the time of this writing, we support an Elasticsearch driver to interface with an Elasticsearch engine and its indices and documents. Follow \[this]() guide to configure Elasticsearch.
 
 **File:** `config/scout.php`
 
