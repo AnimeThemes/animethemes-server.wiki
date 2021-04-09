@@ -10,6 +10,7 @@ This guide exists to help developers set up a local instance of AnimeThemes.
 - [Setup](#setup)
   - [Web Server](#web-server)
   - [Database](#database)
+  - [PHP](#php)
 - [Configuration](#configuration)
   - [Required](#required)
   - [Optional](#optional)
@@ -45,6 +46,10 @@ Next, we will configure our web server [here](/AnimeThemes/animethemes-server/wi
 ### Database
 
 Next, we will create the database for our development environment. Follow the configuration guide [here](/AnimeThemes/animethemes-server/wiki/Database-Setup) to define the database connection.
+
+### PHP
+
+We should ensure that we have the `fileinfo` and `gd` extensions enabled for php. This can be verified in the `php.ini` file in our installation.
 
 ## Configuration
 
