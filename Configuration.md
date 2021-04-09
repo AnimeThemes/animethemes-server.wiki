@@ -173,6 +173,20 @@ These properties store credentials for third party services such as Mailgun, Pos
 
 ## Session
 
+These properties define the session store used by the application.
+
+`SESSION_DRIVER` controls the default session "driver" that will be used on requests. By default, we use the `database` driver. Configuration for other drivers are detailed [here](https://laravel.com/docs/8.x/session#driver-prerequisites).
+
+`SESSION_LIFETIME` specifies the number of minutes that we want the session to be allowed to remain idle before it expires. By default, we set this to `120`.
+
+`SESSION_CONNECTION` allows us to specify the database connection used to manage sessions. We can leave this as `null` to use the default database connection. Otherwise, this value should match a configured database connection that we have defined in the database configuration file.
+
+`SESSION_STORE` defines the cache store if we are using a cache-driven driver such as memcached or redis. If we are not using a cache-driven driver, we can leave this as `null`.
+
+`SESSION_DOMAIN` identifies the domain of the cookie used to identify a session. This will determine which domains the cookie is available to in the application. By default, we leave this as `null` so that the application url is used.
+
+`SESSION_SECURE_COOKIE`, if enabled, will only send session cookies back to the server if the browser has a HTTPS connection. This is `disabled` by default as we likely do not have this configured for a local environment.
+
 **File:** `config/session.php`
 
 ## Telescope
