@@ -83,7 +83,9 @@ Enlightn scans the application to provide actionable recommendations on improvin
 
 ## Filesystems
 
-These properties define "disks" that represent a particular storage driver and storage location. They are enumerated \[here](), including setup instructions for `videos` and `images` disks if we want to utilize them.
+These properties define "disks" that represent a particular storage driver and storage location. Configuration for drivers are detailed [here](https://laravel.com/docs/8.x/filesystem#driver-prerequisites).
+
+We define an `images` disk and a `videos` disk in our application. These filesystems host our images and videos for streaming purposes. The guide to configure these filesystems can be found \[here]().
 
 **File:** `config/filesystems.php`
 
