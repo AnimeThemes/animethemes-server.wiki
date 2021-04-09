@@ -133,9 +133,7 @@ Nova is a code-driven administration panel that allows us to manage our reposito
 
 These properties configure the service that process dispatched background tasks.
 
-By default, we set the property `QUEUE_CONNECTION` to `sync` so that tasks are processed synchronously without the need to configure an external service.
-
-Follow \[this]() guide to configure other queue drivers.
+By default, we set the property `QUEUE_CONNECTION` to `sync` so that tasks are processed synchronously without the need to configure an external service. Configuration for other drivers are detailed [here](https://laravel.com/docs/8.x/queues#driver-prerequisites).
 
 **File:** `config/queue.php`
 
