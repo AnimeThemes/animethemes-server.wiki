@@ -7,6 +7,7 @@ information.
 Here we will configure Elasticsearch for our application.
 
 - [Installation](#installation)
+- [Configuration](#configuration)
 
 ## Installation
 
