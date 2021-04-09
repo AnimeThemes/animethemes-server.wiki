@@ -167,6 +167,8 @@ These settings toggle security header features that are injected into responses 
 
 ## Services
 
+These properties store credentials for third party services such as Mailgun, Postmark, AWS and more. We should review this file if configuring external services.
+
 **File:** `config/services.php`
 
 ## Session
