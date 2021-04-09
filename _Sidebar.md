@@ -25,4 +25,4 @@
     - [Services](/AnimeThemes/animethemes-server/wiki/Configuration#services)
     - [Session](/AnimeThemes/animethemes-server/wiki/Configuration#session)
     - [Telescope](/AnimeThemes/animethemes-server/wiki/Configuration#telescope)
-  - [Getting Started](/AnimeThemes/animethemes-server/wiki/Getting-Started)
+- [Getting Started](/AnimeThemes/animethemes-server/wiki/Getting-Started)
