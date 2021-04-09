@@ -9,10 +9,10 @@ This guide exists to help developers set up a local instance of AnimeThemes.
 - [Prerequisites](#prerequisites)
 - [Setup](#setup)
   - [Web Server](#web-server)
-    - [Apache](#apache)
-    - [Nginx](#nginx)
   - [Database](#database)
 - [Configuration](#configuration)
+  - [Required](#required)
+  - [Optional](#optional)
 - [Installation](#installation)
 - [Running](#running)
 
@@ -27,11 +27,6 @@ This guide exists to help developers set up a local instance of AnimeThemes.
 
 A LAMP stack, such as [XAMPP](https://www.apachefriends.org/download.html), can
 also be used to set up Apache, MySQL, and PHP.
-
-**Note:** There is one composer dependency (Laravel Nova) that requires a
-license key for installation. Contact para in the
-[Discord](https://discordapp.com/invite/m9zbVyQ) server for the `auth.json`
-that will be needed in your project root directory.
 
 ## Setup
 
@@ -53,51 +48,27 @@ Next, we will create the database for our development environment. Follow the co
 
 ## Configuration
 
-In your `.env` file, configure the following:
+The `.env` file will be provided with sensible default values from the example file. Features that require external services are disabled by default.
 
-Specify the server name you configued for the webserver in `APP_URL` and make
-sure `APP_ENV` is `local`.
+Development needs will vary depending on the work being done. The full list of configuration options can be found [here](/AnimeThemes/animethemes-server/wiki/Configuration) for review.
 
-```sh
-APP_NAME=AnimeThemes
-APP_ENV=local
-APP_KEY=
-APP_DEBUG=true
-APP_URL=http://animethemes.local
-```
+### Required
 
-If you have S3 credentials, you can specify them here. Otherwise, you can skip
-this step and use the database dumps we will set up later in this guide.
+Here we will review the necessary configuration options for a running instance of AnimeThemes.
 
-```sh 
-AWS_ACCESS_KEY_ID=<Your Access Key Here>
-AWS_SECRET_ACCESS_KEY=<Your Secret Key Here>
-AWS_DEFAULT_REGION=<Region>
-AWS_ENDPOINT=<Endpoint>
-AWS_BUCKET=<Bucket>
-```
+Specify the server name for the webserver in the `APP_URL` property. Example: `http://animethemes.local`.
 
-Make sure you specify Elasticsearch as the scout driver for searching and
-enable queuing:
+Run `php artisan key:generate` to set a value for `APP_KEY`.
 
-```sh
-SCOUT_QUEUE=true
-SCOUT_DRIVER=elastic
-```
-Recommended: Set the log channel to rotate daily.
+### Optional
 
-`LOG_CHANNEL=daily`
+Here we will review the configuration options for enabling additional features.
 
-Recommended: Set the mailer to log so that emails are printed to the logs.
+If we want to enable video streams, we need to set the `ALLOW_VIDEO_STREAMS` property to `true`. We also need S3 access from the moderation team or we need to provide our own s3 storage solution. Instructions on S3 storage setup can be found [here](/AnimeThemes/animethemes-server/wiki/S3).
 
-`MAIL_MAILER=log`
+If we want to enable discord notifications, we need to set the `ALLOW_DISCORD_NOTIFICATIONS` property to true. We will need to configure a [Queue](/AnimeThemes/animethemes-server/wiki/Configuration#queue) to process the dispatched events through a worker. Finally, we will need to create a [Discord application](https://discord.com/developers/applications) and register it `config/services.php`.
 
-Recommended: Disable video streaming. Video cannot be requested without access
-tokens.
-
-`ALLOW_VIDEO_STREAMS=false`
-
-Create directory `public/img/grill` and add a grill collection if desired.
+If we want to enable scout, we need to configure [Elasticsearch](/AnimeThemes/animethemes-server/wiki/Elasticsearch).
 
 ## Installation
 
@@ -107,26 +78,18 @@ directory.
 * Install node_module dependencies with `npm install` in the project root
 directory.
 
-* Execute `npm run dev` in the project root directory to build assets.
+* Execute `npm run development` in the project root directory to build assets.
 
 * Migrate the database with `php artisan migrate`.
 
 * Import database from wiki dump, which can be found
   [here](https://github.com/AnimeThemes/animethemes-db-dump/).
 
-* Run `<Elasticsearch Installation Directory>\bin\elasticsearch.bat`
-  (on Windows) or `<Elasticsearch Installation Directory>/bin/elasticsearch`
-  (on Linux or Mac) to launch elasticsearch node.
+* If we have configured Elasticsearch, ensure an instance is running and execute the index migrations with `php artisan elastic:migrate`.
 
-  If you installed Elasticsearch via a package manager on Linux, you can also
-  set it up with SysV `init` or `systemd` and start it.
-
-Run the following commands to set up search indexing with elastic:
+* If we have configured Elasticsearch, import models into our indices using:
 
 ```sh
-# Create search indices
-php artisan elastic:migrate
-
 # Import Models
 php artisan scout:import "App\Models\Anime"
 php artisan scout:import "App\Models\Artist"
@@ -138,21 +101,8 @@ php artisan scout:import "App\Models\Theme"
 php artisan scout:import "App\Models\Video"
 ```
 
-Create user with `php artisan nova:user`.
-
-Assign user Admin role for greatest level of access.
-
-```
-php artisan tinker
-$user = User::first();
-$user->role = UserRole::ADMIN;
-$user->save();
-```
-
 ## Running
 
-After installation, restart your web server to apply configuration if you
-haven't already.
+After installation, restart the web server to apply the configuration.
 
-If all went well, your AnimeThemes instance should be live at:
-`http://animethemes.local` (or whatever you set the server name to)
+If all went well, AnimeThemes should be live at `http://animethemes.local` (or whatever set the server name is set to).
