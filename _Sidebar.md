@@ -19,6 +19,7 @@
     - [Nova](/AnimeThemes/animethemes-server/wiki/Configuration#nova)
     - [Queue](/AnimeThemes/animethemes-server/wiki/Configuration#queue)
     - [Scout](/AnimeThemes/animethemes-server/wiki/Configuration#scout)
+      - [Elasticsearch](/AnimeThemes/animethemes-server/wiki/Elasticsearch)
     - [Secure Headers](/AnimeThemes/animethemes-server/wiki/Configuration#secure-headers)
     - [Services](/AnimeThemes/animethemes-server/wiki/Configuration#services)
     - [Session](/AnimeThemes/animethemes-server/wiki/Configuration#session)
