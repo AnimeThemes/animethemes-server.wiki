@@ -6,6 +6,8 @@ information.
 
 Here we will configure the application for our development environment.
 
+This guide covers configurations that expose settings to the `.env` file. This guide does not provide an overview for all configuration files.
+
 - [Application](#application)
 - [Auditing](#auditing)
 - [Broadcasting](#broadcasting)
@@ -19,6 +21,11 @@ Here we will configure the application for our development environment.
 - [Mail](#mail)
 - [Nova](#nova)
 - [Queue](#queue)
+- [Scout](#scout)
+- [Secure Headers](#secure-headers)
+- [Services](#services)
+- [Session](#session)
+- [Telescope](#telescope)
 
 ## Application
 
@@ -36,13 +43,13 @@ By default, this feature is enabled through the `AUDITING_ENABLED` property. It 
 
 ## Broadcasting
 
-These properties define the behavior of event broadcasting in the application. At the time of this writing, the application does not make use of event broadcasting, so these properties will not have an effect on behavior.
+These properties define the behavior of event broadcasting in the application. At the time of this writing, the application does not make use of event broadcasting, so these properties will not have an effect.
 
 **File:** `config/broadcasting.php`
 
 ## Cache
 
-These properties define the driver-based cache store used by the application. No action is needed for the default `file` cache store. For instructions on how to set up other driver, use \[this]() guide.
+These properties define the driver-based cache store used by the application. No action is needed for the default `file` cache store. Configuration for other drivers are detailed [here](https://laravel.com/docs/8.x/cache#driver-prerequisites).
 
 **File:** `config/cache.php`
 
@@ -76,13 +83,13 @@ These properties define the behavior for the driver used to hash passwords. The 
 
 Horizon provides a dashboard and code-driven configuration for our Redis queues. Horizon allows us to easily monitor key metrics of our queue system such as job throughput, runtime, and job failures. In our application, we authorize access to horizon through a team identified by the `HORIZON_TEAM_ID` property.
 
-**Remark:** Horizon is dependent on Redis and PHP extensions `pcntl` and `posix` which are not ported to Windows. A linux environment and Redis are required configurations for utilization. Horizon can still be accessed if not properly configured. The application will still function without Horizon being properly configured. In fact, composer is configured to ignore the platform requirements that Horizon needs.
+**Remark:** Horizon is dependent on Redis and PHP extensions `pcntl` and `posix` which are not ported to Windows. A Linux environment and Redis are required prerequisites. Horizon can still be accessed if not properly configured. The application will still function without Horizon being properly configured. In fact, composer is configured to ignore the platform requirements that Horizon needs.
 
 **File:** `config/horizon.php`
 
 ## Jetstream
 
-Jetstream is an application starter kit for Laravel that provides the implementation login, registration, email verification, two-factor authentication, session management, API via Laravel Sanctum, and optional team management features.
+Jetstream is an application starter kit for Laravel that provides the implementation for login, registration, email verification, two-factor authentication, session management, API via Laravel Sanctum, and optional team management features.
 
 By default, Jetstream creates a personal team for each user and allows every user to create new teams. In our application, we disable personal teams and only allow the user identified by the `TEAM_CREATOR_ID` property to create teams. We must specify this property before we can create teams.
 
@@ -92,7 +99,7 @@ By default, Jetstream creates a personal team for each user and allows every use
 
 These properties define the service that logs application messages.
 
-`LOG_CHANNEL` defines the default log channel that gets used when writing messages to the logs. By dfeault, we set our logging to the `daily` channel so that the logfile is rotated every day. The available driver list can be found [here](https://laravel.com/docs/8.x/logging#available-channel-drivers).
+`LOG_CHANNEL` defines the default log channel that gets used when writing messages to the logs. By default, we set our logging to the `daily` channel so that the logfile is rotated every day. The available driver list can be found [here](https://laravel.com/docs/8.x/logging#available-channel-drivers).
 
 `LOG_LEVEL` determines the minimum "level" a message must be in order to be logged by the channel. By default, we set our level to `debug` so that we can see all messages. Monolog, which powers Laravel's logging services, offers all of the log levels defined in the RFC 5424 specification: emergency, alert, critical, error, warning, notice, info, and debug.
 
@@ -142,4 +149,18 @@ Follow \[this]() guide to enable scout and configure supported drivers.
 
 **File:** `config/scout.php`
 
-## Secure headers
+## Secure Headers
+
+**File:** `config/secure-headers.php`
+
+## Services
+
+**File:** `config/services.php`
+
+## Session
+
+**File:** `config/session.php`
+
+## Telescope
+
+**File:** `config/telescope.php`
