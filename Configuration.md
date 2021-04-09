@@ -163,4 +163,16 @@ Follow \[this]() guide to enable scout and configure supported drivers.
 
 ## Telescope
 
+Telescope provides insight into the requests coming into the application, exceptions, log entries, database queries, queued jobs, mail, notifications, cache operations, scheduled tasks, variable dumps, and more.
+
+`TELESCOPE_DOMAIN` is the subdomain where Telescope will be accessible from. If the setting is null, Telescope will reside under the same domain as the application. Otherwise, this value will be used as the subdomain. We can leave this as `null`.
+
+`TELESCOPE_PATH` is the URI path where Telescope will be accessible from. By default, this is set to `telescope`. We can change this to whatever we like.
+
+`TELESCOPE_ENABLED` is used to disable all Telescope watchers regardless of their individual configuration, which simply provides a single and convenient way to enable or disable Telescope data storage. By default, this is set to `true`. We can set this to `false` to disable telescope and its watchers.
+
+`TELESCOPE_DRIVER` determines the storage driver that will be used to store Telescope's data. By default, we use the `database` driver for which we run migrations. 
+
+In our application, we authorize access to telescope through a team identified by the `TELESCOPE_TEAM_ID` property. By default, this gate is bypassed on local environments, so if we need quick access to telescope for our development needs, we can leave this as `null`.
+
 **File:** `config/telescope.php`
