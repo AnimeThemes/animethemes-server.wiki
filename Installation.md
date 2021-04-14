@@ -77,6 +77,8 @@ If we want to enable scout, we need to configure [Elasticsearch](/AnimeThemes/an
 
 ## Installation
 
+* By default, AnimeThemes requires access to private repositories for a functional local instance. If we do not have access provided to use, we must first perform additional steps detailed [here](/AnimeThemes/animethemes-server/wiki/Pruning-Private-Repos) for our instance to be functional.
+
 * Install vendor dependencies with `composer install` in the project root
 directory.
 
