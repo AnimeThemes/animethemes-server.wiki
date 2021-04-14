@@ -183,6 +183,16 @@ These settings toggle security header features that are injected into responses 
 
 These properties store credentials for third party services such as Mailgun, Postmark, AWS and more. We should review this file if configuring external services.
 
+### MAL_BEARER_TOKEN
+
+Bearer HTTP authentication scheme token used for MAL API calls. This is used solely for seeding purposes, and the seeder will be pruned from the project on the deployment of the wiki release, so we can leave this `null`.
+
+If, for some reason, we need to use this seeder, [this](https://gitlab.com/-/snippets/2039434) script can be used to generate an access token.
+
+### TRANSPARENCY_BEARER_TOKEN
+
+Bearer HTTP authentication scheme token used for hosting API calls. This is needed for the transparency page, but can be left `null` unless work is being done specifically for this page.
+
 **File:** `config/services.php`
 
 ## Session
