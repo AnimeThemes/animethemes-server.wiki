@@ -13,7 +13,7 @@ This page exists to help developers perform additional setup for a running insta
 
 ## Structure
 
-Please review [these](https://laravel.com/docs/8.x/structure) docs to get an idea of how the project is structure and how to navigate it.
+Please review [these](https://laravel.com/docs/8.x/structure) docs to get an idea of how the project is structured and how to navigate it.
 
 ## Routes
 
