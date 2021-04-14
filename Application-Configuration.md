@@ -15,8 +15,6 @@ Here we will configure the basic attributes of the application for our developme
   - [APP_KEY](#app_key)
 - [Custom Properties](#custom-properties)
   - [ALLOW_VIDEO_STREAMS](#allow_video_streams)
-  - [MAL_BEARER_TOKEN](#mal_bearer_token)
-  - [TRANSPARENCY_BEARER_TOKEN](#transparency_bearer_token)
   - [ALLOW_DISCORD_NOTIFICATIONS](#allow_discord_notifications)
 
 ## Framework Properties
