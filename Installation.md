@@ -24,7 +24,7 @@ This guide exists to help developers set up a local instance of AnimeThemes.
 * PHP 8.0
 * An RDBMS such as MySQL, PostgreSQL or SQLite
 * [composer](https://getcomposer.org/download/) for vendor dependencies
-* [Node.js and NPM](https://nodejs.org/en/download/) for compiling assets
+* [Node.js and NPM](https://nodejs.org/en/download/) for compiling and publishing assets
 
 A LAMP stack, such as [XAMPP](https://www.apachefriends.org/download.html), can
 also be used to set up Apache, MySQL, and PHP.
