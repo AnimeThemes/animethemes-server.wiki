@@ -85,7 +85,7 @@ directory.
 * Install node_module dependencies with `npm install` in the project root
 directory.
 
-* Execute `npm run development` in the project root directory to build assets.
+* Execute `npm run development` in the project root directory to build and publish assets.
 
 * Migrate the database with `php artisan migrate`.
 
