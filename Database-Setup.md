@@ -80,10 +80,4 @@ DB_SOCKET=
 MYSQL_ATTR_SSL_CA=null
 ```
 
-We can also add the database file within the project directory and specify a relative path:
-
-```sh
-DB_DATABASE=storage/database.sqlite
-```
-
 `.sqlite` files will be ignored by git.
