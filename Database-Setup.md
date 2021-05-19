@@ -38,6 +38,8 @@ Where we can adjust the database, username and password to our liking.
 
 **Remark:** Version 9.6+ is required.
 
+**Remark:** Ensure that the `pdo_pgsql` php extension is enabled in your `php.ini`.
+
 We simply create the database with the psql command-line tool.
 
 In our `.env` file, configure the following for our local database access:
@@ -59,6 +61,8 @@ Where we can adjust the database, username and password to our liking.
 ## SQLite
 
 **Remark:** Version 3.8.8+ is required.
+
+**Remark:** Ensure that the `pdo_sqlite` php extension is enabled in your `php.ini`.
 
 We simply create the database file wherever we like.
 
