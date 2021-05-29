@@ -49,7 +49,13 @@ Next, we will create the database for our development environment. Follow the co
 
 ### PHP
 
-We should ensure that we have the `fileinfo` and `gd` extensions enabled for php. This can be verified in the `php.ini` file in our installation.
+We should ensure that we have the following extensions enabled for php. This can be verified in the `php.ini` file in our installation.
+
+`fileinfo` - Needed to detect MIME type of files during seeding.
+
+`gd` - Needed to fake image files for testing.
+
+`intl` - Needed for formatting currency fields in Nova.
 
 ## Configuration
 
