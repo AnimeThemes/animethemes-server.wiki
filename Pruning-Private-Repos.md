@@ -18,7 +18,7 @@ This guide exists to help developers prune private repositories. By default, acc
 
 ## Enlightn Pro
 
-Enlightn scans the application to provide actionable recommendations on improving its performance & security. Enlightn Pro provides additional checks and includes access to features like the Enlight Github bot.
+Enlightn scans the application to provide actionable recommendations on improving its performance & security. Enlightn Pro provides additional checks and includes access to features like the Enlightn Github bot.
 
 ### Composer
 
