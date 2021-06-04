@@ -189,7 +189,7 @@ Bearer HTTP authentication scheme token used for MAL API calls. This is used sol
 
 If, for some reason, we need to use this seeder, [this](https://gitlab.com/-/snippets/2039434) script can be used to generate an access token.
 
-### TRANSPARENCY_BEARER_TOKEN
+### DO_BEARER_TOKEN
 
 Bearer HTTP authentication scheme token used for hosting API calls. This is needed for the transparency page, but can be left `null` unless work is being done specifically for this page.
 
