@@ -6,14 +6,14 @@ information.
 
 This page exists to help developers perform additional setup for a running instance of AnimeThemes.
 
-- [Structure](#structure)
+- [Project Structure](#project-structure)
 - [Routes](#routes)
 - [Users](#users)
 - [Teams](#teams)
 
-## Structure
+## Project Structure
 
-Please review [these](https://laravel.com/docs/8.x/structure) docs to get an idea of how the project is structured and how to navigate it.
+This is a listing of directories with an explanation of their contents to help developers navigate the project. These directories are detailed **[here](/AnimeThemes/animethemes-server/wiki/Project-Structure)**.
 
 ## Routes
 
