@@ -28,4 +28,7 @@
   - [Installation](/AnimeThemes/animethemes-server/wiki/Installation#installation)
     - [Pruning Private Repos](/AnimeThemes/animethemes-server/wiki/Pruning-Private-Repos)
 - [Getting Started](/AnimeThemes/animethemes-server/wiki/Getting-Started)
+  - [Project Structure](/AnimeThemes/animethemes-server/wiki/Project-Structure)
+    - [The App Directory](/AnimeThemes/animethemes-server/wiki/The-App-Directory)
+    - [The Database Directory](/AnimeThemes/animethemes-server/wiki/The-Database-Directory)
 - [Contributing](/AnimeThemes/animethemes-server/wiki/Contributing)
