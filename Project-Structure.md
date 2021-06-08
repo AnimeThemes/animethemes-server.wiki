@@ -20,55 +20,55 @@ This is a listing of directories with an explanation of their contents to help d
 - [The vendor Directory](#the-vendor-directory)
 - [Root Directory Files](#root-directory-files)
 
-## The `.github` Directory
+## The [`.github`](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions) Directory
 
 This directory contains files related to github features such as community health and workflows.
 
-## The `app` Directory
+## The [`app`](https://laravel.com/docs/8.x/structure#the-root-app-directory) Directory
 
-This directory is the core of the application. Most classes will be contained here. Please review the official documentation **[here](https://laravel.com/docs/8.x/structure#the-root-app-directory)**.
+This directory is the core of the application. Most classes will be contained here.
 
-These directories are detailed **[here]()**.
+These directories are detailed **[here](/AnimeThemes/animethemes-server/wiki/The-App-Directory)**.
 
-## The `bootstrap` Directory
+## The [`bootstrap`](https://laravel.com/docs/8.x/structure#the-bootstrap-directory) Directory
 
-This directory contains the `app.php` file that bootstraps the framework. There also exists a `cache` directory that contains framework generated files for optimization such as route, service and event cache files. Please review the official documentation **[here](https://laravel.com/docs/8.x/structure#the-bootstrap-directory)**.
+This directory contains the `app.php` file that bootstraps the framework. There also exists a `cache` directory that contains framework generated files for optimization such as route, service and event cache files.
 
 These files should not be modified. In some instances, these files may need to be deleted. For example, if we are removing a package with a service provider, and we are experiencing an issue when autoloading.
 
-## The `config` Directory
+## The [`config`](https://laravel.com/docs/8.x/structure#the-config-directory) Directory
 
-This directory contains the application's configuration files. Please review the official documentation **[here](https://laravel.com/docs/8.x/structure#the-config-directory)**.
+This directory contains the application's configuration files.
 
 Configuration relevant to development is detailed **[here](https://github.com/AnimeThemes/animethemes-server/wiki/Configuration)**.
 
-## The `database` Directory
+## The [`database`](https://laravel.com/docs/8.x/structure#the-database-directory) Directory
 
-The database directory contains factories, migrations and seeds. Please review the official documentation **[here](https://laravel.com/docs/8.x/structure#the-database-directory)**.
+The database directory contains factories, migrations and seeds.
 
 These directories are detailed **[here](/AnimeThemes/animethemes-server/wiki/The-Database-Directory)**.
 
-## The `elastic` Directory
+## The [`elastic`](/babenkoivan/elastic-migrations#contents) Directory
 
-This directory contains Elasticsearch migrations which allow easy maintenance and sharing of schema indices. Please review the official documentation **[here](/babenkoivan/elastic-migrations#contents)**.
+This directory contains Elasticsearch migrations which allow easy maintenance and sharing of schema indices.
 
 These files are powered by the [`babenkoivan/elastic-migrations`](https://github.com/babenkoivan/elastic-migrations) dependency and are run during installation as is detailed **[here](/AnimeThemes/animethemes-server/wiki/Installation#installation)**.
 
-## The `public` Directory
+## The [`public`](https://laravel.com/docs/8.x/structure#the-public-directory) Directory
 
-This directory contains the `index.php` file, which is the entry point for all requests entering the application and configures autoloading. This directory also contains assets. Please review the official documentation **[here](https://laravel.com/docs/8.x/structure#the-public-directory)**.
+This directory contains the `index.php` file, which is the entry point for all requests entering the application and configures autoloading. This directory also contains assets.
 
 If performing dependency updates, composer will execute scripts to update assets for some vendors such as horizon, nova and telescope.
 
-## The `resources` Directory
+## The [`resources`](https://laravel.com/docs/8.x/structure#the-resources-directory) Directory
 
-This directory contains views, uncompiled assets, languages files and markdown files for static pages. Please review the official documentation **[here](https://laravel.com/docs/8.x/structure#the-resources-directory)**.
+This directory contains views, uncompiled assets, languages files and markdown files for static pages.
 
-## The `routes` Directory
+## The [`routes`](https://laravel.com/docs/8.x/structure#the-routes-directory) Directory
 
-This directory contains route definitions of the application. Please review the official documentation **[here](https://laravel.com/docs/8.x/structure#the-routes-directory)** and **[here](https://laravel.com/docs/8.x/routing)**.
+This directory contains route definitions of the application. Please review the official documentation **[here](https://laravel.com/docs/8.x/routing)**.
 
-## The `storage` Directory
+## The [`storage`](https://laravel.com/docs/8.x/structure#the-storage-directory) Directory
 
 This directory contains logs, compiled blade templates, file-based sessions and cache stores as well as other files generated by the framework.
 
@@ -76,46 +76,48 @@ This directory contains logs, compiled blade templates, file-based sessions and 
 
 `db-dumps` contains the database dumps that are used for the [`animethemes-db-dump`](/AnimeThemes/animethemes-db-dump) project.
 
-## The `tests` Directory
+## The [`tests`](https://laravel.com/docs/8.x/structure#the-tests-directory) Directory
 
-This directory contains automated tests. Please review the official documentation **[here](https://laravel.com/docs/8.x/structure#the-tests-directory)** and **[here](https://laravel.com/docs/8.x/testing)**.
+This directory contains automated tests. Please review the official documentation **[here](https://laravel.com/docs/8.x/testing)**.
 
-## The `vendor` Directory
+## The [`vendor`](https://laravel.com/docs/8.x/structure#the-vendor-directory) Directory
 
-This directory contains composer dependencies. Please review the official documentation **[here](https://laravel.com/docs/8.x/structure#the-vendor-directory)**.
+This directory contains composer dependencies.
+
+These files should not be modified. Some IDEs will make these files read-only by default.
 
 ## Root Directory Files
 
-`.editorconfig` contains coding styles that the IDE can make use of to enforce the defined styles. This is a stub provided by the framework.
+[`.editorconfig`](/AnimeThemes/animethemes-server/blob/wiki/.editorconfig) contains coding styles that the IDE can make use of to enforce the defined styles. This is a stub provided by the framework.
 
-`.env.example` defines common environment variables for application configuration. This is a stub provided by the framework, and we have extended and organized it for all config files that expose variables. These are detailed **[here](/AnimeThemes/animethemes-server/wiki/Configuration)**.
+[`.env.example`](/AnimeThemes/animethemes-server/blob/wiki/.env.example) defines common environment variables for application configuration. This is a stub provided by the framework, and we have extended and organized it for all config files that expose variables. These are detailed **[here](/AnimeThemes/animethemes-server/wiki/Configuration)**.
 
-`.gitattributes` gives attributes to pathnames. This is a stub provided by the framework.
+[`.gitattributes`](/AnimeThemes/animethemes-server/blob/wiki/.gitattributes) gives attributes to pathnames. This is a stub provided by the framework.
 
-`.gitignore` contains a list of files/directories to ignore for vcs tracking. This is a stub provided by the framework and extended for our application. For example, `.sqlite` files are ignored for developers that choose to use this RDBMS.
+[`.gitignore`](/AnimeThemes/animethemes-server/blob/wiki/.gitignore) contains a list of files/directories to ignore for vcs tracking. This is a stub provided by the framework and extended for our application. For example, `.sqlite` files are ignored for developers that choose to use this RDBMS.
 
-`.styleci.yml` contains the configuration file for StyleCI. We configure StyleCI to analyze our codebase on commit and push in order to enforce the Laravel style preset.
+[`.styleci.yml`](/AnimeThemes/animethemes-server/blob/wiki/.styleci.yml) contains the configuration file for StyleCI. We configure StyleCI to analyze our codebase on commit and push in order to enforce the Laravel style preset.
 
-`LICENSE` contains the MIT license for the animethemes-server repository.
+[`LICENSE`](/AnimeThemes/animethemes-server/blob/wiki/LICENSE) contains the MIT license for the animethemes-server repository.
 
-`README.md` contains a brief description of the project, contact information, badges and links to installation guides.
+[`README.md`](/AnimeThemes/animethemes-server/blob/wiki/README.md) contains a brief description of the project, contact information, badges and links to installation guides.
 
-`artisan` is the script that provides access to the framework's console kernel and allows us to execute commands. Please review the official documentation **[here](https://laravel.com/docs/8.x/artisan)**.
+[`artisan`](/AnimeThemes/animethemes-server/blob/wiki/artisan) is the script that provides access to the framework's console kernel and allows us to execute commands. Please review the official documentation **[here](https://laravel.com/docs/8.x/artisan)**.
 
-`composer.json` contains project information like its name and version. Most importantly, it contains the vendor dependencies that are needed for the project to function.
+[`composer.json`](/AnimeThemes/animethemes-server/blob/wiki/composer.json) contains project information like its name and version. Most importantly, it contains the vendor dependencies that are needed for the project to function.
 
-`composer.lock` contains the project vendor dependencies that are installed.
+[`composer.lock`](/AnimeThemes/animethemes-server/blob/wiki/composer.lock) contains the project vendor dependencies that are installed.
 
-`package-lock.json` contains the exact tree that was generated by `package.json`.
+[`package-lock.json`](/AnimeThemes/animethemes-server/blob/wiki/package-lock.json) contains the exact tree that was generated by `package.json`.
 
-`package.json` contains project information like version and scripts. Most importantly, it contains npm dependencies that are needed for the project to function.
+[`package.json`](/AnimeThemes/animethemes-server/blob/wiki/package.json) contains project information like version and scripts. Most importantly, it contains npm dependencies that are needed for the project to function.
 
-`phpstan.neon` is the configuration file for PHPStan and Larastan. It provides the Larastan extension, paths to analyze, errors to ignore, the strictness level, etc.
+[`phpstan.neon`](/AnimeThemes/animethemes-server/blob/wiki/phpstan.neon) is the configuration file for PHPStan and Larastan. It provides the Larastan extension, paths to analyze, errors to ignore, the strictness level, etc.
 
-`phpunit.xml` is the configuration file for PHPUnit. This is a stub provided by the framework with sensible defaults for a testing environment that we have extended for our project.
+[`phpunit.xml`](/AnimeThemes/animethemes-server/blob/wiki/phpunit.xml) is the configuration file for PHPUnit. This is a stub provided by the framework with sensible defaults for a testing environment that we have extended for our project.
 
-`server.php` provides a convenient way to test a Laravel application without needing to installed a web server.
+[`server.php`](/AnimeThemes/animethemes-server/blob/wiki/server.php) provides a convenient way to test a Laravel application without needing to installed a web server.
 
-`tailwind.config.js` is the configuration file for tailwindcss, the frontend framework used by jetstream.
+[`tailwind.config.js`](/AnimeThemes/animethemes-server/blob/wiki/tailwind.config.js) is the configuration file for tailwindcss, the frontend framework used by jetstream.
 
-`webpack.mix.js` is the configuration file for asset compilation, acting as a light wrapper around webpack. Please review the official documentation **[here](https://laravel.com/docs/8.x/mix)**.
+[`webpack.mix.js`](/AnimeThemes/animethemes-server/blob/wiki/webpack.mix.js) is the configuration file for asset compilation, acting as a light wrapper around webpack. Please review the official documentation **[here](https://laravel.com/docs/8.x/mix)**.
