@@ -60,6 +60,8 @@ Execute static code analysis.
 
 `./vendor/bin/phpstan analyse --memory-limit=-1`
 
+Evaluate code changes against [conventions & standards](/AnimeThemes/animethemes-server/wiki/Coding-Conventions-&-Standards).
+
 Stage changes. Commit changes. Please include ticket ID's and use [Semantic Commit Messages](https://gist.github.com/joshbuchea/6f47e86d2510bce28f8e7f42ae84c716).
 
 ## Cleanup Before Pull Request
