@@ -4,7 +4,7 @@ information.
 
 ---
 
-This is a listing of directories with an explanation of their contents to help developers namespace new files. For an overview of the default Laravel project structure, please review the official documentation **[here](https://laravel.com/docs/8.x/structure)**.
+This is a listing of directories with an explanation of their contents to help developers navigate the project. For an overview of the default Laravel project structure, please review the official documentation **[here](https://laravel.com/docs/8.x/structure)**.
 
 - [The .github Directory](#the-github-directory)
 - [The app Directory](#the-app-directory)
