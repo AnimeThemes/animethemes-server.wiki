@@ -32,3 +32,4 @@
     - [The App Directory](/AnimeThemes/animethemes-server/wiki/The-App-Directory)
     - [The Database Directory](/AnimeThemes/animethemes-server/wiki/The-Database-Directory)
 - [Contributing](/AnimeThemes/animethemes-server/wiki/Contributing)
+  - [Coding Conventions & Standards](/AnimeThemes/animethemes-server/wiki/Coding-Conventions-&-Standards)
