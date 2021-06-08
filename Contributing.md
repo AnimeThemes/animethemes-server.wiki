@@ -89,9 +89,11 @@ Create Pull Request from the new feature branch to the upstream release branch.
 
 ## Pruning
 
-Once the Pull Request is merged, delete the feature branch locally.
+Once the Pull Request is merged, check out the release branch and delete the feature branch locally.
 
-`git branch -d new-feature-branch`
+`git checkout wiki`
+
+`git branch --delete new-feature-branch`
 
 Delete the remote feature branch.
 
@@ -99,7 +101,7 @@ Delete the remote feature branch.
 
 Pull upstream changes so that the fork release branch is even with upstream.
 
-`git pull upstream release-branch`
+`git pull upstream wiki`
 
 Push upstream changes to the fork's remote if needed.
 
