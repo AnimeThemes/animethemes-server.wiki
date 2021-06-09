@@ -92,7 +92,7 @@ The `Sitemap` directory contains controllers that handle requests to sitemaps. F
 
 #### [Middleware](https://laravel.com/docs/8.x/middleware)
 
-This directory contains the middleware that filter HTTP requests enterign the application. For example, we have a [`IsVideoStreamingAllowed`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Middleware/IsVideoStreamingAllowed.php) middleware that redirects the user if the `app.allow_video_streams` configuration setting is false and otherwise lets the request be handled by the next middleware in the chain.
+This directory contains the middleware that filter HTTP requests entering the application. For example, we have a [`IsVideoStreamingAllowed`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Middleware/IsVideoStreamingAllowed.php) middleware that redirects the user if the `app.allow_video_streams` configuration setting is false and otherwise lets the request be handled by the next middleware in the chain.
 
 #### [Requests](https://laravel.com/docs/8.x/validation#form-request-validation)
 
