@@ -7,6 +7,24 @@ information.
 This page exists to detail coding conventions and standards in this repository in order to assist developers in writing more consistent and cleaner code.
 
 - [General](#general)
+- [Concerns](#concerns)
+- [Console](#console)
+- [Contracts](#contracts)
+- [Enums](#enums)
+- [Events](#events)
+- [Http](#http)
+- [Jobs](#jobs)
+- [Models](#models)
+- [Notifications](#notifications)
+- [Pivots](#pivots)
+- [Policies](#policies)
+- [Providers](#providers)
+- [Repositories](#repositories)
+- [Factories](#factories)
+- [Seeders](#seeders)
+- [Services](#services)
+- [Routes](#routes)
+- [Tests](#tests)
 
 ## General
 
@@ -32,7 +50,7 @@ Prefer importing to using fully qualified names.
 
 ### Namespacing
 
-Prefer "matching" the most common canonical path of usages. For example, `App\Contracts\Events\DiscordMessageEvent.php` is implemented by `App\Events\Anime\AnimeCreated.php` and `App\Events\Billing\Balance\BalanceCreated.php`, among many other classes in the `App\Events` namespace.
+Prefer "matching" the most common canonical path of usages. For example, `App\Contracts\Events\DiscordMessageEvent.php` is implemented by `App\Events\Wiki\Anime\AnimeCreated.php` and `App\Events\Billing\Balance\BalanceCreated.php`, among many other classes in the `App\Events` namespace.
 
 Defer "matching" if there do not exist other classes requiring a different namespace. For example, `App\Mail\InvitationEmail.php` is the only Mailable in the application, so we will leave it in the `App\Mail` namespace until there exists another Mailable with a different canonical usage.
 
@@ -49,3 +67,239 @@ Names shall be of the format `[a-zA-Z]+`.
 Prefer `protected` to `private` visibility for properties and functions.
 
 Limit number of `public` functions where possible.
+
+Prefer `public` visibility for constants.
+
+## Concerns
+
+Every trait shall be contained in the `App\Concerns` namespace.
+
+Traits shall only be used in cases where multiple inheritance is needed. For example, `ReconcilesVideo` is used by `VideoReconcileCommand` and `VideoSeeder`, both of which are required to extend disparate abstract classes.
+
+Trait class names shall be of the format `{SimplePresentVerb}{Concern}`. For example, the `ReconcilesVideo` trait contains the `Reconiciles` simple present verb and `Video` concern.
+
+## Console
+
+Command class names shall suffix `Command`.
+
+Commands shall be registered explicitly in the console kernel.
+
+## Contracts
+
+Every interface shall be contained in the `App\Contracts` namespace.
+
+## Enums
+
+Enum class names shall prefix the model name where possible. For example, `AnimeSeason` is used by the `Anime` model.
+
+If the enum is used by multiple models, prefer excluding a prefix. For example, `Service` is used by `Balance` and `Transaction`.
+
+If an enum is used by a model attribute, implement `LocalizedEnum`.
+
+## Events
+
+Model events shall be namespaced by the model name. For example, `Anime` events shall be contained in the `App\Events\Wiki\Anime` namespace.
+
+Model event names shall be of the format `{Model|ObservableEvent}`. For example, the `AnimeCreated` event contains the `Anime` model name and `Created` [observable event](https://github.com/laravel/framework/blob/8.x/src/Illuminate/Database/Eloquent/Concerns/HasEvents.php#L95).
+
+Model events shall extend an abstract class that holds model references. For example, the `AnimeCreated` event extends the abstract class `AnimeEvent` which holds the `Anime` instance.
+
+## Http
+
+### Api
+
+#### Condition
+
+Condition class names shall suffix `Condition`.
+
+#### Filter
+
+Filter class names shall suffix `Filter`.
+
+Filter classes shall be namespaced by the model name. For example, the `AnimeYearFilter` is contained in the `App\Http\Api\Filter\Wiki\Anime` namespace.
+
+Filters shall be as explicit as possible in validating values. For example, the `AnimeYearFilter` shall only accept integer values.
+
+### Controllers
+
+Controller class names shall suffix `Controller`.
+
+Controller classes shall be as slim as possible. Controllers shall only contain the logic to produce a response from the request. Please make use of middleware and form requests where possible for filtering and validation.
+
+Controller functions shall be named after [resource actions](https://laravel.com/docs/8.x/controllers#actions-handled-by-resource-controller): index, create, store, show, edit, update, destroy.
+
+Avoid constructors and initializing a state for controller unless necessary.
+
+#### Api
+
+API resource controller class names shall be of the format `{Model}Controller`. For example the `AnimeController` produces JSON responses for the Anime API resource/collection.
+
+#### Document
+
+Every route that renders a static markdown file shall be contained in the `App\Http\Controllers\Document` namespace.
+
+Document controllers shall extend `DocumentController`.
+
+#### Sitemap
+
+Every route that responds with a sitemap shall be contained in the `App\Http\Controllers\Sitemap`.
+
+Sitemaps shall be grouped by concern. For example, there exists a separate sitemap for community, encoding, events and guidelines.
+
+### Middleware
+
+The middleware handle function shall first define conditions for filtering the request, possibly breaking the chain, and otherwise falling through to handling the next closure in the chain.
+
+Every middleware shall be registered in the web kernel.
+
+### Requests
+
+Requests shall, in addition to validating form data, collect view data for the controller.
+
+### Resources
+
+JSON resource class names shall be of the format `{Model}Resource`. For example, the `AnimeResource` contains the model `Anime`.
+
+Resource collection class names shall be of the format `{Model}Collection`. For example, the `AnimeCollection` contains the model `Anime`.
+
+Resource classes shall be namespaced first by the Model namespace and then by `{Resource|Collection}`. For example the `AnimeCollection` class shall be contained in the `App\Http\Resources\Wiki\Collection` namespace.
+
+Resources classes shall define a sensible wrap.
+
+JSON Resource classes shall check every direct field for inclusion with a matching key in the parser's sparse fieldsets property.
+
+JSON Resource classes shall check every relation for inclusion with a matching key in the parser's resource inclusion property.
+
+Resource classes shall define the greatest number of sensible include paths, sortable fields and filters.
+
+## Jobs
+
+Job class names shall suffix `Job`.
+
+Jobs shall explicitly define middleware and a sensible retry time limit.
+
+## Listeners
+
+Listeners shall be namespaced by the model name. For example, the `InitializeVideoTags` listener shall be contained in the `App\Listeners\Wiki\Video` namespace.
+
+## Mail
+
+Mail class names shall suffix `Mail`.
+
+## Models
+
+Models shall be namespaced by concern. For example, `Anime` is contained in the `App\Models\Wiki` namespace.
+
+Models shall be auditable.
+
+Models shall have factories for testing and development.
+
+Models shall extend BaseModel where possible.
+
+Models shall explicitly define fillable attributes.
+
+Models shall defer observers for dispatchable events.
+
+Models shall explicitly define the table name and primary key.
+
+Searchable models shall define relations to eager load when necessary.
+
+Searchable models shall define an array that matches the index schema.
+
+Models shall explicitly define casts for fields that are not strings, text, or timestamps.
+
+Models shall attach pivot classes and timestamps when querying many-to-many relations.
+
+## Notifications
+
+Notification class names shall suffix `Notification`.
+
+## Pivots
+
+All many-to-many relationships shall have a corresponding pivot class.
+
+Pivot class names shall be of the format `{ModelOne|ModelTwo}`. For example, the `AnimeSeries` pivot is the many-to-many relationship between `Anime` and `Series`.
+
+Pivots shall extend BasePivot where possible.
+
+Pivots shall defer observers for dispatchable events.
+
+## Policies
+
+Policy class names shall be of the format `{Model}Policy`. For example, the `AnimePolicy` class contains the model `Anime`.
+
+Policy functions shall explicitly define for all possible actions on the object.
+
+Policy functions shall only inject the needed objects. For example, if a function always returns true, do not inject a user or model into the function.
+
+Policy functions shall prefer checking the user's current team permission.
+
+Policy functions shall prefer querying for the existing of a pivot object to loading the objects in the relation.
+
+Permissions shall be of the format `{model:action}`. For example, the `AnimePolicy#update` function permission is `anime:update`.
+
+## Providers
+
+Provider class names shall suffix `Provider`.
+
+Prefer creating new providers rather than polluting `AppServiceProvider`.
+
+## Repositories
+
+Repository class names shall suffix `Repository`.
+
+## Rules
+
+Rule class names shall suffix `Rule`.
+
+Rule classes shall define a sensible rule property and __toString function.
+
+## Services
+
+Services shall be instantiated through the service container where possible so that they can be mocked in testing.
+
+## Factories
+
+Factory classes classes shall suffix `Seeder`.
+
+Factory classes shall assign random values for each attribute.
+
+## Seeders
+
+Seeder classes shall suffix `Seeder`.
+
+## Routes
+
+Routes shall be organized into meaningful groups where possible.
+
+No extraneous route shall be defined or reachable.
+
+Every route shall be named.
+
+Middleware shall be assigned during route registration.
+
+## Tests
+
+Test classes shall suffix `Test`.
+
+Test classes shall be namespaced to match the app namespace of what's being tested.
+
+Test classes shall only add the `RefreshDatabase` trait if any test function creates an object.
+
+Test classes shall only add the `WithFaker` trait if any test function requires faker.
+
+Test classes shall add the `WithoutEvents` trait if any test function creates an object and events can be suppressed.
+
+Test class functions shall invoke the withoutEvents function if any test function requires events but this function does not.
+
+Test class function PHPdoc descriptions shall describe a functional requirement of the application.
+
+Test class functions shall prefer using faker to hard-coding values.
+
+Test class functions shall prefer anonymous classes to test classes for testing interfaces and abstract classes.
+
+Test class function shall prefer mocking services to invoking them.
+
+Test class functions shall minimize the number of objects created while preserving randomness.
+
+Test class functions shall target one assert for one functional requirement.
