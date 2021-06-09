@@ -32,13 +32,13 @@ animethemes-server shall follow [psr-12](https://www.php-fig.org/psr/psr-12/) ex
 
 animethemes-server shall follow [psr-4](https://www.php-fig.org/psr/psr-4/) autoloading standards.
 
-Every PHP file shall contain a [strict type declaration](https://www.php.net/manual/en/language.types.declarations.php).
+Every PHP file shall contain a [strict type declaration](https://www.php.net/manual/en/language.types.declarations.php#language.types.declarations.strict).
 
-Every PHP property, function argument and return value shall contain a type declaration.
+Every PHP property, function argument and return value shall contain a [type declaration](https://www.php.net/manual/en/language.types.declarations.php).
 
 ### PHPDoc
 
-Every function and property shall contain a PHPDoc block.
+Every function and property shall contain a [Docblock](https://docs.phpdoc.org/3.0/guide/guides/docblocks.html).
 
 Every function and property shall contain a short description.
 
@@ -76,7 +76,7 @@ Every trait shall be contained in the `App\Concerns` namespace.
 
 Traits shall only be used in cases where multiple inheritance is needed. For example, `ReconcilesVideo` is used by `VideoReconcileCommand` and `VideoSeeder`, both of which are required to extend disparate abstract classes.
 
-Trait class names shall be of the format `{SimplePresentVerb}{Concern}`. For example, the `ReconcilesVideo` trait contains the `Reconiciles` simple present verb and `Video` concern.
+Trait class names shall be of the format `{SimplePresentVerb}{Concern}`. For example, the `ReconcilesVideo` trait contains the `Reconciles` simple present verb and `Video` concern.
 
 ## Console
 
@@ -128,7 +128,7 @@ Controller classes shall be as slim as possible. Controllers shall only contain 
 
 Controller functions shall be named after [resource actions](https://laravel.com/docs/8.x/controllers#actions-handled-by-resource-controller): index, create, store, show, edit, update, destroy.
 
-Avoid constructors and initializing a state for controller unless necessary.
+Avoid constructors and initializing a state for controller unless otherwise necessary.
 
 #### Api
 
@@ -136,7 +136,7 @@ API resource controller class names shall be of the format `{Model}Controller`. 
 
 #### Document
 
-Every route that renders a static markdown file shall be contained in the `App\Http\Controllers\Document` namespace.
+Every route that responds by rendering a static markdown file shall be contained in the `App\Http\Controllers\Document` namespace.
 
 Document controllers shall extend `DocumentController`.
 
@@ -164,7 +164,7 @@ JSON resource class names shall be of the format `{Model}Resource`. For example,
 
 Resource collection class names shall be of the format `{Model}Collection`. For example, the `AnimeCollection` contains the model `Anime`.
 
-Resource classes shall be namespaced first by the Model namespace and then by `{Resource|Collection}`. For example the `AnimeCollection` class shall be contained in the `App\Http\Resources\Wiki\Collection` namespace.
+Resource classes shall be namespaced first by the Model namespace and then by `{Resource|Collection}`. For example the `AnimeCollection` class is contained in the `App\Http\Resources\Wiki\Collection` namespace.
 
 Resources classes shall define a sensible wrap.
 
@@ -182,7 +182,7 @@ Jobs shall explicitly define middleware and a sensible retry time limit.
 
 ## Listeners
 
-Listeners shall be namespaced by the model name. For example, the `InitializeVideoTags` listener shall be contained in the `App\Listeners\Wiki\Video` namespace.
+Listeners shall be namespaced by the model name. For example, the `InitializeVideoTags` listener is contained in the `App\Listeners\Wiki\Video` namespace.
 
 ## Mail
 
@@ -200,7 +200,7 @@ Models shall extend BaseModel where possible.
 
 Models shall explicitly define fillable attributes.
 
-Models shall defer observers for dispatchable events.
+Models shall prefer dispatchable events to observers.
 
 Models shall explicitly define the table name and primary key.
 
@@ -218,25 +218,25 @@ Notification class names shall suffix `Notification`.
 
 ## Pivots
 
-All many-to-many relationships shall have a corresponding pivot class.
+Every many-to-many relationship shall have a pivot class.
 
 Pivot class names shall be of the format `{ModelOne|ModelTwo}`. For example, the `AnimeSeries` pivot is the many-to-many relationship between `Anime` and `Series`.
 
 Pivots shall extend BasePivot where possible.
 
-Pivots shall defer observers for dispatchable events.
+Pivots shall prefer dispatchable events to observers.
 
 ## Policies
 
 Policy class names shall be of the format `{Model}Policy`. For example, the `AnimePolicy` class contains the model `Anime`.
 
-Policy functions shall explicitly define for all possible actions on the object.
+Policy functions shall be explicitly defined for all possible actions on the model.
 
 Policy functions shall only inject the needed objects. For example, if a function always returns true, do not inject a user or model into the function.
 
 Policy functions shall prefer checking the user's current team permission.
 
-Policy functions shall prefer querying for the existing of a pivot object to loading the objects in the relation.
+Policy functions shall prefer querying for the existence of a pivot model to loading the models in the relation.
 
 Permissions shall be of the format `{model:action}`. For example, the `AnimePolicy#update` function permission is `anime:update`.
 
@@ -244,7 +244,7 @@ Permissions shall be of the format `{model:action}`. For example, the `AnimePoli
 
 Provider class names shall suffix `Provider`.
 
-Prefer creating new providers rather than polluting `AppServiceProvider`.
+Prefer creating new providers to polluting `AppServiceProvider`.
 
 ## Repositories
 
@@ -264,7 +264,7 @@ Services shall be instantiated through the service container where possible so t
 
 ## Factories
 
-Factory classes classes shall suffix `Seeder`.
+Factory classes classes shall suffix `Factory`.
 
 Factory classes shall assign random values for each attribute.
 
@@ -288,13 +288,13 @@ Test classes shall suffix `Test`.
 
 Test classes shall be namespaced to match the app namespace of what's being tested.
 
-Test classes shall only add the `RefreshDatabase` trait if any test function creates an object.
+Test classes shall only add the `RefreshDatabase` trait if any test function in the class creates an object.
 
-Test classes shall only add the `WithFaker` trait if any test function requires faker.
+Test classes shall only add the `WithFaker` trait if any test function in the class requires faker.
 
-Test classes shall add the `WithoutEvents` trait if any test function creates an object and events can be suppressed.
+Test classes shall add the `WithoutEvents` trait if any test function in the class creates an object AND events can be suppressed.
 
-Test class functions shall invoke the withoutEvents function if any test function requires events but this function does not.
+Test class functions shall invoke the withoutEvents function if any test function in the class requires events but this function does not.
 
 Test class function PHPdoc descriptions shall describe a functional requirement of the application.
 
