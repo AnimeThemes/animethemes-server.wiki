@@ -14,5 +14,18 @@ animethemes-server shall follow [psr-12](https://www.php-fig.org/psr/psr-12/) ex
 
 animethemes-server shall follow [psr-4](https://www.php-fig.org/psr/psr-4/) autoloading standards.
 
-Every PHP class shall contain a [strict type declaration](https://www.php.net/manual/en/language.types.declarations.php).
+Every PHP file shall contain a [strict type declaration](https://www.php.net/manual/en/language.types.declarations.php).
 
+Every PHP property, function argument and return value shall contain a type declaration.
+
+### PHPDoc
+
+Every function and property shall contain a PHPDoc block.
+
+Every function and property shall contain a short description.
+
+Every var, param and return annotation shall declare the most explicit typehint possible, within reason. If an array shape is more complex than a depth of 1, we can leave an ambiguous `array` typehint.
+
+Every unhandled exception shall be annotated.
+
+Prefer importing to using fully qualified names.
