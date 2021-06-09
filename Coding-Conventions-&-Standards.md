@@ -250,6 +250,8 @@ Prefer creating new providers rather than polluting `AppServiceProvider`.
 
 Repository class names shall suffix `Repository`.
 
+Repository classes shall implement the Repository contract.
+
 ## Rules
 
 Rule class names shall suffix `Rule`.
