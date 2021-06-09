@@ -24,7 +24,7 @@ Every function and property shall contain a PHPDoc block.
 
 Every function and property shall contain a short description.
 
-Every var, param and return annotation shall declare the most explicit typehint possible, within reason. If an array shape is more complex than a depth of 1, we can leave an ambiguous `array` typehint.
+Every var, param and return annotation shall declare the most explicit typehint possible, within reason. If an array shape is more complex than a depth of 1 or there exist a multitude of expected types, we can leave an ambiguous `array` typehint.
 
 Every unhandled exception shall be annotated.
 
@@ -35,6 +35,14 @@ Prefer importing to using fully qualified names.
 Prefer "matching" the most common canonical path of usages. For example, `App\Contracts\Events\DiscordMessageEvent.php` is implemented by `App\Events\Anime\AnimeCreated.php` and `App\Events\Billing\Balance\BalanceCreated.php`, among many other classes in the `App\Events` namespace.
 
 Defer "matching" if there do not exist other classes requiring a different namespace. For example, `App\Mail\InvitationEmail.php` is the only Mailable in the application, so we will leave it in the `App\Mail` namespace until there exists another Mailable with a different canonical usage.
+
+### Naming
+
+Properties, variables and functions shall use camel casing.
+
+Classes shall use pascal casing.
+
+Names shall be of the format `[a-zA-Z]+`.
 
 ### Visibility
 
