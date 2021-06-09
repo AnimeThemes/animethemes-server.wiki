@@ -154,6 +154,8 @@ Every middleware shall be registered in the web kernel.
 
 ### Requests
 
+Request classes shall suffix `Request`.
+
 Requests shall, in addition to validating form data, collect view data for the controller.
 
 ### Resources
