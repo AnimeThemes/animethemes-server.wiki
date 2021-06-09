@@ -29,3 +29,9 @@ Every var, param and return annotation shall declare the most explicit typehint 
 Every unhandled exception shall be annotated.
 
 Prefer importing to using fully qualified names.
+
+### Namespacing
+
+Prefer "matching" the most common canonical path of usages. For example, `App\Contracts\Events\DiscordMessageEvent.php` is implemented by `App\Events\Anime\AnimeCreated.php` and `App\Events\Billing\Balance\BalanceCreated.php`, among many other classes in the `App\Events` namespace.
+
+Defer "matching" if there do not exist other classes requiring a different namespace. For example, `App\Mail\InvitationEmail.php` is the only Mailable in the application, so we will leave it in the `App\Mail` namespace until there exists another Mailable with a different canonical usage.
