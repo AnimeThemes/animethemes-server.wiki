@@ -444,67 +444,398 @@ class AnimeDeleted extends AnimeEvent implements DiscordMessageEvent
 
 Condition class names shall suffix `Condition`.
 
+```php
+namespace App\Http\Api\Condition;
+
+...
+
+class WhereCondition extends Condition
+```
+
 #### Filter
 
 Filter class names shall suffix `Filter`.
 
-Filter classes shall be namespaced by the model name. For example, the `AnimeYearFilter` is contained in the `App\Http\Api\Filter\Wiki\Anime` namespace.
+```php
+namespace App\Http\Api\Filter\Wiki\Video;
 
-Filters shall be as explicit as possible in validating values. For example, the `AnimeYearFilter` shall only accept integer values.
+...
+
+class VideoNcFilter extends BooleanFilter
+```
+
+Filter classes shall be namespaced by the model name.
+
+```php
+namespace App\Http\Api\Filter\Wiki\Anime;
+
+...
+
+class AnimeYearFilter extends Filter
+```
+
+Filters shall be as explicit as possible in validating values.
+
+```php
+// App\Http\Api\Filter\EnumFilter.php
+
+// An enum filter shall only accept filter values that match a key in the enum class (case-insensitive)
+protected function getValidFilterValues(array $filterValues): array
+{
+    return array_values(
+        array_filter(
+            $filterValues,
+            function (string $filterValue) {
+                return $this->enumClass::hasKey(Str::upper($filterValue));
+            }
+        )
+    );
+}
+```
 
 ### Controllers
 
 Controller class names shall suffix `Controller`.
 
+```php
+namespace App\Http\Controllers;
+
+...
+
+class WelcomeController extends Controller
+```
+
 Controller classes shall be as slim as possible. Controllers shall only contain the logic to produce a response from the request. Please make use of middleware and form requests where possible for filtering and validation.
+
+```php
+namespace App\Http\Controllers\Wiki;
+
+...
+
+class VideoController extends StreamableController
+{
+    ...
+
+    public function show(Video $video): StreamedResponse
+    {
+        // Produce the streamed response from the video
+        // There are two middleware that perform additional filtering
+        // 1. Check if video streaming is enabled for this environment
+        // 2. Record the view count
+        return $this->streamContent($video);
+    }
+}
+```
 
 Controller functions shall be named after [resource actions](https://laravel.com/docs/8.x/controllers#actions-handled-by-resource-controller): index, create, store, show, edit, update, destroy.
 
+```php
+// Do this
+public function show()
+
+// Don't do this
+public function do()
+
+// Don't do this
+public function encoding()
+```
+
 Avoid constructors and initializing a state for controller unless otherwise necessary.
+
+```php
+namespace App\Http\Controllers\Sitemap;
+
+...
+
+class SitemapController extends Controller
+{
+
+    ...
+
+    // The class only contains the function to handle the action
+    public function show(): Response
+    {
+        return response()
+            ->view('sitemap.index')
+            ->header('Content-Type', 'text/xml');
+    }
+}
+```
 
 #### Api
 
-API resource controller class names shall be of the format `{Model}Controller`. For example the `AnimeController` produces JSON responses for the Anime API resource/collection.
+API resource controller class names shall be of the format `{Model}Controller`.
+
+```php
+namespace App\Http\Controllers\Api\Wiki;
+
+...
+
+// API controller for the Anime model
+class AnimeController extends BaseController
+```
 
 #### Document
 
 Every route that responds by rendering a static markdown file shall be contained in the `App\Http\Controllers\Document` namespace.
 
+```php
+namespace App\Http\Controllers\Document;
+
+...
+
+class CommunityController extends DocumentController
+```
+
 Document controllers shall extend `DocumentController`.
+
+```php
+namespace App\Http\Controllers\Document;
+
+...
+
+class EventController extends DocumentController
+```
 
 #### Sitemap
 
-Every route that responds with a sitemap shall be contained in the `App\Http\Controllers\Sitemap`.
+Every route that responds with a sitemap shall be contained in the `App\Http\Controllers\Sitemap` namespace.
 
-Sitemaps shall be grouped by concern. For example, there exists a separate sitemap for community, encoding, events and guidelines.
+```php
+namespace App\Http\Controllers\Sitemap;
+
+...
+
+class GuidelinesSitemapController extends Controller
+```
 
 ### Middleware
 
 The middleware handle function shall first define conditions for filtering the request, possibly breaking the chain, and otherwise falling through to handling the next closure in the chain.
 
+```php
+namespace App\Http\Middleware;
+
+...
+
+class IsVideoStreamingAllowed
+{
+    ...
+
+    // If video streaming is not allowed, redirect the user.
+    // Otherwise, continue to the next middleware in the chain
+    public function handle(Request $request, Closure $next): mixed
+    {
+        if (! Config::get('app.allow_video_streams', false)) {
+            return redirect(route('welcome'));
+        }
+
+        return $next($request);
+    }
+}
+```
+
 Every middleware shall be registered in the web kernel.
+
+```php
+// App\Http\Kernel.php
+
+protected $routeMiddleware = [
+    ...
+    'is_video_streaming_allowed' => IsVideoStreamingAllowed::class,
+    ...
+];
+```
 
 ### Requests
 
 Request classes shall suffix `Request`.
 
+```php
+namespace App\Http\Requests;
+
+...
+
+class TransparencyRequest extends FormRequest
+```
+
 Requests shall, in addition to validating form data, collect view data for the controller.
+
+```php
+namespace App\Http\Controllers;
+
+...
+
+class TransparencyController extends Controller
+{
+   ...
+
+    // The form request object passes data to the view
+    public function show(TransparencyRequest $request): View
+    {
+        return view('transparency', [
+            'balances' => $request->getBalances(),
+            'transactions' => $request->getTransactions(),
+            'filterOptions' => $request->getValidDates(),
+            'selectedDate' => $request->getSelectedDate(),
+        ]);
+    }
+}
+```
 
 ### Resources
 
-JSON resource class names shall be of the format `{Model}Resource`. For example, the `AnimeResource` contains the model `Anime`.
+JSON resource class names shall be of the format `{Model}Resource`.
 
-Resource collection class names shall be of the format `{Model}Collection`. For example, the `AnimeCollection` contains the model `Anime`.
+```php
+namespace App\Http\Resources\Wiki\Resource;
 
-Resource classes shall be namespaced first by the Model namespace and then by `{Resource|Collection}`. For example the `AnimeCollection` class is contained in the `App\Http\Resources\Wiki\Collection` namespace.
+...
+
+// JSON API resource class for the Artist model
+class ArtistResource extends BaseResource
+```
+
+Resource collection class names shall be of the format `{Model}Collection`.
+
+```php
+namespace App\Http\Resources\Billing\Collection;
+
+...
+
+// JSON API collection class for the Balance model
+class BalanceCollection extends BaseCollection
+```
+
+Resource classes shall be namespaced first by the Model namespace and then by `{Resource|Collection}`.
+
+```php
+// The model is contained in the Wiki namespace and the class is a JSON API collection class
+namespace App\Http\Resources\Wiki\Collection;
+
+...
+
+class AnimeCollection extends BaseCollection
+```
 
 Resources classes shall define a sensible wrap.
 
+```php
+namespace App\Http\Resources\Wiki\Resource;
+
+...
+
+class EntryResource extends BaseResource
+{
+    ...
+
+    // A sensible wrap
+    // We need this property for scoping
+    public static $wrap = 'entry';
+
+    ...
+}
+```
+
 JSON Resource classes shall check every direct field for inclusion with a matching key in the parser's sparse fieldsets property.
+
+```php
+namespace App\Http\Resources\Wiki\Resource;
+
+...
+
+class EntryResource extends BaseResource
+{
+    ...
+
+    public function toArray($request): array
+    {
+        return [
+            ...
+            'id' => $this->when($this->isAllowedField('id'), $this->entry_id), // check if field is allowed
+            ...
+        ];
+    }
+
+    ...
+}
+```
 
 JSON Resource classes shall check every relation for inclusion with a matching key in the parser's resource inclusion property.
 
+```php
+namespace App\Http\Resources\Wiki\Resource;
+
+...
+
+class EntryResource extends BaseResource
+{
+    ...
+
+    public function toArray($request): array
+    {
+        return [
+            ...
+            'theme' => ThemeResource::make($this->whenLoaded('theme'), $this->parser), // check if relation is loaded
+            ...
+        ];
+    }
+
+    ...
+}
+```
+
 Resource classes shall define the greatest number of sensible include paths, sortable fields and filters.
+
+```php
+namespace App\Http\Resources\Wiki\Collection;
+
+...
+
+class EntryCollection extends BaseCollection
+{
+    ...
+
+    // A sensible list of allowed include paths to make endpoint meaningful
+    public static function allowedIncludePaths(): array
+    {
+        return [
+            'theme',
+            'theme.anime',
+            'videos',
+        ];
+    }
+
+    // A sensible list of allowed sort fields to make the endpoint meaningful
+    public static function allowedSortFields(): array
+    {
+        return [
+            'entry_id',
+            'created_at',
+            'updated_at',
+            'deleted_at',
+            'version',
+            'nsfw',
+            'spoiler',
+            'theme_id',
+        ];
+    }
+
+    // A sensible list of filters to make the endpoint meaningful
+    public static function filters(): array
+    {
+        return [
+            EntryNsfwFilter::class,
+            EntrySpoilerFilter::class,
+            EntryVersionFilter::class,
+            CreatedAtFilter::class,
+            UpdatedAtFilter::class,
+            DeletedAtFilter::class,
+            TrashedFilter::class,
+        ];
+    }
+}
+```
 
 ## Jobs
 
