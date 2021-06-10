@@ -326,7 +326,30 @@ class VideoSeeder extends Seeder
 
 Command class names shall suffix `Command`.
 
+```php
+namespace App\Console\Commands\Billing;
+
+...
+
+class TransactionReconcileCommand extends Command
+```
+
 Commands shall be registered explicitly in the console kernel.
+
+```php
+// App\Console\Kernel.php
+
+/**
+ * The Artisan commands provided by your application.
+ *
+ * @var string[]
+ */
+protected $commands = [
+...
+    TransactionReconcileCommand::class,
+...
+];
+```
 
 ## Contracts
 
