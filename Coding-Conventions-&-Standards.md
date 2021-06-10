@@ -1546,24 +1546,213 @@ class VideoController extends Controller
 
 Test classes shall suffix `Test`.
 
+```php
+namespace Events;
+
+...
+
+class UpdateRelatedIndicesTest extends TestCase
+```
+
 Test classes shall be namespaced to match the app namespace of what's being tested.
+
+```php
+namespace Jobs;
+
+...
+
+class SendDiscordNotificationTest extends TestCase
+```
 
 Test classes shall only add the `RefreshDatabase` trait if any test function in the class creates an object.
 
+```php
+namespace Events;
+
+...
+
+class AnimeTest extends TestCase
+{
+    use RefreshDatabase;
+
+    ...
+
+    public function testAnimeCreatedEventDispatched()
+    {
+        Event::fake();
+
+        Anime::factory()->create(); // creates an object
+
+        Event::assertDispatched(AnimeCreated::class);
+    }
+
+    ...
+}
+```
+
 Test classes shall only add the `WithFaker` trait if any test function in the class requires faker.
+
+```php
+namespace Console;
+
+...
+
+class VideoReconcileTest extends TestCase
+{
+    use WithFaker;
+
+    ...
+
+    public function testDirectoryNoResults()
+    {
+        $fs = Storage::fake('videos');
+
+        $fs->makeDirectory($this->faker->word()); // requires faker
+
+        $this->artisan(VideoReconcileCommand::class)->expectsOutput('No Videos created or deleted or updated');
+    }
+
+    ...
+}
+```
 
 Test classes shall add the `WithoutEvents` trait if any test function in the class creates an object AND events can be suppressed.
 
+```php
+namespace Http\Api\Image;
+
+...
+
+class ImageIndexTest extends TestCase
+{
+    // We can suppress events for all tests
+    use WithoutEvents;
+
+    ...
+}
+```
+
 Test class functions shall invoke the withoutEvents function if any test function in the class requires events but this function does not.
+
+```php
+namespace Http\Api\Anime;
+
+...
+
+class AnimeIndexTest extends TestCase
+{
+    ...
+
+    public function testPaginated()
+    {
+        $this->withoutEvents(); // this test can suppress events
+
+        ...
+    }
+
+    ...
+
+    public function testAllowedIncludePaths()
+    {
+        // $this->withoutEvents(); is not called. We need events to fire for this test function.
+        $allowedPaths = collect(AnimeCollection::allowedIncludePaths());
+        $includedPaths = $allowedPaths->random($this->faker->numberBetween(0, count($allowedPaths)));
+    }
+
+    ...
+}
+```
 
 Test class function PHPDoc descriptions shall describe a functional requirement of the application.
 
+```php
+namespace Rules;
+
+...
+
+class ResourceSiteDomainRuleTest extends TestCase
+{
+    ...
+
+    /**
+     * The Resource Site Domain Rule shall return true if the link matches the site.
+     *
+     * @return void
+     */
+    public function testResourceSiteDomainRulePasses()
+
+    ...
+}
+```
+
 Test class functions shall prefer using faker to hard-coding values.
+
+```php
+// Do this
+$type = $this->faker->word();
+
+// Don't do this
+$type = 'test';
+```
 
 Test class functions shall prefer anonymous classes to test classes for testing interfaces and abstract classes.
 
+```php
+// Do this
+$event = new class implements DiscordMessageEvent
+{
+    ...
+};
+
+$job = new SendDiscordNotification($event);
+
+// Don't do this
+$event = new TestDiscordMessageEvent();
+
+$job = new SendDiscordNotification($event);
+```
+
 Test class function shall prefer mocking services to invoking them.
 
-Test class functions shall minimize the number of objects created while preserving randomness.
+```php
+// Do this
+public function testNoResults()
+{
+    $mock = $this->mock(DigitalOceanBalanceRepository::class);
+
+    $mock->shouldReceive('all')
+        ->once()
+        ->andReturn(Collection::make());
+
+    // bind the mocked instance into the container so that the mock is returned when we ask for this class to be initialized
+    $this->app->instance(DigitalOceanBalanceRepository::class, $mock);
+
+    $this->artisan(BalanceReconcileCommand::class, ['service' => Service::DIGITALOCEAN()->key])->expectsOutput('No Balances created or deleted or updated');
+}
+
+// Don't do this
+public function testNoResults()
+{
+    // The service will be invoked because we do not have a binding for the service repository
+    $this->artisan(BalanceReconcileCommand::class, ['service' => Service::DIGITALOCEAN()->key])->expectsOutput('No Balances created or deleted or updated');
+}
+```
 
 Test class functions shall target one assert for one functional requirement.
+
+```php
+/**
+ * A Discord Notification shall deliver a Discord Message.
+ *
+ * @return void
+ */
+public function testToDiscordMessage()
+{
+    $message = DiscordMessage::create();
+
+    $notification = new DiscordNotification($message);
+
+    // One assertion for one functional requirement
+    static::assertInstanceOf(DiscordMessage::class, $notification->toDiscord(new AnonymousNotifiable()));
+}
+```
