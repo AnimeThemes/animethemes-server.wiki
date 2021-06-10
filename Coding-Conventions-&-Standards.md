@@ -296,7 +296,7 @@ Test classes shall add the `WithoutEvents` trait if any test function in the cla
 
 Test class functions shall invoke the withoutEvents function if any test function in the class requires events but this function does not.
 
-Test class function PHPdoc descriptions shall describe a functional requirement of the application.
+Test class function PHPDoc descriptions shall describe a functional requirement of the application.
 
 Test class functions shall prefer using faker to hard-coding values.
 
