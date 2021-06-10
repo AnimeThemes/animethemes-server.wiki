@@ -551,7 +551,7 @@ public function do()
 public function encoding()
 ```
 
-Avoid constructors and initializing a state for controller unless otherwise necessary.
+Avoid constructors and initializing a state for the controller unless otherwise necessary.
 
 ```php
 namespace App\Http\Controllers\Sitemap;
