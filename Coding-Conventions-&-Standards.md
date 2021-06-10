@@ -1316,7 +1316,54 @@ class AnimePolicy
 
 Provider class names shall suffix `Provider`.
 
+```php
+namespace App\Providers;
+
+...
+
+class PersistentConfigServiceProvider extends AbstractPersistentConfigServiceProvider
+```
+
 Prefer creating new providers to polluting `AppServiceProvider`.
+
+```php
+// Do this
+class LazyLoadingProvider extends ServiceProvider
+{
+    ...
+
+    public function boot()
+    {
+        Model::preventLazyLoading();
+
+        Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
+            $class = get_class($model);
+
+            Log::info("Attempted to lazy load [{$relation}] on model [{$class}]");
+        });
+    }
+
+    ...
+}
+
+// Don't do this
+class AppServiceProvider extends ServiceProvider
+{
+    ...
+
+    public function boot()
+    {
+        Model::preventLazyLoading();
+
+        Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
+            $class = get_class($model);
+
+            Log::info("Attempted to lazy load [{$relation}] on model [{$class}]");
+        });
+    }
+}
+
+```
 
 ## Repositories
 
