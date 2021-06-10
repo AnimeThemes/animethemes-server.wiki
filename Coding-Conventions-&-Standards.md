@@ -392,6 +392,14 @@ final class Service extends Enum implements LocalizedEnum
 
 If an enum is used by a model attribute, implement `LocalizedEnum`.
 
+```php
+namespace App\Enums\Models\Wiki;
+
+...
+
+final class ThemeType extends Enum implements LocalizedEnum
+```
+
 ## Events
 
 Model events shall be namespaced by the model name.
