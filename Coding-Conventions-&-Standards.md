@@ -14,6 +14,8 @@ This page exists to detail coding conventions and standards in this repository i
 - [Events](#events)
 - [Http](#http)
 - [Jobs](#jobs)
+- [Listeners](#listeners)
+- [Mail](#mail)
 - [Models](#models)
 - [Notifications](#notifications)
 - [Pivots](#pivots)
@@ -876,9 +878,23 @@ class SendDiscordNotificationJob implements ShouldQueue
 
 Listeners shall be namespaced by the model name. For example, the `InitializeVideoTags` listener is contained in the `App\Listeners\Wiki\Video` namespace.
 
+```php
+namespace App\Listeners\Video;
+
+...
+
+class InitializeVideoTags
+```
+
 ## Mail
 
 Mail class names shall suffix `Mail`.
+
+```php
+namespace App\Mail;
+
+class InvitationMail extends Mailable
+```
 
 ## Models
 
