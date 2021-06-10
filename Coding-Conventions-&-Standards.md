@@ -34,19 +34,142 @@ animethemes-server shall follow [psr-4](https://www.php-fig.org/psr/psr-4/) auto
 
 Every PHP file shall contain a [strict type declaration](https://www.php.net/manual/en/language.types.declarations.php#language.types.declarations.strict).
 
+```php
+<?php
+
+declare(strict_types=1);
+
+...
+```
+
 Every PHP property, function argument and return value shall contain a [type declaration](https://www.php.net/manual/en/language.types.declarations.php).
+
+```php
+protected string $name;
+
+...
+
+protected function formatEmbedFieldValue(mixed $value): string
+
+...
+```
 
 ### PHPDoc
 
 Every function and property shall contain a [Docblock](https://docs.phpdoc.org/3.0/guide/guides/docblocks.html).
 
+```php
+/**
+ * The array of embed fields.
+ *
+ * @var DiscordEmbedField[]
+ */
+protected array $embedFields = [];
+
+...
+
+/**
+ * Add discord embed field.
+ *
+ * @param DiscordEmbedField $embedField
+ * @return void
+ */
+protected function addEmbedField(DiscordEmbedField $embedField)
+```
+
 Every function and property shall contain a short description.
+
+```php
+/**
+ * Filter set specified by the client. <-- short description
+ *
+ * @var QueryParser
+ */
+protected QueryParser $parser;
+
+...
+
+/**
+ * Build Elasticsearch query. <-- short description
+ *
+ * @return SearchRequestBuilder
+ */
+abstract public function buildQuery(): SearchRequestBuilder;
+```
 
 Every var, param and return annotation shall declare the most explicit typehint possible, within reason. If an array shape is more complex than a depth of 1 or there exist a multitude of expected types, we can leave an ambiguous `array` typehint.
 
+```php
+/**
+ * The list of fields to be included per type.
+ *
+ * @var array
+ */
+protected array $fields;
+
+/**
+ * The list of fields and direction to base sorting on.
+ *
+ * @var array<string, bool>
+ */
+protected array $sorts;
+
+/**
+ * The list of filter conditions to apply to the query.
+ *
+ * @var Condition[]
+ */
+protected array $conditions;
+```
+
 Every unhandled exception shall be annotated.
 
+```php
+/**
+ * Display markdown document.
+ *
+ * @param string $docPath
+ * @return View
+ * @throws HttpException
+ * @throws NotFoundHttpException
+ */
+protected function displayMarkdownDocument(string $docPath): View
+{
+    $document = Jetstream::localizedMarkdownPath($docPath.'.md');
+
+    if ($document === null) {
+        abort(404); // throws HttpException or NotFoundHttpException
+    }
+
+    ...
+}
+```
+
 Prefer importing to using fully qualified names.
+
+```php
+// Do this
+use App\Http\Api\Filter\Anime\AnimeSeasonFilter;
+
+...
+
+public static function filters(): array
+{
+    return [
+        AnimeSeasonFilter::class,
+        ...
+    ];
+}
+
+// Don't do this
+public static function filters(): array
+{
+    return [
+        \App\Http\Api\Filter\Anime\AnimeSeasonFilter::class,
+        ...
+    ];
+}
+```
 
 ### Namespacing
 
