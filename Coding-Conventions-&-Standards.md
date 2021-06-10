@@ -1426,6 +1426,14 @@ class ResourceSiteDomainRule implements Rule
 
 Services shall be instantiated through the service container where possible so that they can be mocked in testing.
 
+```php
+// Do this
+App::make(DigitalOceanBalanceRepository::class)
+
+// Don't do this
+new DigitalOceanBalanceRepository()
+```
+
 ## Factories
 
 Factory classes classes shall suffix `Factory`.
