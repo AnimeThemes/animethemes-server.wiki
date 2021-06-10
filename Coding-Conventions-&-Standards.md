@@ -23,9 +23,9 @@ This page exists to detail coding conventions and standards in this repository i
 - [Providers](#providers)
 - [Repositories](#repositories)
 - [Rules](#rules)
+- [Services](#services)
 - [Factories](#factories)
 - [Seeders](#seeders)
-- [Services](#services)
 - [Routes](#routes)
 - [Tests](#tests)
 
@@ -1438,11 +1438,51 @@ new DigitalOceanBalanceRepository()
 
 Factory classes classes shall suffix `Factory`.
 
+```php
+namespace Database\Factories\Wiki;
+
+...
+
+class AnimeFactory extends Factory
+```
+
 Factory classes shall assign random values for each attribute.
+
+```php
+namespace Database\Factories\Wiki;
+
+...
+
+class AnimeFactory extends Factory
+{
+    ...
+
+    public function definition(): array
+    {
+        return [
+            'slug' => Str::slug($this->faker->words(3, true), '_'),
+            'name' => $this->faker->words(3, true),
+            'year' => intval($this->faker->year()),
+            'season' => AnimeSeason::getRandomValue(),
+            'synopsis' => $this->faker->text,
+        ];
+    }
+
+    ...
+}
+```
 
 ## Seeders
 
 Seeder classes shall suffix `Seeder`.
+
+```php
+namespace Database\Seeders;
+
+...
+
+class SeriesSeeder extends Seeder
+```
 
 ## Routes
 
