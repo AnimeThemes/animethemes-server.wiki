@@ -22,6 +22,7 @@ This page exists to detail coding conventions and standards in this repository i
 - [Policies](#policies)
 - [Providers](#providers)
 - [Repositories](#repositories)
+- [Rules](#rules)
 - [Factories](#factories)
 - [Seeders](#seeders)
 - [Services](#services)
@@ -1391,7 +1392,35 @@ abstract class EloquentRepository implements Repository
 
 Rule class names shall suffix `Rule`.
 
+```php
+namespace App\Rules\Billing;
+
+...
+
+class TransparencyDateRule implements Rule
+```
+
 Rule classes shall define a sensible rule property and __toString function.
+
+```php
+namespace App\Rules\Wiki;
+
+...
+
+class ResourceSiteDomainRule implements Rule
+{
+    ...
+
+    protected string $rule = 'resource_site';
+
+    ...
+
+    public function __toString()
+    {
+        return "{$this->rule}:{$this->site}";
+    }
+}
+```
 
 ## Services
 
