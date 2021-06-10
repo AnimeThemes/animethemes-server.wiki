@@ -103,21 +103,21 @@ Every var, param and return annotation shall declare the most explicit typehint 
 /**
  * The list of fields to be included per type.
  *
- * @var array
+ * @var array <-- ambiguous typehint for array that can be of depth greater than 1
  */
 protected array $fields;
 
 /**
  * The list of fields and direction to base sorting on.
  *
- * @var array<string, bool>
+ * @var array<string, bool> <-- explicit typehint for associative array with expected types for key-value pair
  */
 protected array $sorts;
 
 /**
  * The list of filter conditions to apply to the query.
  *
- * @var Condition[]
+ * @var Condition[] <-- explicit typehint for array of explicit type
  */
 protected array $conditions;
 ```
@@ -178,6 +178,7 @@ Prefer "matching" the most common canonical path of usages.
 ```php
 // App\Contracts\Events\DiscordMessageEvent.php
 
+// DiscordMessageEvent is used by many classes in the App\Event namespace
 namespace App\Contracts\Events;
 ```
 
