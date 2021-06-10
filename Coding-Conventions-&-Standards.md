@@ -841,7 +841,36 @@ class EntryCollection extends BaseCollection
 
 Job class names shall suffix `Job`.
 
+```php
+namespace App\Jobs;
+
+...
+
+class SendDiscordNotificationJob implements ShouldQueue
+```
+
 Jobs shall explicitly define middleware and a sensible retry time limit.
+
+```php
+namespace App\Jobs;
+
+...
+
+class SendDiscordNotificationJob implements ShouldQueue
+{
+    // define middleware
+    public function middleware(): array
+    {
+        return [new RateLimited()];
+    }
+
+    // define sensible retry limit
+    public function retryUntil(): DateTime
+    {
+        return now()->addMinutes(15);
+    }
+}
+```
 
 ## Listeners
 
