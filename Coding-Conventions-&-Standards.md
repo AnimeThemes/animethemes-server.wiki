@@ -216,9 +216,40 @@ namespace App\Mail;
 
 Properties, variables and functions shall use camel casing.
 
+```php
+// Do this
+protected int $createdFailed = 0;
+
+// Don't do this
+protected int $created_failed = 0;
+
+```
+
 Classes shall use pascal casing.
 
+```php
+// Do this
+class SendInvitationMail implements ShouldQueue
+
+// Don't do this
+class Send_Invitation_Email implements ShouldQueue
+```
+
 Names shall be of the format `[a-zA-Z]+`.
+
+```php
+// Do this
+return fn (Video $first, Video $second) => $first->basename <=> $second->basename;
+
+// Do this
+return fn (Video $firstVideo, Video $secondVideo) => $firstVideo->basename <=> $secondVideo->basename;
+
+// Don't do this
+return fn (Video $video1, Video $video2) => $video1->basename <=> $video2->basename;
+
+// Don't do this
+return fn (Video $first_video, Video $second_video) => $first_video->basename <=> $second_video->basename;
+```
 
 ### Visibility
 
