@@ -1131,7 +1131,7 @@ class Anime extends BaseModel
 }
 ```
 
-Pivot class names shall be of the format `{ModelOne|ModelTwo}`. For example, the `AnimeSeries` pivot is the many-to-many relationship between `Anime` and `Series`.
+Pivot class names shall be of the format `{ModelOne|ModelTwo}`.
 
 ```php
 namespace App\Pivots;
@@ -1174,17 +1174,143 @@ class VideoEntry extends BasePivot
 
 ## Policies
 
-Policy class names shall be of the format `{Model}Policy`. For example, the `AnimePolicy` class contains the model `Anime`.
+Policy class names shall be of the format `{Model}Policy`.
+
+```php
+namespace App\Policies\Wiki;
+
+...
+
+// The policy class for the Anime model
+class AnimePolicy
+```
 
 Policy functions shall be explicitly defined for all possible actions on the model.
 
-Policy functions shall only inject the needed objects. For example, if a function always returns true, do not inject a user or model into the function.
+```php
+namespace App\Policies\Wiki;
+
+...
+
+class AnimePolicy
+{
+    public function viewAny(): bool {}
+
+    public function view(): bool {}
+
+    public function create(User $user): bool {}
+
+    public function update(User $user): bool {}
+
+    public function delete(User $user): bool {}
+
+    public function restore(User $user): bool {}
+
+    public function forceDelete(User $user): bool {}
+
+    public function attachAnySeries(User $user): bool {}
+
+    public function attachSeries(User $user, Anime $anime, Series $series): bool {}
+
+    public function detachSeries(User $user): bool {}
+
+    public function attachAnyExternalResource(User $user): bool {}
+
+    public function attachExternalResource(User $user): bool {}
+
+    public function detachExternalResource(User $user): bool {}
+
+    public function attachAnyImage(User $user): bool {}
+
+    public function attachImage(User $user, Anime $anime, Image $image): bool {}
+
+    public function detachImage(User $user): bool {}
+}
+```
+
+Policy functions shall only inject the needed objects.
+
+```php
+namespace App\Policies\Wiki;
+
+...
+
+// The policy class for the Anime model
+class AnimePolicy
+{
+    ...
+
+    // Neither a User or Anime object is needed
+    public function view(): bool
+    {
+        return true;
+    }
+
+    ...
+
+    // A User object is needed but not an Anime object
+    public function update(User $user): bool
+    {
+        return $user->hasCurrentTeamPermission('anime:update');
+    }
+
+    // All injectible objects are needed
+    public function attachSeries(User $user, Anime $anime, Series $series): bool
+    {
+        if (AnimeSeries::where($anime->getKeyName(), $anime->getKey())->where($series->getKeyName(), $series->getKey())->exists()) {
+            return false;
+        }
+
+        return $user->hasCurrentTeamPermission('anime:update');
+    }
+}
+```
 
 Policy functions shall prefer checking the user's current team permission.
 
+```php
+// Do this
+return $user->hasCurrentTeamPermission('anime:update');
+
+// Don't do this
+return $user->hasTeamPermission($team, 'anime:update');
+```
+
 Policy functions shall prefer querying for the existence of a pivot model to loading the models in the relation.
 
-Permissions shall be of the format `{model:action}`. For example, the `AnimePolicy#update` function permission is `anime:update`.
+```php
+// Do this
+if (AnimeImage::where($anime->getKeyName(), $anime->getKey())->where($image->getKeyName(), $image->getKey())->exists()) {
+    return false;
+}
+
+// Don't do this
+if ($anime->images->contains($image)) {
+    return false;
+}
+```
+
+Permissions shall be of the format `{model:action}`.
+
+```php
+namespace App\Policies\Wiki;
+
+...
+
+// The policy class for the Anime model
+class AnimePolicy
+{
+    ...
+
+    // The permission to update an Anime is anime:update
+    public function update(User $user): bool
+    {
+        return $user->hasCurrentTeamPermission('anime:update');
+    }
+
+    ...
+}
+```
 
 ## Providers
 
