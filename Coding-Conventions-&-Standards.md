@@ -1099,15 +1099,78 @@ class Anime extends BaseModel
 
 Notification class names shall suffix `Notification`.
 
+```php
+namespace App\Notifications;
+
+...
+
+class DiscordNotification extends Notification implements ShouldQueue
+```
+
 ## Pivots
 
 Every many-to-many relationship shall have a pivot class.
 
+```php
+namespace App\Models\Wiki;
+
+...
+
+class Anime extends BaseModel
+{
+    ...
+
+    public function series(): BelongsToMany
+    {
+        return $this->belongsToMany('App\Models\Series', 'anime_series', 'anime_id', 'series_id')
+            ->using(AnimeSeries::class)
+            ->withTimestamps();
+    }
+
+    ...
+}
+```
+
 Pivot class names shall be of the format `{ModelOne|ModelTwo}`. For example, the `AnimeSeries` pivot is the many-to-many relationship between `Anime` and `Series`.
+
+```php
+namespace App\Pivots;
+
+...
+
+// This class is the many-to-many relationship between Anime and Series
+class AnimeSeries extends BasePivot
+```
 
 Pivots shall extend BasePivot where possible.
 
+```php
+namespace App\Pivots;
+
+...
+
+class ArtistSong extends BasePivot
+```
+
 Pivots shall prefer dispatchable events to observers.
+
+```php
+namespace App\Pivots;
+
+...
+
+class VideoEntry extends BasePivot
+{
+    ...
+
+    protected $dispatchesEvents = [
+        'created' => VideoEntryCreated::class,
+        'deleted' => VideoEntryDeleted::class,
+    ];
+
+    ...
+}
+```
 
 ## Policies
 
