@@ -255,9 +255,41 @@ return fn (Video $first_video, Video $second_video) => $first_video->basename <=
 
 Prefer `protected` to `private` visibility for properties and functions.
 
+```php
+// Do this
+protected Image $image;
+
+// Do this
+protected function getChangedAttributes(Model $model): Collection
+
+// Don't do this
+private Image $image;
+
+// Don't do this
+private function getChangedAttributes(Model $model): Collection
+```
+
 Limit number of `public` functions where possible.
 
+```php
+// We need to apply the filter in the context of a condition object
+public function applyFilter(Builder $builder): Builder
+
+// Determining if a filter matches the intended scope is internal logic and shouldn't be exposed
+protected function isMatchingScope(Condition $condition): bool
+```
+
 Prefer `public` visibility for constants.
+
+```php
+// Do this
+// We want to use this constant in testing contexts to mock the parser
+public const PARAM_SEARCH = 'q';
+
+// Don't do this
+// We will not be able to use this constant in testing contexts and will need to redefine it or hard-code the value
+public const PARAM_SEARCH = 'q';
+```
 
 ## Concerns
 
