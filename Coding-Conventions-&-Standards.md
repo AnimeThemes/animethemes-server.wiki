@@ -355,6 +355,14 @@ protected $commands = [
 
 Every interface shall be contained in the `App\Contracts` namespace.
 
+```php
+namespace App\Contracts\Repositories;
+
+...
+
+interface Repository
+```
+
 ## Enums
 
 Enum class names shall prefix the model name where possible. For example, `AnimeSeason` is used by the `Anime` model.
