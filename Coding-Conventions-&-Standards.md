@@ -173,9 +173,43 @@ public static function filters(): array
 
 ### Namespacing
 
-Prefer "matching" the most common canonical path of usages. For example, `App\Contracts\Events\DiscordMessageEvent.php` is implemented by `App\Events\Wiki\Anime\AnimeCreated.php` and `App\Events\Billing\Balance\BalanceCreated.php`, among many other classes in the `App\Events` namespace.
+Prefer "matching" the most common canonical path of usages.
 
-Defer "matching" if there do not exist other classes requiring a different namespace. For example, `App\Mail\InvitationMail.php` is the only Mailable in the application, so we will leave it in the `App\Mail` namespace until there exists another Mailable with a different canonical usage.
+```php
+// App\Contracts\Events\DiscordMessageEvent.php
+
+namespace App\Contracts\Events;
+```
+
+```php
+// App\Events\Wiki\Anime\AnimeCreated.php
+
+namespace App\Events\Anime;
+
+...
+
+class AnimeCreated extends AnimeEvent implements DiscordMessageEvent, UpdateRelatedIndicesEvent
+```
+
+```php
+// App\Events\Billing\Balance\BalanceCreated.php
+
+namespace App\Events\Billing\Balance;
+
+...
+
+class BalanceCreated extends BalanceEvent implements DiscordMessageEvent
+```
+
+Defer "matching" if there do not exist other classes requiring a different namespace.
+
+```php
+// App\Mail\InvitationMail.php
+
+// InvitationMail is the only mailable in the application at the time of writing.
+// We will leave it in the App\Mail namespace until there exists another mailable of another concern.
+namespace App\Mail;
+```
 
 ### Naming
 
