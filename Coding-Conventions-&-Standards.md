@@ -295,9 +295,32 @@ public const PARAM_SEARCH = 'q';
 
 Every trait shall be contained in the `App\Concerns` namespace.
 
-Traits shall only be used in cases where multiple inheritance is needed. For example, `ReconcilesVideo` is used by `VideoReconcileCommand` and `VideoSeeder`, both of which are required to extend disparate abstract classes.
+```php
+namespace App\Concerns\Services\Discord;
 
-Trait class names shall be of the format `{SimplePresentVerb}{Concern}`. For example, the `ReconcilesVideo` trait contains the `Reconciles` simple present verb and `Video` concern.
+...
+
+trait HasDiscordEmbedFields
+```
+
+Traits shall only be used in cases where multiple inheritance is needed.
+
+```php
+// This trait is used by two classes that are required to extend disparate abstract classes.
+trait ReconcilesVideoRepositories
+```
+
+```php
+class VideoReconcileCommand extends Command
+{
+    use ReconcilesVideoRepositories;
+```
+
+```php
+class VideoSeeder extends Seeder
+{
+    use ReconcilesVideoRepositories;
+```
 
 ## Console
 
