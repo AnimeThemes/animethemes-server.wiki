@@ -1488,11 +1488,59 @@ class SeriesSeeder extends Seeder
 
 Routes shall be organized into meaningful groups where possible.
 
+```php
+// Search Routes
+Route::get('search', [SearchController::class, 'index'])->name('search.index');
+
+// Billing Resources
+Route::apiResource('balance', BalanceController::class)->only(['index', 'show']);
+Route::apiResource('transaction', TransactionController::class)->only(['index', 'show']);
+
+// Wiki Routes
+Route::apiResource('anime', AnimeController::class)->only(['index', 'show']);
+...
+```
+
 No extraneous route shall be defined or reachable.
+
+```php
+// Only register the show action. We don't need any other action for this object.
+Route::resource('image', ImageController::class)->only('show')->middleware('without_trashed:image');
+```
 
 Every route shall be named.
 
-Middleware shall be assigned during route registration.
+```php
+// Explicitly name the route if not inferred as is done with resource registration
+Route::get('/', [WelcomeController::class, 'show'])->name('welcome');
+```
+
+Prefer assigning middleware during route registration.
+
+```php
+// Do this
+Route::resource('video', VideoController::class)->only('show')->middleware(['is_video_streaming_allowed', 'without_trashed:video']);
+```
+
+```php
+
+namespace App\Http\Controllers;
+
+...
+
+class VideoController extends Controller
+{
+    ...
+
+    public function __construct()
+    {
+        // Do this
+        $this->middleware(['is_video_streaming_allowed', 'without_trashed:video'])->only('show');
+
+        // Don't do this
+        $this->middleware(['is_video_streaming_allowed', 'without_trashed:video']);
+    }
+```
 
 ## Tests
 
