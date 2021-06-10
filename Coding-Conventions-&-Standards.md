@@ -291,7 +291,7 @@ public const PARAM_SEARCH = 'q';
 
 // Don't do this
 // We will not be able to use this constant in testing contexts and will need to redefine it or hard-code the value
-public const PARAM_SEARCH = 'q';
+private const PARAM_SEARCH = 'q';
 ```
 
 ## Concerns
