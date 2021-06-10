@@ -1687,7 +1687,7 @@ class ResourceSiteDomainRuleTest extends TestCase
      *
      * @return void
      */
-    public function testResourceSiteDomainRulePasses()
+    public function testResourceSiteDomainRulePasses() {}
 
     ...
 }
