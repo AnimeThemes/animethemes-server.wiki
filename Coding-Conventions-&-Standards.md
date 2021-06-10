@@ -1369,7 +1369,23 @@ class AppServiceProvider extends ServiceProvider
 
 Repository class names shall suffix `Repository`.
 
+```php
+namespace App\Repositories\Service;
+
+...
+
+class VideoRepository implements Repository
+```
+
 Repository classes shall implement the Repository contract.
+
+```php
+namespace App\Repositories\Eloquent;
+
+...
+
+abstract class EloquentRepository implements Repository
+```
 
 ## Rules
 
