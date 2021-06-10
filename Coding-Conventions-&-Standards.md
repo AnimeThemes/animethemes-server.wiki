@@ -876,7 +876,7 @@ class SendDiscordNotificationJob implements ShouldQueue
 
 ## Listeners
 
-Listeners shall be namespaced by the model name. For example, the `InitializeVideoTags` listener is contained in the `App\Listeners\Wiki\Video` namespace.
+Listeners shall be namespaced by the model name.
 
 ```php
 namespace App\Listeners\Video;
@@ -898,27 +898,202 @@ class InvitationMail extends Mailable
 
 ## Models
 
-Models shall be namespaced by concern. For example, `Anime` is contained in the `App\Models\Wiki` namespace.
+Models shall be namespaced by concern.
+
+```php
+namespace App\Models\Wiki;
+
+...
+
+class Anime extends BaseModel
+```
 
 Models shall be auditable.
 
+```php
+namespace App\Models;
+
+...
+
+abstract class BaseModel extends Model implements Auditable, Nameable
+{
+    ...
+
+    use \OwenIt\Auditing\Auditable;
+
+    ...
+}
+```
+
 Models shall have factories for testing and development.
+
+```php
+namespace App\Models;
+
+...
+
+abstract class BaseModel extends Model implements Auditable, Nameable
+{
+    ...
+
+    use HasFactory;
+
+    ...
+}
+```
 
 Models shall extend BaseModel where possible.
 
+```php
+namespace App\Models\Wiki;
+
+...
+
+class Artist extends BaseModel
+```
+
 Models shall explicitly define fillable attributes.
+
+```php
+namespace App\Models\Wiki;
+
+...
+
+class Image extends BaseModel
+{
+    ...
+
+    protected $fillable = ['path', 'facet', 'size', 'mimetype'];
+
+    ...
+}
+```
 
 Models shall prefer dispatchable events to observers.
 
+```php
+namespace App\Models\Wiki;
+
+...
+
+class ExternalResource extends BaseModel
+{
+    ...
+
+    protected $dispatchesEvents = [
+        'created' => ExternalResourceCreated::class,
+        'deleted' => ExternalResourceDeleted::class,
+        'restored' => ExternalResourceRestored::class,
+        'updated' => ExternalResourceUpdated::class,
+    ];
+
+    ...
+}
+```
+
 Models shall explicitly define the table name and primary key.
+
+```php
+namespace App\Models\Billing;
+
+...
+
+class Transaction extends BaseModel
+{
+    ...
+
+    protected $table = 'transaction';
+
+    protected $primaryKey = 'transaction_id';
+
+    ...
+}
+```
 
 Searchable models shall define relations to eager load when necessary.
 
+```php
+namespace App\Models\Wiki;
+
+...
+
+class Anime extends BaseModel
+{
+    ...
+
+    protected function makeAllSearchableUsing(Builder $query): Builder
+    {
+        return $query->with('synonyms');
+    }
+
+    ...
+}
+```
+
 Searchable models shall define an array that matches the index schema.
+
+```php
+namespace App\Models\Wiki;
+
+...
+
+class Anime extends BaseModel
+{
+    ...
+
+    public function toSearchableArray(): array
+    {
+        $array = $this->toArray();
+        $array['synonyms'] = $this->synonyms->toArray();
+
+        return $array;
+    }
+
+    ...
+}
+```
 
 Models shall explicitly define casts for fields that are not strings, text, or timestamps.
 
+```php
+namespace App\Models\Wiki;
+
+...
+
+class Anime extends BaseModel
+{
+    ...
+
+    protected $casts = [
+        'season' => 'int',
+        'year' => 'int',
+    ];
+
+    ...
+}
+```
+
 Models shall attach pivot classes and timestamps when querying many-to-many relations.
+
+```php
+namespace App\Models\Wiki;
+
+...
+
+class Anime extends BaseModel
+{
+    ...
+
+    public function series(): BelongsToMany
+    {
+        return $this->belongsToMany('App\Models\Series', 'anime_series', 'anime_id', 'series_id')
+            ->using(AnimeSeries::class)
+            ->withTimestamps();
+    }
+
+    ...
+}
+```
 
 ## Notifications
 
