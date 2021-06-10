@@ -391,11 +391,50 @@ If an enum is used by a model attribute, implement `LocalizedEnum`.
 
 ## Events
 
-Model events shall be namespaced by the model name. For example, `Anime` events shall be contained in the `App\Events\Wiki\Anime` namespace.
+Model events shall be namespaced by the model name.
 
-Model event names shall be of the format `{Model|ObservableEvent}`. For example, the `AnimeCreated` event contains the `Anime` model name and `Created` [observable event](https://github.com/laravel/framework/blob/8.x/src/Illuminate/Database/Eloquent/Concerns/HasEvents.php#L95).
+```php
+namespace App\Events\Wiki\Anime;
 
-Model events shall extend an abstract class that holds model references. For example, the `AnimeCreated` event extends the abstract class `AnimeEvent` which holds the `Anime` instance.
+class AnimeCreated extends AnimeEvent implements DiscordMessageEvent, UpdateRelatedIndicesEvent
+```
+
+Model event names shall be of the format `{Model|ObservableEvent}`.
+
+```php
+// Event class for the 'updated' observable event for the Anime model
+class AnimeUpdated extends AnimeEvent implements DiscordMessageEvent, UpdateRelatedIndicesEvent
+```
+
+Model events shall extend an abstract class that holds model references.
+
+```php
+abstract class AnimeEvent
+{
+    ...
+
+    protected Anime $anime; // The Anime instance that fired the event
+
+    ...
+
+    public function __construct(Anime $anime)
+    {
+        $this->anime = $anime;
+    }
+
+    ...
+
+    public function getAnime(): Anime
+    {
+        return $this->anime;
+    }
+}
+```
+
+```php
+// Extends the abstract class with the Anime instance that fired the event
+class AnimeDeleted extends AnimeEvent implements DiscordMessageEvent
+```
 
 ## Http
 
