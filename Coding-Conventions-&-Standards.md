@@ -365,9 +365,27 @@ interface Repository
 
 ## Enums
 
-Enum class names shall prefix the model name where possible. For example, `AnimeSeason` is used by the `Anime` model.
+Enum class names shall prefix the model name where possible.
 
-If the enum is used by multiple models, prefer excluding a prefix. For example, `Service` is used by `Balance` and `Transaction`.
+```php
+namespace App\Enums\Models\Wiki;
+
+...
+
+// Used by the Anime model
+final class AnimeSeason extends Enum implements LocalizedEnum
+```
+
+If the enum is used by multiple models, prefer excluding a prefix.
+
+```php
+namespace App\Enums\Models\Billing;
+
+...
+
+// Used by the Balance and Transaction models
+final class Service extends Enum implements LocalizedEnum
+```
 
 If an enum is used by a model attribute, implement `LocalizedEnum`.
 
