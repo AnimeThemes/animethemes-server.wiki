@@ -10,13 +10,13 @@ information.
 - [Contracts](#contracts)
 - [Enums](#enums)
 - [Events](#events)
+- [Exceptions](#exceptions)
 - [Http](#http)
 - [Jobs](#jobs)
 - [Listeners](#listeners)
 - [Mail](#mail)
 - [Models](#models)
 - [Notifications](#notifications)
-- [Nova](#nova)
 - [Pivots](#pivots)
 - [Policies](#policies)
 - [Providers](#providers)
@@ -58,7 +58,7 @@ This directory contains the events of the project. For example, we have an [`Ani
 
 ### [Exceptions](https://laravel.com/docs/8.x/structure#the-exceptions-directory)
 
-This directory contains the application's exception handler and custom exceptions thrown by the application.
+This directory contains the application's exception handler and custom exceptions thrown by the application. At the time of writing, we have not implemented any custom exceptions.
 
 ### [Http](https://laravel.com/docs/8.x/structure#the-http-directory)
 
@@ -122,27 +122,25 @@ This directory contains the classes that represent Eloquent models. Here we are 
 
 This directory contains the classes that send notifications to various delivery channels. For example, [DiscordNotification](/AnimeThemes/animethemes-server/blob/wiki/app/Notifications/DiscordNotification.php) class sends discord notifications for database updates.
 
-### [Nova](https://nova.laravel.com/docs/3.0/installation.html)
-
 ### [Pivots](https://laravel.com/docs/8.x/eloquent-relationships#defining-custom-intermediate-table-models)
 
 This directory contains the models for pivots that represent many-to-many relationships between two models. For example, the [`AnimeSeries`](/AnimeThemes/animethemes-server/blob/wiki/app/Pivots/AnimeSeries.php) pivot represents the many-to-many relation between the `Anime` and `Series` models.
 
 ### [Policies](https://laravel.com/docs/8.x/authorization#creating-policies)
 
-This directory contains the classes that organize authorization logic for a particular model or resource. For example, the [`AnimePolicy`](/AnimeThemes/animethemes-server/blob/wiki/app/Policies/AnimePolicy.php) defines the users that can perform actions on the `Anime` model.
+This directory contains the classes that organize authorization logic for a particular model or resource. For example, the [`AnimePolicy`](/AnimeThemes/animethemes-server/blob/wiki/app/Policies/AnimePolicy.php) policy defines the users that can perform actions on the `Anime` model.
 
 ### [Providers](https://laravel.com/docs/8.x/providers)
 
-This directory contains the service providers that bootstrap the application. For example, the [`AuthServiceProvider`](/AnimeThemes/animethemes-server/blob/wiki/app/Providers/AuthServiceProvider.php) bootstraps the policies, default password broker and nova gate.
+This directory contains the service providers that bootstrap the application. For example, the [`AuthServiceProvider`](/AnimeThemes/animethemes-server/blob/wiki/app/Providers/AuthServiceProvider.php) provider bootstraps the policies, default password broker and nova gate.
 
 ### Repositories
 
-This directory contains the classes that represent repositories of models. For example, the [`VideoRepository`](/AnimeThemes/animethemes-server/blob/wiki/app/Repositories/Service/VideoRepository.php) represents the collection of `Video` models transformed from the `videos` filesystem disk. These repositories are used in reconciliation processes, where we are performing set reconciliation between a source and destination repository.
+This directory contains the classes that represent repositories of models. For example, the [`VideoRepository`](/AnimeThemes/animethemes-server/blob/wiki/app/Repositories/Service/VideoRepository.php) repository represents the collection of `Video` models transformed from the `videos` filesystem disk. These repositories are used in reconciliation processes, where we are performing set reconciliation between a source and destination repository.
 
 ### [Rules](https://laravel.com/docs/8.x/validation#custom-validation-rules)
 
-This directory contains the classes that perform custom validation. For example, the [`ResourceSiteDomainRule`](/AnimeThemes/animethemes-server/blob/wiki/app/Rules/ResourceSiteDomainRule.php) validates that a link matches the expected domain of the site.
+This directory contains the classes that perform custom validation. For example, the [`ResourceSiteDomainRule`](/AnimeThemes/animethemes-server/blob/wiki/app/Rules/ResourceSiteDomainRule.php) rule validates that a link matches the expected domain of the site.
 
 ### [Scout](https://laravel.com/docs/8.x/scout)
 
