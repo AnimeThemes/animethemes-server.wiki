@@ -888,7 +888,7 @@ class SendDiscordNotificationJob implements ShouldQueue
 Listeners shall be namespaced by the model name.
 
 ```php
-namespace App\Listeners\Video;
+namespace App\Listeners\Wiki\Video;
 
 ...
 
@@ -949,16 +949,6 @@ abstract class BaseModel extends Model implements Auditable, Nameable
 
     ...
 }
-```
-
-Models shall extend BaseModel where possible.
-
-```php
-namespace App\Models\Wiki;
-
-...
-
-class Artist extends BaseModel
 ```
 
 Models shall explicitly define fillable attributes.
@@ -1149,16 +1139,6 @@ namespace App\Pivots;
 
 // This class is the many-to-many relationship between Anime and Series
 class AnimeSeries extends BasePivot
-```
-
-Pivots shall extend BasePivot where possible.
-
-```php
-namespace App\Pivots;
-
-...
-
-class ArtistSong extends BasePivot
 ```
 
 Pivots shall prefer dispatchable events to observers.
@@ -1379,7 +1359,7 @@ class AppServiceProvider extends ServiceProvider
 Repository class names shall suffix `Repository`.
 
 ```php
-namespace App\Repositories\Service;
+namespace App\Repositories\Service\DigitalOcean;
 
 ...
 
