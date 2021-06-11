@@ -112,9 +112,9 @@ These files should not be modified. Some IDEs will make these files read-only by
 
 [`package.json`](/AnimeThemes/animethemes-server/blob/wiki/package.json) contains project information like version and scripts. Most importantly, it contains npm dependencies that are needed for the project to function.
 
-[`phpstan.neon`](/AnimeThemes/animethemes-server/blob/wiki/phpstan.neon) is the configuration file for PHPStan and Larastan. It provides the Larastan extension, paths to analyze, errors to ignore, the strictness level, etc.
+[`phpstan.neon`](/AnimeThemes/animethemes-server/blob/wiki/phpstan.neon) is the configuration file for PHPStan and Larastan, our static code analysis tools. It provides the Larastan extension, paths to analyze, errors to ignore, the strictness level, etc.
 
-[`phpunit.xml`](/AnimeThemes/animethemes-server/blob/wiki/phpunit.xml) is the configuration file for PHPUnit. This is a stub provided by the framework with sensible defaults for a testing environment that we have extended for our project.
+[`phpunit.xml`](/AnimeThemes/animethemes-server/blob/wiki/phpunit.xml) is the configuration file for PHPUnit, our testing framework tool. This is a stub provided by the framework with sensible defaults for a testing environment that we have extended for our project.
 
 [`server.php`](/AnimeThemes/animethemes-server/blob/wiki/server.php) provides a convenient way to test a Laravel application without needing to installed a web server.
 
