@@ -104,14 +104,14 @@ directory.
 
 ```sh
 # Import Models
-php artisan scout:import "App\Models\Anime"
-php artisan scout:import "App\Models\Artist"
-php artisan scout:import "App\Models\Entry"
-php artisan scout:import "App\Models\Series"
-php artisan scout:import "App\Models\Song"
-php artisan scout:import "App\Models\Synonym"
-php artisan scout:import "App\Models\Theme"
-php artisan scout:import "App\Models\Video"
+php artisan scout:import "App\Models\Wiki\Anime"
+php artisan scout:import "App\Models\Wiki\Artist"
+php artisan scout:import "App\Models\Wiki\Entry"
+php artisan scout:import "App\Models\Wiki\Series"
+php artisan scout:import "App\Models\Wiki\Song"
+php artisan scout:import "App\Models\Wiki\Synonym"
+php artisan scout:import "App\Models\Wiki\Theme"
+php artisan scout:import "App\Models\Wiki\Video"
 ```
 
 ## Running
