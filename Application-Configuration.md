@@ -6,20 +6,12 @@ information.
 
 Here we will configure the basic attributes of the application for our development environment.
 
-- [Framework Properties](#framework-properties)
-  - [APP_NAME](#app_name)
-  - [APP_ENV](#app_env)
-  - [APP_DEBUG](#app_debug)
-  - [APP_URL](#app_url)
-  - [ASSET_URL](#asset_url)
-  - [APP_KEY](#app_key)
-- [Custom Properties](#custom-properties)
-  - [ALLOW_VIDEO_STREAMS](#allow_video_streams)
-  - [ALLOW_DISCORD_NOTIFICATIONS](#allow_discord_notifications)
-
-## Framework Properties
-
-These properties are provided by the framework.
+- [APP_NAME](#app_name)
+- [APP_ENV](#app_env)
+- [APP_DEBUG](#app_debug)
+- [APP_URL](#app_url)
+- [ASSET_URL](#asset_url)
+- [APP_KEY](#app_key)
 
 ### APP_NAME
 
@@ -58,19 +50,3 @@ For local environments, we can leave this `null` as we are compiling and publish
 This key is used by the Illuminate encrypter service and should be set to a random, 32 character string, otherwise these encrypted strings will not be safe.
 
 Run `php artisan key:generate` to set this value.
-
-## Custom Properties
-
-These properties are feature flags that are specific to AnimeThemes.
-
-### ALLOW_VIDEO_STREAMS
-
-When video streams are allowed, requests to the video.show route will stream video. If disabled, requests to the video.show route will redirect the user to the welcome page.
-
-If we do not have an access token to the video repository or own testing bucket, it is recommended to leave this value `false`. If set to `true`, we need to ensure that we have configured the needed properties for the `videos` disk in the `config/filesystems.php` file.
-
-### ALLOW_DISCORD_NOTIFICATIONS
-
-When discord notifications are allowed, event listeners shall send discord notifications to the configured discord channel through the configured bot. If discord notifications are not allowed, event listeners shall not send discord notifications.
-
-We may leave this as `false` if we do not want to dispatch discord notifications. If set to `true`, we need to ensure that we have configured the needed properties for the `discord` service in the `config/services.php` file AND the needed properties for our desired [queue worker](https://laravel.com/docs/8.x/queues#running-the-queue-worker) in `config/queue.php` to process the dispatched jobs to the configured service.
