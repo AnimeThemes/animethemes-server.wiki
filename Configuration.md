@@ -14,6 +14,7 @@ This guide covers configurations that expose settings to the `.env` file. This g
 - [Cache](#cache)
 - [Database](#database)
 - [Enlightn](#enlightn)
+- [Feature Flags](#feature-flags)
 - [Filesystems](#filesystems)
 - [Horizon](#horizon)
 - [Jetstream](#jetstream)
@@ -25,6 +26,7 @@ This guide covers configurations that expose settings to the `.env` file. This g
 - [Secure Headers](#secure-headers)
 - [Services](#services)
 - [Session](#session)
+- [Teams](#teams)
 - [Telescope](#telescope)
 
 ## Application
@@ -81,6 +83,24 @@ Enlightn scans the application to provide actionable recommendations on improvin
 
 **File:** `config/enlightn.php`
 
+## Feature Flags
+
+These properties are feature flags.
+
+### ALLOW_VIDEO_STREAMS
+
+When video streams are allowed, requests to the video.show route will stream video. If disabled, requests to the video.show route will redirect the user to the welcome page.
+
+If we do not have an access token to the video repository or own testing bucket, it is recommended to leave this value `false`. If set to `true`, we need to ensure that we have configured the needed properties for the `videos` disk in the `config/filesystems.php` file.
+
+### ALLOW_DISCORD_NOTIFICATIONS
+
+When discord notifications are allowed, event listeners shall send discord notifications to the configured discord channel through the configured bot. If discord notifications are not allowed, event listeners shall not send discord notifications.
+
+We may leave this as `false` if we do not want to dispatch discord notifications. If set to `true`, we need to ensure that we have configured the needed properties for the `discord` service in the `config/services.php` file AND the needed properties for our desired [queue worker](https://laravel.com/docs/8.x/queues#running-the-queue-worker) in `config/queue.php` to process the dispatched jobs to the configured service.
+
+**File:** `config/flags.php`
+
 ## Filesystems
 
 These properties define "disks" that represent a particular storage driver and storage location. Configuration for drivers are detailed [here](https://laravel.com/docs/8.x/filesystem#driver-prerequisites).
@@ -97,7 +117,7 @@ These properties define the behavior for the driver used to hash passwords. The 
 
 ## Horizon
 
-Horizon provides a dashboard and code-driven configuration for our Redis queues. Horizon allows us to easily monitor key metrics of our queue system such as job throughput, runtime, and job failures. In our application, we authorize access to horizon through a team identified by the `HORIZON_TEAM_ID` property.
+Horizon provides a dashboard and code-driven configuration for our Redis queues. Horizon allows us to easily monitor key metrics of our queue system such as job throughput, runtime, and job failures.
 
 **Remark:** Horizon is dependent on Redis and PHP extensions `pcntl` and `posix` which are not ported to Windows. A Linux environment and Redis are required prerequisites. Horizon can still be accessed if not properly configured. The application will still function without Horizon being properly configured. In fact, composer is configured to ignore the platform requirements that Horizon needs.
 
@@ -140,8 +160,6 @@ Nova is a code-driven administration panel that allows us to manage our reposito
 `NOVA_GUARD` defines the authentication guard that will be used to protect Nova routes. We can leave this as `null` to use the default auth guard.
 
 `NOVA_PASSWORDS` defines the password broker that will be used when passwords are reset. We can leave this as `null` to use the default broker.
-
-`NOVA_TEAM_ID` defines the team that we authorize access to nova through. By default, this gate is bypassed on local environments, so if we need quick access to nova for our development needs, we can leave this as `null`.
 
 **File:** `config/nova.php`
 
@@ -212,6 +230,18 @@ These properties define the session store used by the application.
 `SESSION_SECURE_COOKIE`, if enabled, will only send session cookies back to the server if the browser has a HTTPS connection. This is `disabled` by default as we likely do not have this configured for a local environment.
 
 **File:** `config/session.php`
+
+## Teams
+
+These properties define the teams that grant access to various parts of the application.
+
+`HORIZON_TEAM_ID` grants access to [Horizon](#horizon).
+
+`NOVA_TEAM_ID` grants access to [Nova](#nova).
+
+`TELESCOPE_TEAM_ID` grants access to [Telescope](#telescope).
+
+**File:** `config/teams.php`
 
 ## Telescope
 
