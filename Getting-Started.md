@@ -22,7 +22,6 @@ Route|Description|Authenticated
 `/`|Welcome page|No
 `/admin`|Administration Panel (Nova)|Yes
 `/api`|Base URL for API endpoints|No
-`/api/docs`|API Documentation|No
 `/community`|Community Index|No
 `/dashboard`|Dashboard|Yes
 `/donate`|Donations|No
