@@ -152,7 +152,7 @@ Prefer importing to using fully qualified names.
 
 ```php
 // Do this
-use App\Http\Api\Filter\Anime\AnimeSeasonFilter;
+use App\Http\Api\Filter\Wiki\Anime\AnimeSeasonFilter;
 
 ...
 
@@ -168,7 +168,7 @@ public static function filters(): array
 public static function filters(): array
 {
     return [
-        \App\Http\Api\Filter\Anime\AnimeSeasonFilter::class,
+        \App\Http\Api\Filter\Wiki\Anime\AnimeSeasonFilter::class,
         ...
     ];
 }
@@ -188,7 +188,7 @@ namespace App\Contracts\Events;
 ```php
 // App\Events\Wiki\Anime\AnimeCreated.php
 
-namespace App\Events\Anime;
+namespace App\Events\Wiki\Anime;
 
 ...
 
@@ -306,7 +306,7 @@ namespace App\Concerns\Services\Discord;
 trait HasDiscordEmbedFields
 ```
 
-Traits shall only be used in cases where multiple inheritance is needed.
+Traits shall only be used in cases where multiple inheritance is needed. Otherwise, use an abstract class.
 
 ```php
 // This trait is used by two classes that are required to extend disparate abstract classes.
@@ -670,7 +670,7 @@ namespace App\Http\Requests;
 class TransparencyRequest extends FormRequest
 ```
 
-Requests shall, in addition to validating form data, collect view data for the controller.
+Requests shall, in addition to validating form data, function as data transfer objects.
 
 ```php
 namespace App\Http\Controllers;
@@ -1535,7 +1535,7 @@ class VideoController extends Controller
 Test classes shall suffix `Test`.
 
 ```php
-namespace Events;
+namespace Tests\Unit\Events;
 
 ...
 
@@ -1545,7 +1545,7 @@ class UpdateRelatedIndicesTest extends TestCase
 Test classes shall be namespaced to match the app namespace of what's being tested.
 
 ```php
-namespace Jobs;
+namespace Tests\Feature\Jobs;
 
 ...
 
@@ -1555,7 +1555,7 @@ class SendDiscordNotificationTest extends TestCase
 Test classes shall only add the `RefreshDatabase` trait if any test function in the class creates an object.
 
 ```php
-namespace Events;
+namespace Tests\Feature\Events;
 
 ...
 
@@ -1581,7 +1581,7 @@ class AnimeTest extends TestCase
 Test classes shall only add the `WithFaker` trait if any test function in the class requires faker.
 
 ```php
-namespace Console;
+namespace Tests\Feature\Console;
 
 ...
 
@@ -1607,7 +1607,7 @@ class VideoReconcileTest extends TestCase
 Test classes shall add the `WithoutEvents` trait if any test function in the class creates an object AND events can be suppressed.
 
 ```php
-namespace Http\Api\Image;
+namespace Tests\Feature\Http\Api\Wiki\Image;
 
 ...
 
@@ -1623,7 +1623,7 @@ class ImageIndexTest extends TestCase
 Test class functions shall invoke the withoutEvents function if any test function in the class requires events but this function does not.
 
 ```php
-namespace Http\Api\Anime;
+namespace Tests\Feature\Http\Api\Anime;
 
 ...
 
@@ -1654,7 +1654,7 @@ class AnimeIndexTest extends TestCase
 Test class function PHPDoc descriptions shall describe a functional requirement of the application.
 
 ```php
-namespace Rules;
+namespace Tests\Unit\Rules;
 
 ...
 
