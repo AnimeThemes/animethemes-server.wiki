@@ -34,7 +34,7 @@ These directories are detailed **[here](/AnimeThemes/animethemes-server/wiki/The
 
 This directory contains the `app.php` file that bootstraps the framework. There also exists a `cache` directory that contains framework generated files for optimization such as route, service and event cache files.
 
-These files should not be modified. In some instances, these files may need to be deleted. For example, if we are removing a package with a service provider, and we are experiencing an issue when autoloading.
+These files should not be modified. In some cases, we may want to delete files within the `cache` directory if the application is raising exceptions when trying to read from them.
 
 ## The [`config`](https://laravel.com/docs/8.x/structure#the-config-directory) Directory
 
