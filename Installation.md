@@ -95,7 +95,7 @@ directory.
 
 * Migrate the database with `php artisan migrate`.
 
-* Import database from wiki dump, which can be found
+* Import database from the `animethemes-db-dump.sql` wiki dump for the targeted release. Database dumps are hosted
   [here](https://github.com/AnimeThemes/animethemes-db-dump/).
 
 * If we have configured Elasticsearch, ensure an instance is running and execute the index migrations with `php artisan elastic:migrate`.
