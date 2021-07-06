@@ -22,7 +22,6 @@ information.
 - [Providers](#providers)
 - [Repositories](#repositories)
 - [Rules](#rules)
-- [Scout](#scout)
 - [Services](#services)
 - [View](#view)
 
@@ -36,11 +35,11 @@ This directory contains actions that correspond to a Jetstream or Fortify featur
 
 ### Concerns
 
-This directory contains the traits of the project. The name `Concerns` has been adopted to match the convention of Laravel. For example, we have a [`ReconcilesVideo`](/AnimeThemes/animethemes-server/blob/wiki/app/Concerns/Reconcile/ReconcilesVideo.php) trait for our video seeder and reconcile:video console command.
+This directory contains the traits of the project. The name `Concerns` has been adopted to match the convention of Laravel. For example, we have a [`ReconcilesVideoRepositories`](/AnimeThemes/animethemes-server/blob/wiki/app/Concerns/Reconcile/Wiki/ReconcilesVideoRepositories.php) trait for our video seeder and reconcile:video console command.
 
 ### [Console](https://laravel.com/docs/8.x/structure#the-console-directory)
 
-The console directory contains custom Artisan commands for the application. For example, we have a [`db:dump`](/AnimeThemes/animethemes-server/blob/wiki/app/Console/Commands/DatabaseDumpCommand.php) command that can produce a database dump of our wiki-related tables intended for developers to seed their local database with.
+The console directory contains custom Artisan commands for the application. For example, we have a [`db:dump`](/AnimeThemes/animethemes-server/blob/wiki/app/Console/Commands/Wiki/DatabaseDumpCommand.php) command that can produce a database dump of our wiki-related tables intended for developers to seed their local database with.
 
 ### [Contracts](https://laravel.com/docs/8.x/contracts)
 
@@ -48,13 +47,13 @@ This directory contains the interfaces of the project. The name `Contracts` has 
 
 ### Enums
 
-This directory contains the enums of the project. For example, we have an [`AnimeSeason`](/AnimeThemes/animethemes-server/blob/wiki/app/Enums/AnimeSeason.php) enum to represent the Winter, Spring, Summer and Fall anime seasons. These classes are powered by the [`BenSampo/laravel-enum`](https://github.com/BenSampo/laravel-enum) dependency.
+This directory contains the enums of the project. For example, we have an [`AnimeSeason`](/AnimeThemes/animethemes-server/blob/wiki/app/Enums/Models/Wiki/AnimeSeason.php) enum to represent the Winter, Spring, Summer and Fall anime seasons. These classes are powered by the [`BenSampo/laravel-enum`](https://github.com/BenSampo/laravel-enum) dependency.
 
 Note: At the time of writing, php does not natively support enums.
 
 ### [Events](https://laravel.com/docs/8.x/structure#the-events-directory)
 
-This directory contains the events of the project. For example, we have an [`AnimeCreated`](/AnimeThemes/animethemes-server/blob/wiki/app/Events/Anime/AnimeCreated.php) event registered to the `created` hook of an `Anime` model.
+This directory contains the events of the project. For example, we have an [`AnimeCreated`](/AnimeThemes/animethemes-server/blob/wiki/app/Events/Wiki/Anime/AnimeCreated.php) event registered to the `created` hook of an `Anime` model.
 
 ### [Exceptions](https://laravel.com/docs/8.x/structure#the-exceptions-directory)
 
@@ -68,7 +67,7 @@ This directory contains classes that handle requests and produce responses.
 
 This directory contains classes related to the JSON:API implementing classes.
 
-The `Filter` directory contains JSON:API filters. For example, the [`AnimeYearFilter`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Api/Filter/Anime/AnimeYearFilter.php) allows us to filter on the `year` field of the `Anime` resource.
+The `Filter` directory contains JSON:API filters. For example, the [`AnimeYearFilter`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Api/Filter/Wiki/Anime/AnimeYearFilter.php) allows us to filter on the `year` field of the `Anime` resource.
 
 The `Condition` directory contains classes related to building filter criteria. For example, the [`TrashedCondition`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Api/Condition/TrashedCondition.php) provides filter criteria to filter on the trashed status of a model.
 
@@ -76,7 +75,7 @@ The `Condition` directory contains classes related to building filter criteria. 
 
 This directory contains controllers classes.
 
-The `Api` directory contains controllers that handle JSON:API requests. For example, the [`AnimeController`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Controllers/Api/AnimeController.php) class handles requests to the `/api/anime` and `/api/anime/{slug}` endpoints, which both return JSON responses of anime resources.
+The `Api` directory contains controllers that handle JSON:API requests. For example, the [`AnimeController`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Controllers/Api/Wiki/AnimeController.php) class handles requests to the `/api/anime` and `/api/anime/{slug}` endpoints, which both return JSON responses of anime resources.
 
 The `Auth` directory contains controllers that handle Authentication requests. For example, the [`RegisterController`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Controllers/Auth/RegisterController.php) handles registration of new users.
 
@@ -84,9 +83,9 @@ The `Document` directory contains controllers that handle requests to static pag
 
 The `Sitemap` directory contains controllers that handle requests to sitemaps. For example, the [`EncodingSitemapController`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Controllers/Sitemap/EncodingSitemapController.php) handles requests to the encoding sitemap, which lists the pages available for the Encoding Index.
 
-[`ImageController`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Controllers/ImageController.php) and [`VideoController`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Controllers/VideoController.php) handles requests to stream images and videos from object storage, respectively.
+[`ImageController`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Controllers/Wiki/ImageController.php) and [`VideoController`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Controllers/Wiki/VideoController.php) handles requests to stream images and videos from object storage, respectively.
 
-[`TransparencyController`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Controllers/TransparencyController.php) handles requests to the Transparency Page.
+[`TransparencyController`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Controllers/Billing/TransparencyController.php) handles requests to the Transparency Page.
 
 [`WelcomeController`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Controllers/WelcomeController.php) handles requests to the Welcome Page.
 
@@ -100,23 +99,23 @@ This directory contains the form request classes used for request validation. Fo
 
 #### [Resources](https://laravel.com/docs/8.x/eloquent-resources)
 
-This directory contains the API resources that transform eloquent models to JSON responses. For example, the [`AnimeResource`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Resources/AnimeResource.php) transforms an Anime model to a JSON response-friendly array.
+This directory contains the API resources that transform eloquent models to JSON responses. For example, the [`AnimeResource`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Resources/Wiki/Resource/AnimeResource.php) transforms an Anime model to a JSON response-friendly array.
 
 ### [Jobs](https://laravel.com/docs/8.x/queues#creating-jobs)
 
-This directory contains the classes of queueable jobs for the application. For example, the [`SendDiscordNotification`](/AnimeThemes/animethemes-server/blob/wiki/app/Jobs/SendDiscordNotification.php) queues a discord notification.
+This directory contains the classes of queueable jobs for the application. For example, the [`SendDiscordNotificationJob`](/AnimeThemes/animethemes-server/blob/wiki/app/Jobs/SendDiscordNotificationJob.php) queues a discord notification.
 
 ### [Listeners](https://laravel.com/docs/8.x/events#defining-listeners)
 
-This directory contains the classes that handle events. For example, the [`SendInvitationMail`](/AnimeThemes/animethemes-server/blob/wiki/app/Listeners/Invitation/SendInvitationMail.php) listener handles an InvitationCreated event by sending an invitation email.
+This directory contains the classes that handle events. For example, the [`SendInvitationMail`](/AnimeThemes/animethemes-server/blob/wiki/app/Listeners/Auth/Invitation/SendInvitationMail.php) listener handles an InvitationCreated event by sending an invitation email.
 
 ### [Mail](https://laravel.com/docs/8.x/mail#generating-mailables)
 
-This directory contains the classes that represent the emails that can be sent by the application. For example, the [`InvitationEmail`](/AnimeThemes/animethemes-server/blob/wiki/app/Mail/InvitationEmail.php) mail builds an invitation email from the [`invitation.blade.php`](/AnimeThemes/animethemes-server/blob/wiki/resources/views/email/invitation.blade.php) view.
+This directory contains the classes that represent the emails that can be sent by the application. For example, the [`InvitationMail`](/AnimeThemes/animethemes-server/blob/wiki/app/Mail/InvitationMail.php) mail builds an invitation email from the [`invitation.blade.php`](/AnimeThemes/animethemes-server/blob/wiki/resources/views/email/invitation.blade.php) view.
 
 ### [Models](https://laravel.com/docs/8.x/eloquent)
 
-This directory contains the classes that represent Eloquent models. Here we are defining the primary relational objects of the application and registering behaviors to packages like scout and auditing. For example, the [`Anime`](/AnimeThemes/animethemes-server/blob/wiki/app/Models/Anime.php) model represents an Anime object and its events, attributes, relations, etc.
+This directory contains the classes that represent Eloquent models. Here we are defining the primary relational objects of the application and registering behaviors to packages like scout and auditing. For example, the [`Anime`](/AnimeThemes/animethemes-server/blob/wiki/app/Models/Wiki/Anime.php) model represents an Anime object and its events, attributes, relations, etc.
 
 ### [Notifications](https://laravel.com/docs/8.x/notifications)
 
@@ -128,7 +127,7 @@ This directory contains the models for pivots that represent many-to-many relati
 
 ### [Policies](https://laravel.com/docs/8.x/authorization#creating-policies)
 
-This directory contains the classes that organize authorization logic for a particular model or resource. For example, the [`AnimePolicy`](/AnimeThemes/animethemes-server/blob/wiki/app/Policies/AnimePolicy.php) policy defines the users that can perform actions on the `Anime` model.
+This directory contains the classes that organize authorization logic for a particular model or resource. For example, the [`AnimePolicy`](/AnimeThemes/animethemes-server/blob/wiki/app/Policies/Wiki/AnimePolicy.php) policy defines the users that can perform actions on the `Anime` model.
 
 ### [Providers](https://laravel.com/docs/8.x/providers)
 
@@ -136,23 +135,19 @@ This directory contains the service providers that bootstrap the application. Fo
 
 ### Repositories
 
-This directory contains the classes that represent repositories of models. For example, the [`VideoRepository`](/AnimeThemes/animethemes-server/blob/wiki/app/Repositories/Service/VideoRepository.php) repository represents the collection of `Video` models transformed from the `videos` filesystem disk. These repositories are used in reconciliation processes, where we are performing set reconciliation between a source and destination repository.
+This directory contains the classes that represent repositories of models. For example, the [`VideoRepository`](/AnimeThemes/animethemes-server/blob/wiki/app/Repositories/Service/DigitalOcean/VideoRepository.php) repository represents the collection of `Video` models transformed from the `videos` filesystem disk. These repositories are used in reconciliation processes, where we are performing set reconciliation between a source and destination repository.
 
 ### [Rules](https://laravel.com/docs/8.x/validation#custom-validation-rules)
 
-This directory contains the classes that perform custom validation. For example, the [`ResourceSiteDomainRule`](/AnimeThemes/animethemes-server/blob/wiki/app/Rules/ResourceSiteDomainRule.php) rule validates that a link matches the expected domain of the site.
-
-### [Scout](https://laravel.com/docs/8.x/scout)
-
-This directory contains classes related to searching models.
-
-The `Elastic` directory contains payloads for querying models within an Elasticsearch instance.
+This directory contains the classes that perform custom validation. For example, the [`ResourceSiteDomainRule`](/AnimeThemes/animethemes-server/blob/wiki/app/Rules/Wiki/ResourceSiteDomainRule.php) rule validates that a link matches the expected domain of the site.
 
 ### Services
 
-This directory contains classes that pertain to external services.
+This directory contains classes that pertain to external services or single actions.
 
-The `Discord` directory contains classes related to Discord.
+For example, the [`DiscordEmbedField`](/AnimeThemes/animethemes-server/blob/wiki/app/Services/Discord/DiscordEmbedField.php) class pertains to formatting a [Discord embed field](https://discord.com/developers/docs/resources/channel#embed-object-embed-field-structure).
+
+For example, the [`DiscoverRelationCollection`](/AnimeThemes/animethemes-server/blob/wiki/app/Services/Http/Resources/DiscoverRelationCollection.php) class matches a ResourceCollection class to a query builder model.
 
 ### [View](https://jetstream.laravel.com/2.x/concept-overview.html#layouts)
 
