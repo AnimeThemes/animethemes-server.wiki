@@ -85,7 +85,7 @@ Enlightn scans the application to provide actionable recommendations on improvin
 
 ## Feature Flags
 
-These properties are feature flags.
+These properties are the flags that toggle application features.
 
 ### ALLOW_VIDEO_STREAMS
 
