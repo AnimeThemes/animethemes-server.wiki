@@ -99,6 +99,10 @@ When discord notifications are allowed, event listeners shall send discord notif
 
 We may leave this as `false` if we do not want to dispatch discord notifications. If set to `true`, we need to ensure that we have configured the needed properties for the `discord` service in the `config/services.php` file AND the needed properties for our desired [queue worker](https://laravel.com/docs/8.x/queues#running-the-queue-worker) in `config/queue.php` to process the dispatched jobs to the configured service.
 
+### ALLOW_VIEW_RECORDING
+
+When set to true, a view will be created for the viewable model in the show action of the resource controller. When set to false, a view will not be recorded. By default, this flag is set to false.
+
 **File:** `config/flags.php`
 
 ## Filesystems
