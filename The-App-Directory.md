@@ -69,7 +69,7 @@ This directory contains classes related to the JSON:API implementing classes.
 
 The `Filter` directory contains JSON:API filters. For example, the [`AnimeYearFilter`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Api/Filter/Wiki/Anime/AnimeYearFilter.php) allows us to filter on the `year` field of the `Anime` resource.
 
-The `Condition` directory contains classes related to building filter criteria. For example, the [`TrashedCondition`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Api/Condition/TrashedCondition.php) provides filter criteria to filter on the trashed status of a model.
+The `Criteria` directory contains classes related to building API Query Criteria. For example, the [`TrashedCriteria`](/AnimeThemes/animethemes-server/blob/wiki/app/Http/Api/Criteria/Filter/TrashedCriteria.php) provides filter criteria to filter on the trashed status of a model.
 
 #### [Controllers](https://laravel.com/docs/8.x/controllers)
 
@@ -111,7 +111,7 @@ This directory contains the classes that handle events. For example, the [`SendI
 
 ### [Mail](https://laravel.com/docs/8.x/mail#generating-mailables)
 
-This directory contains the classes that represent the emails that can be sent by the application. For example, the [`InvitationMail`](/AnimeThemes/animethemes-server/blob/wiki/app/Mail/InvitationMail.php) mail builds an invitation email from the [`invitation.blade.php`](/AnimeThemes/animethemes-server/blob/wiki/resources/views/email/invitation.blade.php) view.
+This directory contains the classes that represent the emails that can be sent by the application. For example, the [`InvitationMail`](/AnimeThemes/animethemes-server/blob/wiki/app/Mail/InvitationMail.php) mail builds an invitation email from the [`invitation.blade.php`](/AnimeThemes/animethemes-server/blob/wiki/resources/views/mail/invitation.blade.php) view.
 
 ### [Models](https://laravel.com/docs/8.x/eloquent)
 
