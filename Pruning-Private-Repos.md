@@ -34,6 +34,8 @@ Laravel Nova is a code-driven administration panel that allows us to manage our 
 
 Remove the `app/Nova` directory.
 
+Remove the `PersistentConfigServiceProvider.php` file in the `app/Providers` directory.
+
 Remove the `NovaServiceProvider.php` file in the `app/Providers` directory.
 
 ### Config
