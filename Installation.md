@@ -105,12 +105,12 @@ directory.
 ```sh
 # Import Models
 php artisan scout:import "App\Models\Wiki\Anime"
+php artisan scout:import "App\Models\Wiki\Anime\AnimeSynonym"
+php artisan scout:import "App\Models\Wiki\Anime\AnimeTheme"
+php artisan scout:import "App\Models\Wiki\Anime\Theme\AnimeThemeEntry"
 php artisan scout:import "App\Models\Wiki\Artist"
-php artisan scout:import "App\Models\Wiki\Entry"
 php artisan scout:import "App\Models\Wiki\Series"
 php artisan scout:import "App\Models\Wiki\Song"
-php artisan scout:import "App\Models\Wiki\Synonym"
-php artisan scout:import "App\Models\Wiki\Theme"
 php artisan scout:import "App\Models\Wiki\Video"
 ```
 
