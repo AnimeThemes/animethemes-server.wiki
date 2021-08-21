@@ -86,9 +86,9 @@ Every function and property shall contain a short description.
 /**
  * Filter set specified by the client. <-- short description
  *
- * @var QueryParser
+ * @var Query
  */
-protected QueryParser $parser;
+protected Query $query;
 
 ...
 
