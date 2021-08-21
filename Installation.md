@@ -111,6 +111,7 @@ php artisan scout:import "App\Models\Wiki\Anime\Theme\AnimeThemeEntry"
 php artisan scout:import "App\Models\Wiki\Artist"
 php artisan scout:import "App\Models\Wiki\Series"
 php artisan scout:import "App\Models\Wiki\Song"
+php artisan scout:import "App\Models\Wiki\Studio"
 php artisan scout:import "App\Models\Wiki\Video"
 ```
 
