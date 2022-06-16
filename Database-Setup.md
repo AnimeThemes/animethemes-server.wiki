@@ -60,7 +60,7 @@ Where we can adjust the database, username and password to our liking.
 
 ## SQLite
 
-**Remark:** Version 3.8.8+ is required.
+**Remark:** Version 3.32.0+ is required.
 
 **Remark:** Ensure that the `pdo_sqlite` php extension is enabled in your `php.ini`.
 
