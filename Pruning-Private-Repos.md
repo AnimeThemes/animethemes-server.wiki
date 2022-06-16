@@ -6,8 +6,6 @@ information.
 
 This guide exists to help developers prune private repositories. By default, access to these repositories is required for a functional local instance of AnimeThemes. We must perform additional steps for our instance to be functional if we do not have access.
 
-- [Enlightn Pro](#enlightn-pro)
-  - [Composer](#composer)
 - [Laravel Nova](#laravel-nova)
   - [App](#app)
   - [Config](#config)
@@ -15,16 +13,6 @@ This guide exists to help developers prune private repositories. By default, acc
   - [Resources](#resources)
   - [Tests](#tests)
   - [Composer](#composer)
-
-## Enlightn Pro
-
-Enlightn scans the application to provide actionable recommendations on improving its performance & security. Enlightn Pro provides additional checks and includes access to features like the Enlightn Github bot.
-
-### Composer
-
-In `composer.json`, remove the `enlightn/enlightnpro` entry in the `require` object.
-
-In `composer.json`, remove the `https://satis.laravel-enlightn.com` private repository object in the `repositories` array.
 
 ## Laravel Nova
 
