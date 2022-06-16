@@ -67,7 +67,7 @@ Development needs will vary depending on the work being done. The full list of c
 
 Here we will review the necessary configuration options for a running instance of AnimeThemes.
 
-Specify the server name for the webserver in the `APP_URL` property. Example: `http://animethemes.local`.
+Specify the server name for the webserver in the `APP_URL` property. Example: `http://animethemes.test`.
 
 Run `php artisan key:generate` to set a value for `APP_KEY`.
 
@@ -119,4 +119,4 @@ php artisan scout:import "App\Models\Wiki\Video"
 
 After installation, restart the web server to apply the configuration.
 
-If all went well, AnimeThemes should be live at `http://animethemes.local` (or whatever set the server name is set to).
+If all went well, AnimeThemes should be live at `http://animethemes.test` (or whatever set the server name is set to).
