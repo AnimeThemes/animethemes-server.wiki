@@ -25,7 +25,7 @@ For XAMPP, this file is located at
 
 <VirtualHost *:80>
     DocumentRoot "/path/to/htdocs/animethemes-server/public"
-    ServerName animethemes.local
+    ServerName animethemes.test
 </VirtualHost>
 ```
 
@@ -41,7 +41,7 @@ server {
     listen 80;
     listen [::]:80;
 
-    server_name animethemes.local;
+    server_name animethemes.test;
 
     root /var/www/animethemes-server/public;
     index index.php index.html index.htm;
