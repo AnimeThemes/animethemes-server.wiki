@@ -37,7 +37,7 @@ These properties define basic attributes of the application. They are enumerated
 
 ## Auditing
 
-Audits are the records of changes made to models. Audit logs are viewable from the admin panel for users with the Administrator role in the `NOVA_TEAM_ID` team.
+Audits are the records of changes made to models.
 
 By default, this feature is enabled through the `AUDITING_ENABLED` property. It can be disabled by setting this property to `false`.
 
@@ -76,12 +76,6 @@ We may want to make use of a Redis database for performing functions such as cac
 `REDIS_SCHEME` defines the URI used for the database connection. By default, we use the `tcp` scheme. We may optimize our connection in Linux environments if the database is running on the same machine by using [sockets](https://www.laravel-enlightn.com/docs/performance/redis-single-server-analyzer.html), in which case this property should be set to `unix` and the client property should be set to `phpredis`.
 
 **File:** `config/database.php`
-
-## Enlightn
-
-Enlightn scans the application to provide actionable recommendations on improving its performance & security. There are some analyzers that are meant to be run for specific environments. There is a `ENLIGHTN_SKIP_ENVIRONMENT_SPECIFIC` property to specify whether we should skip environment specific analyzers if the environment does not match. This is set to `false` by default.
-
-**File:** `config/enlightn.php`
 
 ## Feature Flags
 
@@ -130,8 +124,6 @@ Horizon provides a dashboard and code-driven configuration for our Redis queues.
 ## Jetstream
 
 Jetstream is an application starter kit for Laravel that provides the implementation for login, registration, email verification, two-factor authentication, session management, API via Laravel Sanctum, and optional team management features.
-
-By default, Jetstream creates a personal team for each user and allows every user to create new teams. In our application, we disable personal teams and only allow the user identified by the `TEAM_CREATOR_ID` property to create teams. We must specify this property before we can create teams.
 
 **File:** `config/jetstream.php`
 
@@ -234,16 +226,6 @@ These properties define the session store used by the application.
 `SESSION_SECURE_COOKIE`, if enabled, will only send session cookies back to the server if the browser has a HTTPS connection. This is `disabled` by default as we likely do not have this configured for a local environment.
 
 **File:** `config/session.php`
-
-## Teams
-
-These properties define the teams that grant access to various parts of the application.
-
-`HORIZON_TEAM_ID` grants access to [Horizon](#horizon).
-
-`NOVA_TEAM_ID` grants access to [Nova](#nova).
-
-`TELESCOPE_TEAM_ID` grants access to [Telescope](#telescope).
 
 **File:** `config/teams.php`
 
