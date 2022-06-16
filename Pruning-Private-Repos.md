@@ -22,8 +22,6 @@ Laravel Nova is a code-driven administration panel that allows us to manage our 
 
 Remove the `app/Nova` directory.
 
-Remove the `PersistentConfigServiceProvider.php` file in the `app/Providers` directory.
-
 Remove the `NovaServiceProvider.php` file in the `app/Providers` directory.
 
 ### Config
@@ -42,21 +40,11 @@ Remove the `resources/lang/vendor/nova` directory.
 
 Remove the `resources/views/vendor/nova` directory.
 
-### Tests
-
-Remove the `tests/Unit/Nova` directory.
-
 ### Composer
 
 In `composer.json`, remove the following entries in the `require` object:
 
-* `david-griffiths/nova-dark-theme`
-* `devpartners/auditable-log`
-* `illuminatech/nova-config`
-* `inspheric/nova-url-field`
 * `laravel/nova`
-
-In `composer.json`, remove the `joshgaber/novaunit` entry in the `require-dev` object.
 
 In `composer.json`, remove the line `@php artisan nova:publish --ansi` in the `post-update-cmd` array in the `scripts` object.
 
