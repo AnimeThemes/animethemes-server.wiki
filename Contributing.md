@@ -18,7 +18,7 @@ Unless otherwise specified, any issue that does not have an assignee can be clai
 
 Leave a comment in the issue indicating interest so that the assignee can be designated by a member. This is a requirement in Github to allow assignment of contributors outside of the organization by members. 
 
-If further discussion is needed before work can be started, please make use of the `#development` channel on the discord.
+If further discussion is needed before work can be started, please make use of the `#api` channel on the discord.
 
 ## Development Environment
 
@@ -30,15 +30,15 @@ Set this repository as upstream to the forked repository.
 
 `git remote add upstream https://github.com/AnimeThemes/animethemes-server.git`
 
-Check out release branch. At the time of writing, the release branch is named `wiki`.
+Check out release branch. At the time of writing, the release branch is named `audio`.
 
-`git checkout wiki`
+`git checkout audio`
 
-Pull upstream changes so that the local wiki branch is even with the upstream wiki branch.
+Pull upstream changes so that the local audio branch is even with the upstream audio branch.
 
-`git pull upstream wiki`
+`git pull upstream audio`
 
-Push upstream changes to the forked remote wiki branch if needed.
+Push upstream changes to the forked remote audio branch if needed.
 
 `git push`
 
@@ -68,15 +68,15 @@ Stage changes. Commit changes. Please include ticket ID's and use [Semantic Comm
 
 Fetch the upstream release branch and merge with the fork repo's release branch.
 ```
-git fetch upstream wiki
-git checkout wiki
-git merge upstream/wiki
+git fetch upstream audio
+git checkout audio
+git merge upstream/audio
 ```
 
 If there were any new commits, rebase the new feature branch.
 ```
 git checkout new-feature-branch
-git rebase wiki
+git rebase audio
 ```
 
 ## Pull Request
@@ -93,7 +93,7 @@ Create Pull Request from the new feature branch to the upstream release branch.
 
 Once the Pull Request is merged, check out the release branch and delete the feature branch locally.
 
-`git checkout wiki`
+`git checkout audio`
 
 `git branch --delete new-feature-branch`
 
@@ -103,7 +103,7 @@ Delete the remote feature branch.
 
 Pull upstream changes so that the fork release branch is even with upstream.
 
-`git pull upstream wiki`
+`git pull upstream audio`
 
 Push upstream changes to the fork's remote if needed.
 
