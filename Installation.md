@@ -21,7 +21,7 @@ This guide exists to help developers set up a local instance of AnimeThemes.
 
 * A webserver such as [Apache](https://httpd.apache.org/download.cgi) or
 [Nginx](https://www.nginx.com/resources/wiki/start/topics/tutorials/install/)
-* PHP 8.0
+* PHP 8.1
 * An RDBMS such as MySQL, PostgreSQL or SQLite
 * [composer](https://getcomposer.org/download/) for vendor dependencies
 * [Node.js and NPM](https://nodejs.org/en/download/) for compiling and publishing assets
