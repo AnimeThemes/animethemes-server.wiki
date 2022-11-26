@@ -15,15 +15,12 @@ This page exists to detail coding conventions and standards in this repository i
 - [Http](#http)
 - [Jobs](#jobs)
 - [Listeners](#listeners)
-- [Mail](#mail)
 - [Models](#models)
 - [Notifications](#notifications)
 - [Pivots](#pivots)
 - [Policies](#policies)
-- [Providers](#providers)
 - [Repositories](#repositories)
 - [Rules](#rules)
-- [Services](#services)
 - [Factories](#factories)
 - [Seeders](#seeders)
 - [Routes](#routes)
@@ -205,16 +202,6 @@ namespace App\Events\Billing\Balance;
 class BalanceCreated extends BalanceEvent implements DiscordMessageEvent
 ```
 
-Defer "matching" if there do not exist other classes requiring a different namespace.
-
-```php
-// App\Mail\InvitationMail.php
-
-// InvitationMail is the only mailable in the application at the time of writing.
-// We will leave it in the App\Mail namespace until there exists another mailable of another concern.
-namespace App\Mail;
-```
-
 ### Naming
 
 Properties, variables and functions shall use camel casing.
@@ -306,54 +293,6 @@ namespace App\Concerns\Services\Discord;
 trait HasDiscordEmbedFields
 ```
 
-Traits shall only be used in cases where multiple inheritance is needed. Otherwise, use an abstract class.
-
-```php
-// This trait is used by two classes that are required to extend disparate abstract classes.
-trait ReconcilesVideoRepositories
-```
-
-```php
-class VideoReconcileCommand extends Command
-{
-    use ReconcilesVideoRepositories;
-```
-
-```php
-class VideoSeeder extends Seeder
-{
-    use ReconcilesVideoRepositories;
-```
-
-## Console
-
-Command class names shall suffix `Command`.
-
-```php
-namespace App\Console\Commands\Billing;
-
-...
-
-class TransactionReconcileCommand extends Command
-```
-
-Commands shall be registered explicitly in the console kernel.
-
-```php
-// App\Console\Kernel.php
-
-/**
- * The Artisan commands provided by your application.
- *
- * @var string[]
- */
-protected $commands = [
-...
-    TransactionReconcileCommand::class,
-...
-];
-```
-
 ## Contracts
 
 Every interface shall be contained in the `App\Contracts` namespace.
@@ -376,7 +315,7 @@ namespace App\Enums\Models\Wiki;
 ...
 
 // Used by the Anime model
-final class AnimeSeason extends Enum implements LocalizedEnum
+final class AnimeSeason extends BaseEnum
 ```
 
 If the enum is used by multiple models, prefer excluding a prefix.
@@ -387,17 +326,7 @@ namespace App\Enums\Models\Billing;
 ...
 
 // Used by the Balance and Transaction models
-final class Service extends Enum implements LocalizedEnum
-```
-
-If an enum is used by a model attribute, implement `LocalizedEnum`.
-
-```php
-namespace App\Enums\Models\Wiki;
-
-...
-
-final class ThemeType extends Enum implements LocalizedEnum
+final class Service extends BaseEnum
 ```
 
 ## Events
@@ -407,102 +336,17 @@ Model events shall be namespaced by the model name.
 ```php
 namespace App\Events\Wiki\Anime;
 
-class AnimeCreated extends AnimeEvent implements DiscordMessageEvent, UpdateRelatedIndicesEvent
+class AnimeCreated extends WikiCreatedEvent implements UpdateRelatedIndicesEvent
 ```
 
 Model event names shall be of the format `{Model|ObservableEvent}`.
 
 ```php
 // Event class for the 'updated' observable event for the Anime model
-class AnimeUpdated extends AnimeEvent implements DiscordMessageEvent, UpdateRelatedIndicesEvent
-```
-
-Model events shall extend an abstract class that holds model references.
-
-```php
-abstract class AnimeEvent
-{
-    ...
-
-    protected Anime $anime; // The Anime instance that fired the event
-
-    ...
-
-    public function __construct(Anime $anime)
-    {
-        $this->anime = $anime;
-    }
-
-    ...
-
-    public function getAnime(): Anime
-    {
-        return $this->anime;
-    }
-}
-```
-
-```php
-// Extends the abstract class with the Anime instance that fired the event
-class AnimeDeleted extends AnimeEvent implements DiscordMessageEvent
+class AnimeUpdated extends WikiUpdatedEvent implements UpdateRelatedIndicesEvent
 ```
 
 ## Http
-
-### Api
-
-#### Condition
-
-Condition class names shall suffix `Condition`.
-
-```php
-namespace App\Http\Api\Condition;
-
-...
-
-class WhereCondition extends Condition
-```
-
-#### Filter
-
-Filter class names shall suffix `Filter`.
-
-```php
-namespace App\Http\Api\Filter\Wiki\Video;
-
-...
-
-class VideoNcFilter extends BooleanFilter
-```
-
-Filter classes shall be namespaced by the model name.
-
-```php
-namespace App\Http\Api\Filter\Wiki\Anime;
-
-...
-
-class AnimeYearFilter extends Filter
-```
-
-Filters shall be as explicit as possible in validating values.
-
-```php
-// App\Http\Api\Filter\EnumFilter.php
-
-// An enum filter shall only accept filter values that match a key in the enum class (case-insensitive)
-protected function getValidFilterValues(array $filterValues): array
-{
-    return array_values(
-        array_filter(
-            $filterValues,
-            function (string $filterValue) {
-                return $this->enumClass::hasKey(Str::upper($filterValue));
-            }
-        )
-    );
-}
-```
 
 ### Controllers
 
@@ -551,28 +395,6 @@ public function do()
 public function encoding()
 ```
 
-Avoid constructors and initializing a state for the controller unless otherwise necessary.
-
-```php
-namespace App\Http\Controllers\Sitemap;
-
-...
-
-class SitemapController extends Controller
-{
-
-    ...
-
-    // The class only contains the function to handle the action
-    public function show(): Response
-    {
-        return response()
-            ->view('sitemap.index')
-            ->header('Content-Type', 'text/xml');
-    }
-}
-```
-
 #### Api
 
 API resource controller class names shall be of the format `{Model}Controller`.
@@ -584,40 +406,6 @@ namespace App\Http\Controllers\Api\Wiki;
 
 // API controller for the Anime model
 class AnimeController extends BaseController
-```
-
-#### Document
-
-Every route that responds by rendering a static markdown file shall be contained in the `App\Http\Controllers\Document` namespace.
-
-```php
-namespace App\Http\Controllers\Document;
-
-...
-
-class CommunityController extends DocumentController
-```
-
-Document controllers shall extend `DocumentController`.
-
-```php
-namespace App\Http\Controllers\Document;
-
-...
-
-class EventController extends DocumentController
-```
-
-#### Sitemap
-
-Every route that responds with a sitemap shall be contained in the `App\Http\Controllers\Sitemap` namespace.
-
-```php
-namespace App\Http\Controllers\Sitemap;
-
-...
-
-class GuidelinesSitemapController extends Controller
 ```
 
 ### Middleware
@@ -670,30 +458,6 @@ namespace App\Http\Requests;
 class TransparencyRequest extends FormRequest
 ```
 
-Requests shall, in addition to validating form data, function as data transfer objects.
-
-```php
-namespace App\Http\Controllers;
-
-...
-
-class TransparencyController extends Controller
-{
-   ...
-
-    // The form request object passes data to the view
-    public function show(TransparencyRequest $request): View
-    {
-        return view('transparency', [
-            'balances' => $request->getBalances(),
-            'transactions' => $request->getTransactions(),
-            'filterOptions' => $request->getValidDates(),
-            'selectedDate' => $request->getSelectedDate(),
-        ]);
-    }
-}
-```
-
 ### Resources
 
 JSON resource class names shall be of the format `{Model}Resource`.
@@ -742,109 +506,9 @@ class EntryResource extends BaseResource
 
     // A sensible wrap
     // We need this property for scoping
-    public static $wrap = 'entry';
+    public static $wrap = 'animethemeentry';
 
     ...
-}
-```
-
-JSON Resource classes shall check every direct field for inclusion with a matching key in the parser's sparse fieldsets property.
-
-```php
-namespace App\Http\Resources\Wiki\Resource;
-
-...
-
-class EntryResource extends BaseResource
-{
-    ...
-
-    public function toArray($request): array
-    {
-        return [
-            ...
-            'id' => $this->when($this->isAllowedField('id'), $this->entry_id), // check if field is allowed
-            ...
-        ];
-    }
-
-    ...
-}
-```
-
-JSON Resource classes shall check every relation for inclusion with a matching key in the parser's resource inclusion property.
-
-```php
-namespace App\Http\Resources\Wiki\Resource;
-
-...
-
-class EntryResource extends BaseResource
-{
-    ...
-
-    public function toArray($request): array
-    {
-        return [
-            ...
-            'theme' => ThemeResource::make($this->whenLoaded('theme'), $this->parser), // check if relation is loaded
-            ...
-        ];
-    }
-
-    ...
-}
-```
-
-Resource classes shall define the greatest number of sensible include paths, sortable fields and filters.
-
-```php
-namespace App\Http\Resources\Wiki\Collection;
-
-...
-
-class EntryCollection extends BaseCollection
-{
-    ...
-
-    // A sensible list of allowed include paths to make endpoint meaningful
-    public static function allowedIncludePaths(): array
-    {
-        return [
-            'theme',
-            'theme.anime',
-            'videos',
-        ];
-    }
-
-    // A sensible list of allowed sort fields to make the endpoint meaningful
-    public static function allowedSortFields(): array
-    {
-        return [
-            'entry_id',
-            'created_at',
-            'updated_at',
-            'deleted_at',
-            'version',
-            'nsfw',
-            'spoiler',
-            'theme_id',
-        ];
-    }
-
-    // A sensible list of filters to make the endpoint meaningful
-    public static function filters(): array
-    {
-        return [
-            EntryNsfwFilter::class,
-            EntrySpoilerFilter::class,
-            EntryVersionFilter::class,
-            CreatedAtFilter::class,
-            UpdatedAtFilter::class,
-            DeletedAtFilter::class,
-            TrashedFilter::class,
-        ];
-    }
 }
 ```
 
@@ -895,16 +559,6 @@ namespace App\Listeners\Wiki\Video;
 class InitializeVideoTags
 ```
 
-## Mail
-
-Mail class names shall suffix `Mail`.
-
-```php
-namespace App\Mail;
-
-class InvitationMail extends Mailable
-```
-
 ## Models
 
 Models shall be namespaced by concern.
@@ -917,23 +571,6 @@ namespace App\Models\Wiki;
 class Anime extends BaseModel
 ```
 
-Models shall be auditable.
-
-```php
-namespace App\Models;
-
-...
-
-abstract class BaseModel extends Model implements Auditable, Nameable
-{
-    ...
-
-    use \OwenIt\Auditing\Auditable;
-
-    ...
-}
-```
-
 Models shall have factories for testing and development.
 
 ```php
@@ -941,7 +578,7 @@ namespace App\Models;
 
 ...
 
-abstract class BaseModel extends Model implements Auditable, Nameable
+abstract class BaseModel extends Model implements Nameable
 {
     ...
 
@@ -1255,16 +892,6 @@ class AnimePolicy
 }
 ```
 
-Policy functions shall prefer checking the user's current team permission.
-
-```php
-// Do this
-return $user->hasCurrentTeamPermission('anime:update');
-
-// Don't do this
-return $user->hasTeamPermission($team, 'anime:update');
-```
-
 Policy functions shall prefer querying for the existence of a pivot model to loading the models in the relation.
 
 ```php
@@ -1277,81 +904,6 @@ if (AnimeImage::where($anime->getKeyName(), $anime->getKey())->where($image->get
 if ($anime->images->contains($image)) {
     return false;
 }
-```
-
-Permissions shall be of the format `{model:action}`.
-
-```php
-namespace App\Policies\Wiki;
-
-...
-
-// The policy class for the Anime model
-class AnimePolicy
-{
-    ...
-
-    // The permission to update an Anime is anime:update
-    public function update(User $user): bool
-    {
-        return $user->hasCurrentTeamPermission('anime:update');
-    }
-
-    ...
-}
-```
-
-## Providers
-
-Provider class names shall suffix `Provider`.
-
-```php
-namespace App\Providers;
-
-...
-
-class PersistentConfigServiceProvider extends AbstractPersistentConfigServiceProvider
-```
-
-Prefer creating new providers to polluting `AppServiceProvider`.
-
-```php
-// Do this
-class LazyLoadingProvider extends ServiceProvider
-{
-    ...
-
-    public function boot()
-    {
-        Model::preventLazyLoading();
-
-        Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
-            $class = get_class($model);
-
-            Log::info("Attempted to lazy load [{$relation}] on model [{$class}]");
-        });
-    }
-
-    ...
-}
-
-// Don't do this
-class AppServiceProvider extends ServiceProvider
-{
-    ...
-
-    public function boot()
-    {
-        Model::preventLazyLoading();
-
-        Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
-            $class = get_class($model);
-
-            Log::info("Attempted to lazy load [{$relation}] on model [{$class}]");
-        });
-    }
-}
-
 ```
 
 ## Repositories
@@ -1386,40 +938,6 @@ namespace App\Rules\Billing;
 ...
 
 class TransparencyDateRule implements Rule
-```
-
-Rule classes shall define a sensible rule property and __toString function.
-
-```php
-namespace App\Rules\Wiki;
-
-...
-
-class ResourceSiteDomainRule implements Rule
-{
-    ...
-
-    protected string $rule = 'resource_site';
-
-    ...
-
-    public function __toString()
-    {
-        return "{$this->rule}:{$this->site}";
-    }
-}
-```
-
-## Services
-
-Services shall be instantiated through the service container where possible so that they can be mocked in testing.
-
-```php
-// Do this
-App::make(DigitalOceanBalanceRepository::class)
-
-// Don't do this
-new DigitalOceanBalanceRepository()
 ```
 
 ## Factories
@@ -1474,60 +992,11 @@ class SeriesSeeder extends Seeder
 
 ## Routes
 
-Routes shall be organized into meaningful groups where possible.
-
-```php
-// Search Routes
-Route::get('search', [SearchController::class, 'index'])->name('search.index');
-
-// Billing Resources
-Route::apiResource('balance', BalanceController::class)->only(['index', 'show']);
-Route::apiResource('transaction', TransactionController::class)->only(['index', 'show']);
-
-// Wiki Routes
-Route::apiResource('anime', AnimeController::class)->only(['index', 'show']);
-...
-```
-
-No extraneous route shall be defined or reachable.
-
-```php
-// Only register the show action. We don't need any other action for this object.
-Route::resource('image', ImageController::class)->only('show')->middleware('without_trashed:image');
-```
-
 Every route shall be named.
 
 ```php
 // Explicitly name the route if not inferred as is done with resource registration
 Route::get('/', [WelcomeController::class, 'show'])->name('welcome');
-```
-
-Prefer assigning middleware during route registration.
-
-```php
-// Do this
-Route::resource('video', VideoController::class)->only('show')->middleware(['is_video_streaming_allowed', 'without_trashed:video']);
-```
-
-```php
-
-namespace App\Http\Controllers;
-
-...
-
-class VideoController extends Controller
-{
-    ...
-
-    public function __construct()
-    {
-        // Do this
-        $this->middleware(['is_video_streaming_allowed', 'without_trashed:video'])->only('show');
-
-        // Don't do this
-        $this->middleware(['is_video_streaming_allowed', 'without_trashed:video']);
-    }
 ```
 
 ## Tests
@@ -1550,32 +1019,6 @@ namespace Tests\Feature\Jobs;
 ...
 
 class SendDiscordNotificationTest extends TestCase
-```
-
-Test classes shall only add the `RefreshDatabase` trait if any test function in the class creates an object.
-
-```php
-namespace Tests\Feature\Events;
-
-...
-
-class AnimeTest extends TestCase
-{
-    use RefreshDatabase;
-
-    ...
-
-    public function testAnimeCreatedEventDispatched()
-    {
-        Event::fake();
-
-        Anime::factory()->create(); // creates an object
-
-        Event::assertDispatched(AnimeCreated::class);
-    }
-
-    ...
-}
 ```
 
 Test classes shall only add the `WithFaker` trait if any test function in the class requires faker.
