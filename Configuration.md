@@ -8,7 +8,6 @@ Here we will configure the application for our development environment.
 
 This guide covers configurations that expose settings to the `.env` file. This guide does not provide an overview for all configuration files.
 
-- [Application](#application)
 - [Auditing](#auditing)
 - [Broadcasting](#broadcasting)
 - [Cache](#cache)
@@ -28,10 +27,6 @@ This guide covers configurations that expose settings to the `.env` file. This g
 - [Session](#session)
 - [Teams](#teams)
 - [Telescope](#telescope)
-
-## Application
-
-These properties define basic attributes of the application. They are enumerated [here](/AnimeThemes/animethemes-server/wiki/Application-Configuration).
 
 **File:** `config/app.php`
 
