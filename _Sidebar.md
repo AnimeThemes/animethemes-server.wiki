@@ -8,8 +8,6 @@
     - [Filesystems](/AnimeThemes/animethemes-server/wiki/Configuration#filesystems)
       - [S3](/AnimeThemes/animethemes-server/wiki/S3)
     - [Hashing](/AnimeThemes/animethemes-server/wiki/Configuration#hashing)
-    - [Horizon](/AnimeThemes/animethemes-server/wiki/Configuration#horizon)
-    - [Jetstream](/AnimeThemes/animethemes-server/wiki/Configuration#jetstream)
     - [Logging](/AnimeThemes/animethemes-server/wiki/Configuration#logging)
     - [Mail](/AnimeThemes/animethemes-server/wiki/Configuration#mail)
     - [Nova](/AnimeThemes/animethemes-server/wiki/Configuration#nova)
