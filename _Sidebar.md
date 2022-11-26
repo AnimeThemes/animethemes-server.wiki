@@ -4,7 +4,6 @@
     - [Server Setup](/AnimeThemes/animethemes-server/wiki/Server-Setup)
     - [Database Setup](/AnimeThemes/animethemes-server/wiki/Database-Setup)
   - [Configuration](/AnimeThemes/animethemes-server/wiki/Configuration)
-    - [Application](/AnimeThemes/animethemes-server/wiki/Application-Configuration)
     - [Auditing](/AnimeThemes/animethemes-server/wiki/Configuration#auditing)
     - [Broadcasting](/AnimeThemes/animethemes-server/wiki/Configuration#broadcasting)
     - [Cache](https://github.com/AnimeThemes/animethemes-server/wiki/Configuration#cache)
