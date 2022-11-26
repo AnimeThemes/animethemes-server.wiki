@@ -33,7 +33,7 @@ also be used to set up Apache, MySQL, and PHP.
 
 Clone the repository in the webserver's `htdocs/` or `www/` directory.
 ```bash
-git clone https://github.com/AnimeThemes/animethemes-server.git
+git clone git@github.com:AnimeThemes/animethemes-server.git
 cd animethemes-server
 ```
 
@@ -61,13 +61,9 @@ We should ensure that we have the following extensions enabled for php. This can
 
 The `.env` file will be provided with sensible default values from the example file. Features that require external services are disabled by default.
 
-Development needs will vary depending on the work being done. The full list of configuration options can be found [here](/AnimeThemes/animethemes-server/wiki/Configuration) for review.
+Development needs will vary depending on the work being done. The list of custom configuration options can be found [here](/AnimeThemes/animethemes-server/wiki/Configuration) for review.
 
 ### Required
-
-Here we will review the necessary configuration options for a running instance of AnimeThemes.
-
-Specify the server name for the webserver in the `APP_URL` property. Example: `http://animethemes.test`.
 
 Run `php artisan key:generate` to set a value for `APP_KEY`.
 
@@ -75,7 +71,7 @@ Run `php artisan key:generate` to set a value for `APP_KEY`.
 
 Here we will review the configuration options for enabling additional features.
 
-If we want to enable video streams, we need to set the `ALLOW_VIDEO_STREAMS` property to `true`. We also need S3 access from the moderation team or we need to provide our own s3 storage solution. Instructions on S3 storage setup can be found [here](/AnimeThemes/animethemes-server/wiki/S3).
+If we want to enable video streams, we need to set the `ALLOW_VIDEO_STREAMS` property to `true`. We recommend setting up a local archive for the `videos_local` disk.
 
 If we want to enable discord notifications, we need to set the `ALLOW_DISCORD_NOTIFICATIONS` property to true. We will need to configure a [Queue](/AnimeThemes/animethemes-server/wiki/Configuration#queue) to process the dispatched events through a worker. Finally, we will need to create a [Discord application](https://discord.com/developers/applications) and register it `config/services.php`.
 
@@ -83,7 +79,7 @@ If we want to enable scout, we need to configure [Elasticsearch](/AnimeThemes/an
 
 ## Installation
 
-* By default, AnimeThemes requires access to private repositories for a functional local instance. If we do not have access provided to use, we must first perform additional steps detailed [here](/AnimeThemes/animethemes-server/wiki/Pruning-Private-Repos) for our instance to be functional.
+* By default, AnimeThemes requires access to private repositories for a functional local instance. Please contact staff to be granted an `auth.json` file needed to install these dependencies.
 
 * Install vendor dependencies with `composer install` in the project root
 directory.
@@ -96,7 +92,7 @@ directory.
 * Migrate the database with `php artisan migrate`.
 
 * Import database from the `animethemes-db-dump.sql` wiki dump for the targeted release. Database dumps are hosted
-  [here](https://github.com/AnimeThemes/animethemes-db-dump/).
+  [here](https://api.animethemes.moe/dump/).
 
 * If we have configured Elasticsearch, ensure an instance is running and execute the index migrations with `php artisan elastic:migrate`.
 
