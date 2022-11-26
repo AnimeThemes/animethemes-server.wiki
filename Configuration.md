@@ -8,10 +8,6 @@ Here we will configure the application for our development environment.
 
 This guide covers configurations that expose settings to the `.env` file. This guide does not provide an overview for all configuration files.
 
-- [Broadcasting](#broadcasting)
-- [Cache](#cache)
-- [Database](#database)
-- [Enlightn](#enlightn)
 - [Feature Flags](#feature-flags)
 - [Filesystems](#filesystems)
 - [Horizon](#horizon)
