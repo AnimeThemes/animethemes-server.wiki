@@ -10,8 +10,6 @@ This guide covers configurations that expose settings to the `.env` file. This g
 
 - [Feature Flags](#feature-flags)
 - [Filesystems](#filesystems)
-- [Horizon](#horizon)
-- [Jetstream](#jetstream)
 - [Logging](#logging)
 - [Mail](#mail)
 - [Nova](#nova)
