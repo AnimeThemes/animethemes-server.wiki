@@ -34,7 +34,7 @@ Check out release branch. At the time of writing, the release branch is named `p
 
 `git checkout playlists`
 
-Pull upstream changes so that the local audio branch is even with the upstream playlists branch.
+Pull upstream changes so that the local playlists branch is even with the upstream playlists branch.
 
 `git pull upstream playlists`
 
@@ -62,7 +62,7 @@ Execute static code analysis.
 
 Evaluate code changes against [conventions & standards](/AnimeThemes/animethemes-server/wiki/Coding-Conventions-&-Standards).
 
-Stage changes. Commit changes. Please include ticket ID's and use [Semantic Commit Messages](https://gist.github.com/joshbuchea/6f47e86d2510bce28f8e7f42ae84c716).
+Stage changes. Commit changes. Please include issue ID's and use [Semantic Commit Messages](https://gist.github.com/joshbuchea/6f47e86d2510bce28f8e7f42ae84c716).
 
 ## Cleanup Before Pull Request
 
@@ -103,7 +103,7 @@ Delete the remote feature branch.
 
 Pull upstream changes so that the fork release branch is even with upstream.
 
-`git pull upstream audio`
+`git pull upstream playlists`
 
 Push upstream changes to the fork's remote if needed.
 
