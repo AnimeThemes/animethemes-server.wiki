@@ -7,6 +7,7 @@ information.
 This page exists to help developers perform additional setup for a running instance of AnimeThemes.
 
 - [Users](#users)
+- [Roles](#roles)
 
 ## Users
 
@@ -34,3 +35,15 @@ Password:
 ```
 
 This will create a User with the specified name and password.
+
+## Roles
+
+It is useful to create a user with the Admin role with permissions to all actions.
+
+```sh
+php artisan tinker
+$user = User::factory()->create();
+$user->assignRole('Admin');
+```
+
+Note: Ensure that the permissions tables has been seeded with `php artisan db:seed --class=PermissionSeeder`
