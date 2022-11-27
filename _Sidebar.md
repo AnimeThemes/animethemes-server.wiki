@@ -7,7 +7,6 @@
     - [Feature Flags](/AnimeThemes/animethemes-server/wiki/Configuration#feature-flags)
     - [Services](/AnimeThemes/animethemes-server/wiki/Configuration#services)
   - [Installation](/AnimeThemes/animethemes-server/wiki/Installation#installation)
-    - [Pruning Private Repos](/AnimeThemes/animethemes-server/wiki/Pruning-Private-Repos)
 - [Getting Started](/AnimeThemes/animethemes-server/wiki/Getting-Started)
 - [Contributing](/AnimeThemes/animethemes-server/wiki/Contributing)
   - [Coding Conventions & Standards](/AnimeThemes/animethemes-server/wiki/Coding-Conventions-&-Standards)
