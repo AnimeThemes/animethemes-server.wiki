@@ -28,17 +28,17 @@ Enable the forked repository in [StyleCI](https://styleci.io/) so that code styl
 
 Set this repository as upstream to the forked repository.
 
-`git remote add upstream https://github.com/AnimeThemes/animethemes-server.git`
+`git remote add upstream git@github.com:AnimeThemes/animethemes-server.git`
 
-Check out release branch. At the time of writing, the release branch is named `audio`.
+Check out release branch. At the time of writing, the release branch is named `playlists`.
 
-`git checkout audio`
+`git checkout playlists`
 
-Pull upstream changes so that the local audio branch is even with the upstream audio branch.
+Pull upstream changes so that the local audio branch is even with the upstream playlists branch.
 
-`git pull upstream audio`
+`git pull upstream playlists`
 
-Push upstream changes to the forked remote audio branch if needed.
+Push upstream changes to the forked remote playlists branch if needed.
 
 `git push`
 
@@ -68,15 +68,15 @@ Stage changes. Commit changes. Please include ticket ID's and use [Semantic Comm
 
 Fetch the upstream release branch and merge with the fork repo's release branch.
 ```
-git fetch upstream audio
-git checkout audio
-git merge upstream/audio
+git fetch upstream playlists
+git checkout playlists
+git merge upstream/playlists
 ```
 
 If there were any new commits, rebase the new feature branch.
 ```
 git checkout new-feature-branch
-git rebase audio
+git rebase playlists
 ```
 
 ## Pull Request
@@ -93,7 +93,7 @@ Create Pull Request from the new feature branch to the upstream release branch.
 
 Once the Pull Request is merged, check out the release branch and delete the feature branch locally.
 
-`git checkout audio`
+`git checkout playlists`
 
 `git branch --delete new-feature-branch`
 
