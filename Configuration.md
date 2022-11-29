@@ -8,8 +8,26 @@ Here we will configure the application for our development environment.
 
 This guide covers configurations that expose settings to the `.env` file. This guide does not provide an overview for all configuration files.
 
+- [API](#api)
+- [Audio](#audio)
 - [Feature Flags](#feature-flags)
 - [Services](#services)
+
+## API
+
+These properties pertain to how to interact with the AnimeThemes API.
+
+### API Domain
+
+These properties represent the base URL that the API is hosted on.
+
+#### API_URL
+
+Set this value if the API should be hosted on a subdomain such as `api.animethemes.test`. Otherwise, leave this null.
+
+#### API_PATH
+
+Set this value if the API is hosted at the top-level domain such as `animethemes.test/api`. Otherwise, leave this null.
 
 ## Feature Flags
 
