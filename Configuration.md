@@ -19,15 +19,55 @@ These properties pertain to how to interact with the AnimeThemes API.
 
 ### API Domain
 
-These properties represent the base URL that the API is hosted on.
+These properties represent the base URL that the API is served from.
 
 #### API_URL
 
-Set this value if the API should be hosted on a subdomain such as `api.animethemes.test`. Otherwise, leave this null.
+Set this value if the API should be served from a subdomain such as `api.animethemes.test`. Otherwise, leave this null.
 
 #### API_PATH
 
-Set this value if the API is hosted at the top-level domain such as `animethemes.test/api`. Otherwise, leave this null.
+Set this value if the API is served from the top-level domain such as `animethemes.test/api`. Otherwise, leave this null.
+
+## Audio
+
+These properties pertain to how audio files are stored and served.
+
+### Audio Disk
+
+These properties define the filesystem disks where audio are hosted.
+
+#### AUDIO_DEFAULT_DISK
+
+The primary filesystem that audio will be served from. This disk is also used for validation and reconciliation.
+
+#### AUDIO_DISKS
+
+The list of filesystems that host audio. AnimeThemes hosts audio in each region where servers are hosted, so we need to perform storage operations against each configured filesystem. For local environments, this can be set to the same value as the default filesystem.
+
+### Audio Domain
+
+These properties represent the base URL that audio is served from.
+
+#### AUDIO_URL
+
+Set this value if audio should be served from a subdomain such as `a.animethemes.test`. Otherwise, leave this null.
+
+#### AUDIO_PATH
+
+Set this value if audio should be served from the top-level domain such as `animethemes.test/audio`. Otherwise, leave this null.
+
+### Audio Streaming
+
+These values represent the method by which audio is streamed.
+
+#### AUDIO_STREAMING_METHOD
+
+At the time of writing, AnimeThemes supports streaming audio through php (`response`) and nginx (`nginx`). For local environments, `response` should be sufficient. Nginx streaming is suitable for staging and production environments with higher amounts of traffic.
+
+#### AUDIO_NGINX_REDIRECT
+
+The location directive that nginx uses to handle the request and serve audio.
 
 ## Feature Flags
 
