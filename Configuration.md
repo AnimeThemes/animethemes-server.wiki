@@ -14,6 +14,7 @@ This guide covers configurations that expose settings to the `.env` file. This g
 - [Feature Flags](#feature-flags)
 - [Image](#image)
 - [Services](#services)
+- [Video](#video)
 
 ## API
 
@@ -149,6 +150,8 @@ The filesystem that images will be served from.
 
 ## Services
 
+**File:** `config/services.php`
+
 These properties store credentials for third party services such as Mailgun, Postmark, AWS and more. We should review this file if configuring external services.
 
 ### MAL_BEARER_TOKEN
@@ -161,4 +164,44 @@ If, for some reason, we need to use this seeder, [this](https://gitlab.com/-/sni
 
 Bearer HTTP authentication scheme token used for hosting API calls. This is needed for the transparency page, but can be left `null` unless work is being done specifically for this page.
 
-**File:** `config/services.php`
+## Video
+
+**File:** `config/video.php`
+
+These properties pertain to how video files are stored and served.
+
+### Video Disk
+
+These properties define the filesystem disks where video are hosted.
+
+#### VIDEO_DEFAULT_DISK
+
+The primary filesystem that video will be served from. This disk is also used for validation and reconciliation.
+
+#### VIDEO_DISKS
+
+The list of filesystems that host video. AnimeThemes hosts video in each region where servers are hosted, so we need to perform storage operations against each configured filesystem. For local environments, this can be set to the same value as the default filesystem.
+
+### Video Domain
+
+These properties represent the base URL that video is served from.
+
+#### VIDEO_URL
+
+Set this value if video should be served from a subdomain such as `v.animethemes.test`. Otherwise, leave this null.
+
+#### VIDEO_PATH
+
+Set this value if video should be served from the top-level domain such as `animethemes.test/video`. Otherwise, leave this null.
+
+### Video Streaming
+
+These values represent the method by which video is streamed.
+
+#### VIDEO_STREAMING_METHOD
+
+At the time of writing, AnimeThemes supports streaming video through php (`response`) and nginx (`nginx`). For local environments, `response` should be sufficient. Nginx streaming is suitable for staging and production environments with higher amounts of traffic.
+
+#### VIDEO_NGINX_REDIRECT
+
+The location directive that nginx uses to handle the request and serve video.
