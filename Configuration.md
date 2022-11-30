@@ -12,6 +12,7 @@ This guide covers configurations that expose settings to the `.env` file. This g
 - [Audio](#audio)
 - [Dump](#dump)
 - [Feature Flags](#feature-flags)
+- [Image](#image)
 - [Services](#services)
 
 ## API
@@ -131,6 +132,20 @@ When dump downloads are allowed, requests to the dump.show route will download d
 ### ALLOW_SCRIPT_DOWNLOADING
 
 When script downloads are allowed, requests to the videoscript.show route will download scripts. If disabled, requests to the videoscript.show route will raise a 403 Forbidden response.
+
+## Image
+
+**File:** `config/image.php`
+
+These properties pertain to how images are stored.
+
+### Image Disk
+
+These properties define the filesystem disk where images are hosted.
+
+#### IMAGE_DISK
+
+The filesystem that images will be served from.
 
 ## Services
 
