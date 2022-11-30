@@ -154,11 +154,9 @@ The filesystem that images will be served from.
 
 These properties store credentials for third party services such as Mailgun, Postmark, AWS and more. We should review this file if configuring external services.
 
-### MAL_BEARER_TOKEN
+### MAL_CLIENT_ID
 
-Bearer HTTP authentication scheme token used for MAL API calls. This is used solely for seeding purposes, and the seeder will be pruned from the project on the deployment of the wiki release, so we can leave this `null`.
-
-If, for some reason, we need to use this seeder, [this](https://gitlab.com/-/snippets/2039434) script can be used to generate an access token.
+Token used to identify AnimeThemes to MyAnimeList when making requests to the MAL API. This is used for backfilling actions. Unless work is being done for these actions, this can be left `null`.
 
 ### DO_BEARER_TOKEN
 
