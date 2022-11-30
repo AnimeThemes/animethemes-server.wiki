@@ -59,7 +59,7 @@ We should ensure that we have the following extensions enabled for php. This can
 
 ## Configuration
 
-The `.env` file will be provided with sensible default values from the example file. Features that require external services are disabled by default.
+Ensure that the `.env` file has been created from the `.env.example` stub file. The `.env` file will be provided with sensible default values from the example file. Features that require external services are disabled by default.
 
 Development needs will vary depending on the work being done. The list of custom configuration options can be found [here](/AnimeThemes/animethemes-server/wiki/Configuration) for review.
 
