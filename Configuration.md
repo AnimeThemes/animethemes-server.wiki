@@ -10,6 +10,7 @@ This guide covers configurations that expose settings to the `.env` file. This g
 
 - [API](#api)
 - [Audio](#audio)
+- [Dump](#dump)
 - [Feature Flags](#feature-flags)
 - [Services](#services)
 
@@ -68,6 +69,30 @@ At the time of writing, AnimeThemes supports streaming audio through php (`respo
 #### AUDIO_NGINX_REDIRECT
 
 The location directive that nginx uses to handle the request and serve audio.
+
+## Dump
+
+These properties pertain to how dump files are stored and served.
+
+### Dump Disk
+
+These properties define the filesystem disks where dumps are hosted.
+
+#### DUMP_DISK
+
+The filesystem that dumps will be served from.
+
+### Dump Domain
+
+These properties represent the base URL that dumps are served from.
+
+#### DUMP_URL
+
+Set this value if dumps should be served from a subdomain such as `dump.animethemes.test`. Otherwise, leave this null.
+
+#### DUMP_PATH
+
+Set this value if dumps should be served from the top-level domain such as `animethemes.test/dump`. Otherwise, leave this null.
 
 ## Feature Flags
 
