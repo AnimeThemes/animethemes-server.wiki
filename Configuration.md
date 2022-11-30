@@ -16,6 +16,7 @@ This guide covers configurations that expose settings to the `.env` file. This g
 - [Services](#services)
 - [Video](#video)
 - [Web](#web)
+- [Wiki](#wiki)
 
 ## API
 
@@ -222,3 +223,31 @@ Set this value if web routes should be served from a subdomain such as `app.anim
 #### WEB_PATH
 
 Set this value if web routes should be served from the top-level domain such as `animethemes.test/app`. Otherwise, leave this null.
+
+## Wiki
+
+These properties pertain to configuration for integration with animethemes-web.
+
+### Featured Theme
+
+On the home page of the wiki client, there is a component for a featured theme. The featured theme will showcase an OP/ED picked by staff or patrons. The video for the featured theme will play muted, blurred and looped in the background of the page. To resolve the featured theme, we need to provide the desired pivot row between entry and video. To resolve the desired pivot row, these values should correspond to the primary keys of the respective models.
+
+#### WIKI_FEATURED_ENTRY
+
+The Anime Theme Entry ID for the featured theme.
+
+#### WIKI_FEATURED_VIDEO
+
+The Video ID for the featured theme.
+
+### Wiki Routes
+
+These properties pertain to routes needed for actions that are handled by animethemes-web.
+
+#### WIKI_LOGIN
+
+The address of the Login Page.
+
+#### WIKI_RESET_PASSWORD
+
+The address of the Reset Password Page.
