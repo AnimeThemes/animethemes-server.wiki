@@ -16,6 +16,8 @@ This guide covers configurations that expose settings to the `.env` file. This g
 
 ## API
 
+**File:** `config/api.php`
+
 These properties pertain to how to interact with the AnimeThemes API.
 
 ### API Domain
@@ -31,6 +33,8 @@ Set this value if the API should be served from a subdomain such as `api.animeth
 Set this value if the API is served from the top-level domain such as `animethemes.test/api`. Otherwise, leave this null.
 
 ## Audio
+
+**File:** `config/audio.php`
 
 These properties pertain to how audio files are stored and served.
 
@@ -72,6 +76,8 @@ The location directive that nginx uses to handle the request and serve audio.
 
 ## Dump
 
+**File:** `config/dump.php`
+
 These properties pertain to how dump files are stored and served.
 
 ### Dump Disk
@@ -96,13 +102,17 @@ Set this value if dumps should be served from the top-level domain such as `anim
 
 ## Feature Flags
 
+**File:** `config/flags.php`
+
 These properties are the flags that toggle application features.
 
 ### ALLOW_VIDEO_STREAMS
 
-When video streams are allowed, requests to the video.show route will stream video. If disabled, requests to the video.show route will redirect the user to the welcome page.
+When video streams are allowed, requests to the video.show route will stream video. If disabled, requests to the video.show route will raise a 403 Forbidden response.
 
-If we do not have an access token to the video repository or own testing bucket, it is recommended to leave this value `false`. If set to `true`, we need to ensure that we have configured the needed properties for the `videos` disk in the `config/filesystems.php` file.
+### ALLOW_AUDIO_STREAMS
+
+When audio streams are allowed, requests to the audio.show route will stream video. If disabled, requests to the audio.show route will raise a 403 Forbidden response.
 
 ### ALLOW_DISCORD_NOTIFICATIONS
 
@@ -114,7 +124,13 @@ We may leave this as `false` if we do not want to dispatch discord notifications
 
 When set to true, a view will be created for the viewable model in the show action of the resource controller. When set to false, a view will not be recorded. By default, this flag is set to false.
 
-**File:** `config/flags.php`
+### ALLOW_DUMP_DOWNLOADING
+
+When dump downloads are allowed, requests to the dump.show route will download dumps. If disabled, requests to the dump.show route will raise a 403 Forbidden response.
+
+### ALLOW_SCRIPT_DOWNLOADING
+
+When script downloads are allowed, requests to the videoscript.show route will download scripts. If disabled, requests to the videoscript.show route will raise a 403 Forbidden response.
 
 ## Services
 
