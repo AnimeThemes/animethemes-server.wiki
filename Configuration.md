@@ -15,6 +15,7 @@ This guide covers configurations that expose settings to the `.env` file. This g
 - [Image](#image)
 - [Services](#services)
 - [Video](#video)
+- [Web](#web)
 
 ## API
 
@@ -203,3 +204,21 @@ At the time of writing, AnimeThemes supports streaming video through php (`respo
 #### VIDEO_NGINX_REDIRECT
 
 The location directive that nginx uses to handle the request and serve video.
+
+## Web
+
+**File:** `config/web.php`
+
+These properties pertain to how to interact with web routes.
+
+### API Domain
+
+These properties represent the base URL that web routes are served from.
+
+#### WEB_URL
+
+Set this value if web routes should be served from a subdomain such as `app.animethemes.test`. Otherwise, leave this null.
+
+#### WEB_PATH
+
+Set this value if web routes should be served from the top-level domain such as `animethemes.test/app`. Otherwise, leave this null.
