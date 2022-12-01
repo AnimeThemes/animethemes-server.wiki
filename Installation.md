@@ -15,6 +15,7 @@ This guide exists to help developers set up a local instance of AnimeThemes.
   - [Required](#required)
   - [Optional](#optional)
 - [Installation](#installation)
+- [Local Storage](#local-storage)
 - [Running](#running)
 
 ## Prerequisites
@@ -111,6 +112,49 @@ php artisan scout:import "App\Models\Wiki\Series"
 php artisan scout:import "App\Models\Wiki\Song"
 php artisan scout:import "App\Models\Wiki\Studio"
 php artisan scout:import "App\Models\Wiki\Video"
+```
+
+## Local Storage
+
+We are not required to set up s3 buckets in order to interact with media. We have the option to configure local filesystems that we can stream audio/video from and download scripts/dumps from.
+
+Configure local filesystem disks in `.env`
+
+```sh
+AUDIO_DISK_DEFAULT=audios_local
+AUDIO_DISKS=audios_local
+...
+DUMP_DISK=dumps_local
+...
+IMAGE_DISK=images_local
+...
+VIDEO_DISK_DEFAULT=videos_local
+VIDEO_DISKS=videos_local
+...
+SCRIPT_DISK=scripts_local
+
+```
+
+By default, app storage directories will be used to store media. External directories can be specified as the root if media is stored elsewhere.
+
+Remark: It is recommended to include a `.gitignore` at the root directory of the filesystem so that media files are not indexed by git.
+
+```sh
+AUDIO_DISK_ROOT="E:\\animethemes-audios\\"
+...
+DUMP_DISK_ROOT="E:\\animethemes-db-dumps\\"
+...
+IMAGE_DISK_ROOT="D:\\animethemes-images\\"
+...
+VIDEO_DISK_ROOT="D:\\animethemes-videos\\"
+...
+VIDEO_DISK_ROOT="D:\\animethemes-videos\\"
+```
+
+Create symbolic links to target storage directories.
+
+```php
+php artisan storage:link
 ```
 
 ## Running
