@@ -144,11 +144,11 @@ AUDIO_DISK_ROOT="E:\\animethemes-audios\\"
 ...
 DUMP_DISK_ROOT="E:\\animethemes-db-dumps\\"
 ...
-IMAGE_DISK_ROOT="D:\\animethemes-images\\"
+IMAGE_DISK_ROOT="E:\\animethemes-images\\"
 ...
-VIDEO_DISK_ROOT="D:\\animethemes-videos\\"
+VIDEO_DISK_ROOT="E:\\animethemes-videos\\"
 ...
-VIDEO_DISK_ROOT="D:\\animethemes-videos\\"
+VIDEO_DISK_ROOT="E:\\animethemes-videos\\"
 ```
 
 Create symbolic links to target storage directories.
