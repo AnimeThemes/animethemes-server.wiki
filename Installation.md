@@ -50,6 +50,8 @@ Next, we will create the database for our development environment. Follow the co
 
 ### PHP
 
+#### Required Extensions
+
 We should ensure that we have the following extensions enabled for php. This can be verified in the `php.ini` file in our installation.
 
 `fileinfo` - Needed to detect MIME type of files during seeding.
@@ -57,6 +59,14 @@ We should ensure that we have the following extensions enabled for php. This can
 `gd` - Needed to fake image files for testing.
 
 `intl` - Needed for formatting currency fields in Nova.
+
+#### Required Configuration
+
+In order to accept video uploads, we should ensure that php will accept requests of adequate sizes. This can be verified in the `php.ini` file in our installation.
+
+Set `post_max_size` to `200M`.
+
+Set `upload_max_filesize` to `200M`.
 
 ## Configuration
 
