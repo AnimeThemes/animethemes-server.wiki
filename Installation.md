@@ -98,7 +98,7 @@ directory.
 * Install node_module dependencies with `npm install` in the project root
 directory.
 
-* Execute `npm run development` in the project root directory to build and publish assets.
+* Execute `npm run build` in the project root directory to build and publish assets.
 
 * Import database from the `animethemes-db-dump.sql` wiki dump for the targeted release. Database dumps are hosted
   [here](https://api.animethemes.moe/dump/).
