@@ -1,4 +1,4 @@
-**Note:** WIP. Please contact para in the
+**Note:** WIP. Please contact staff in the
 [Discord](https://discordapp.com/invite/m9zbVyQ) for corrections or missing
 information.
 
@@ -32,13 +32,13 @@ Set this repository as upstream to the forked repository.
 
 Check out release branch. At the time of writing, the release branch is named `playlists`.
 
-`git checkout playlists`
+`git checkout external-lists`
 
-Pull upstream changes so that the local playlists branch is even with the upstream playlists branch.
+Pull upstream changes so that the local external-lists branch is even with the upstream external-lists branch.
 
-`git pull upstream playlists`
+`git pull upstream external-lists`
 
-Push upstream changes to the forked remote playlists branch if needed.
+Push upstream changes to the forked remote external-lists branch if needed.
 
 `git push`
 
@@ -68,15 +68,15 @@ Stage changes. Commit changes. Please include issue ID's and use [Semantic Commi
 
 Fetch the upstream release branch and merge with the fork repo's release branch.
 ```
-git fetch upstream playlists
-git checkout playlists
-git merge upstream/playlists
+git fetch upstream external-lists
+git checkout external-lists
+git merge upstream/external-lists
 ```
 
 If there were any new commits, rebase the new feature branch.
 ```
 git checkout new-feature-branch
-git rebase playlists
+git rebase external-lists
 ```
 
 ## Pull Request
@@ -93,7 +93,7 @@ Create Pull Request from the new feature branch to the upstream release branch.
 
 Once the Pull Request is merged, check out the release branch and delete the feature branch locally.
 
-`git checkout playlists`
+`git checkout external-lists`
 
 `git branch --delete new-feature-branch`
 
@@ -103,7 +103,7 @@ Delete the remote feature branch.
 
 Pull upstream changes so that the fork release branch is even with upstream.
 
-`git pull upstream playlists`
+`git pull upstream external-lists`
 
 Push upstream changes to the fork's remote if needed.
 
