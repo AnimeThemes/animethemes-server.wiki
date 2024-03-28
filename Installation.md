@@ -100,7 +100,7 @@ directory.
 
 * Execute `npm run build` in the project root directory to build and publish assets.
 
-* Import database from the `animethemes-db-dump.sql` wiki dump for the targeted release. Database dumps are hosted
+* Import database from the `animethemes-db-dump-*.sql` wiki dump for the targeted release. Database dumps are hosted
   [here](https://api.animethemes.moe/dump/).
 
 * Migrate the database with `php artisan migrate`.
