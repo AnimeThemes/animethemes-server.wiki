@@ -46,4 +46,4 @@ $user = User::factory()->create();
 $user->assignRole('Admin');
 ```
 
-Note: Ensure that the permissions tables has been seeded with `php artisan db:seed --class=PermissionSeeder`
+Note: Ensure that the permissions tables has been seeded with `php artisan db:seed --class=Database\Seeders\Auth\Permission\PermissionSeeder`
