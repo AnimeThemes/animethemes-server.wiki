@@ -1,4 +1,4 @@
-**Note:** WIP. Please contact para in the
+**Note:** WIP. Please contact staff in the
 [Discord](https://discordapp.com/invite/m9zbVyQ) for corrections or missing
 information.
 
@@ -82,9 +82,9 @@ Run `php artisan key:generate` to set a value for `APP_KEY`.
 
 Here we will review the configuration options for enabling additional features.
 
-If we want to enable video streams, we need to set the `ALLOW_VIDEO_STREAMS` property to `true`. We recommend setting up a local archive for the `videos_local` disk.
+If we want to enable video streams, we need to set the `App\Features\AllowVideoStreams` value on DB to `true`. We recommend setting up a local archive for the `videos_local` disk.
 
-If we want to enable discord notifications, we need to set the `ALLOW_DISCORD_NOTIFICATIONS` property to true. We will need to configure a [Queue](/AnimeThemes/animethemes-server/wiki/Configuration#queue) to process the dispatched events through a worker. Finally, we will need to create a [Discord application](https://discord.com/developers/applications) and register it `config/services.php`.
+If we want to enable discord notifications, we need to set the allow_discord_notifications value on DB to `true`. We will need to configure a [Queue](/AnimeThemes/animethemes-server/wiki/Configuration#queue) to process the dispatched events through a worker. Finally, we will need to create a [Discord application](https://discord.com/developers/applications) and register it `config/services.php`.
 
 If we want to enable scout, we need to configure [Elasticsearch](/AnimeThemes/animethemes-server/wiki/Elasticsearch).
 
@@ -105,7 +105,7 @@ directory.
 
 * Migrate the database with `php artisan migrate`.
 
-* Seed the permissions table with `php artisan db:seed --class=PermissionSeeder`
+* Seed the database with `php artisan db:seed --class=DatabaseSeeder`
 
 * If we have configured Elasticsearch, ensure an instance is running and execute the index migrations with `php artisan elastic:migrate`.
 
@@ -113,6 +113,7 @@ directory.
 
 ```sh
 # Import Models
+php artisan scout:import "App\Models\List\Playlist"
 php artisan scout:import "App\Models\Wiki\Anime"
 php artisan scout:import "App\Models\Wiki\Anime\AnimeSynonym"
 php artisan scout:import "App\Models\Wiki\Anime\AnimeTheme"
@@ -156,7 +157,7 @@ DUMP_DISK_ROOT="E:\\animethemes-db-dumps\\"
 ...
 IMAGE_DISK_ROOT="E:\\animethemes-images\\"
 ...
-VIDEO_DISK_ROOT="E:\\animethemes-videos\\"
+SCRIPT_DISK_ROOT="E:\\animethemes-scripts\\"
 ...
 VIDEO_DISK_ROOT="E:\\animethemes-videos\\"
 ```
