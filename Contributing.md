@@ -30,7 +30,7 @@ Set this repository as upstream to the forked repository.
 
 `git remote add upstream git@github.com:AnimeThemes/animethemes-server.git`
 
-Check out release branch. At the time of writing, the release branch is named `playlists`.
+Check out release branch. At the time of writing, the release branch is named `external-lists`.
 
 `git checkout external-lists`
 
