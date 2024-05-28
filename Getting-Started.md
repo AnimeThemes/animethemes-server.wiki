@@ -22,10 +22,10 @@ User::factory()->create();
 
 This will create a User with a random name from Faker and a password of 'password'.
 
-**Nova User Command**
+**Filament User Command**
 
 ```sh
-php artisan nova:user
+php artisan filament:user
 Name:
 > 
 Email Address:
@@ -42,7 +42,8 @@ It is useful to create a user with the Admin role with permissions to all action
 
 ```sh
 php artisan tinker
-$user = User::factory()->create();
+$user = User::find(1);
+$user->update(['email_verified_at' => now()]); // If you want to access Filament
 $user->assignRole('Admin');
 ```
 
