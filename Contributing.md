@@ -30,15 +30,15 @@ Set this repository as upstream to the forked repository.
 
 `git remote add upstream git@github.com:AnimeThemes/animethemes-server.git`
 
-Check out release branch. At the time of writing, the release branch is named `external-lists`.
+Check out release branch. At the time of writing, the release branch is named `main`.
 
-`git checkout external-lists`
+`git checkout main`
 
-Pull upstream changes so that the local external-lists branch is even with the upstream external-lists branch.
+Pull upstream changes so that the local main branch is even with the upstream main branch.
 
-`git pull upstream external-lists`
+`git pull upstream main`
 
-Push upstream changes to the forked remote external-lists branch if needed.
+Push upstream changes to the forked remote main branch if needed.
 
 `git push`
 
@@ -68,15 +68,15 @@ Stage changes. Commit changes. Please include issue ID's and use [Semantic Commi
 
 Fetch the upstream release branch and merge with the fork repo's release branch.
 ```
-git fetch upstream external-lists
-git checkout external-lists
-git merge upstream/external-lists
+git fetch upstream main
+git checkout main
+git merge upstream/main
 ```
 
 If there were any new commits, rebase the new feature branch.
 ```
 git checkout new-feature-branch
-git rebase external-lists
+git rebase main
 ```
 
 ## Pull Request
@@ -93,7 +93,7 @@ Create Pull Request from the new feature branch to the upstream release branch.
 
 Once the Pull Request is merged, check out the release branch and delete the feature branch locally.
 
-`git checkout external-lists`
+`git checkout main`
 
 `git branch --delete new-feature-branch`
 
@@ -103,7 +103,7 @@ Delete the remote feature branch.
 
 Pull upstream changes so that the fork release branch is even with upstream.
 
-`git pull upstream external-lists`
+`git pull upstream main`
 
 Push upstream changes to the fork's remote if needed.
 
