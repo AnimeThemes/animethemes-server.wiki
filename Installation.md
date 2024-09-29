@@ -25,7 +25,6 @@ This guide exists to help developers set up a local instance of AnimeThemes.
 * PHP 8.2
 * An RDBMS such as MySQL, PostgreSQL or SQLite
 * [composer](https://getcomposer.org/download/) for vendor dependencies
-* [Node.js and NPM](https://nodejs.org/en/download/) for compiling and publishing assets
 
 A LAMP stack, such as [XAMPP](https://www.apachefriends.org/download.html), can
 also be used to set up Apache, MySQL, and PHP.
@@ -58,7 +57,7 @@ We should ensure that we have the following extensions enabled for php. This can
 
 `gd` - Needed to fake image files for testing.
 
-`intl` - Needed for formatting currency fields in Nova.
+`pdo_mysql` - Needed to use MySQL.
 
 #### Required Configuration
 
@@ -94,11 +93,6 @@ If we want to enable scout, we need to configure [Elasticsearch](/AnimeThemes/an
 
 * Install vendor dependencies with `composer install` in the project root
 directory.
-
-* Install node_module dependencies with `npm install` in the project root
-directory.
-
-* Execute `npm run build` in the project root directory to build and publish assets.
 
 * Import database from the `animethemes-db-dump-*.sql` wiki dump for the targeted release. Database dumps are hosted
   [here](https://api.animethemes.moe/dump/).
