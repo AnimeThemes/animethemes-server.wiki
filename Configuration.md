@@ -104,38 +104,6 @@ Set this value if dumps should be served from a subdomain such as `dump.animethe
 
 Set this value if dumps should be served from the top-level domain such as `animethemes.test/dump`. Otherwise, leave this null.
 
-## Feature Flags
-
-**File:** `config/flags.php`
-
-These properties are the flags that toggle application features.
-
-### ALLOW_VIDEO_STREAMS
-
-When video streams are allowed, requests to the video.show route will stream video. If disabled, requests to the video.show route will raise a 403 Forbidden response.
-
-### ALLOW_AUDIO_STREAMS
-
-When audio streams are allowed, requests to the audio.show route will stream video. If disabled, requests to the audio.show route will raise a 403 Forbidden response.
-
-### ALLOW_DISCORD_NOTIFICATIONS
-
-When discord notifications are allowed, event listeners shall send discord notifications to the configured discord channel through the configured bot. If discord notifications are not allowed, event listeners shall not send discord notifications.
-
-We may leave this as `false` if we do not want to dispatch discord notifications. If set to `true`, we need to ensure that we have configured the needed properties for the `discord` service in the `config/services.php` file AND the needed properties for our desired [queue worker](https://laravel.com/docs/8.x/queues#running-the-queue-worker) in `config/queue.php` to process the dispatched jobs to the configured service.
-
-### ALLOW_VIEW_RECORDING
-
-When set to true, a view will be created for the viewable model in the show action of the resource controller. When set to false, a view will not be recorded. By default, this flag is set to false.
-
-### ALLOW_DUMP_DOWNLOADING
-
-When dump downloads are allowed, requests to the dump.show route will download dumps. If disabled, requests to the dump.show route will raise a 403 Forbidden response.
-
-### ALLOW_SCRIPT_DOWNLOADING
-
-When script downloads are allowed, requests to the videoscript.show route will download scripts. If disabled, requests to the videoscript.show route will raise a 403 Forbidden response.
-
 ## Image
 
 **File:** `config/image.php`
