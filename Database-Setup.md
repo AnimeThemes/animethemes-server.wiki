@@ -14,6 +14,8 @@ Here we will create the database for our development environment. We will assume
 
 **Remark:** Version 5.7+ is required.
 
+**Remark:** Ensure that the `pdo_mysql` php extension is enabled in your `php.ini`.
+
 If we have phpMyAdmin installed, we simply visit `localhost/phpmyadmin` in our browser of choice and create the database.
 
 If we have installed mysql on our server, we simply create the database using the MySQL command-line client.
