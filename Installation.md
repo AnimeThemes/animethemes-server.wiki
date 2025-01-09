@@ -106,7 +106,11 @@ directory.
 * If we have configured Elasticsearch, import models into our indices using:
 
 ```sh
-# Import Models
+# Import Models with a seeder
+php artisan db:seed --class="Database\Seeders\Scout\ImportModelsSeeder"
+
+# or
+# Import Models manually
 php artisan scout:import "App\Models\List\Playlist"
 php artisan scout:import "App\Models\Wiki\Anime"
 php artisan scout:import "App\Models\Wiki\Anime\AnimeSynonym"
