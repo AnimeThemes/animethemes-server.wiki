@@ -88,9 +88,6 @@ If we want to enable discord notifications, we need to set the `allow_discord_no
 If we want to enable scout, we need to configure [Elasticsearch](/AnimeThemes/animethemes-server/wiki/Elasticsearch).
 
 ## Installation
-
-* By default, AnimeThemes requires access to private repositories for a functional local instance. Please contact staff to be granted an `auth.json` file needed to install these dependencies.
-
 * Install vendor dependencies with `composer install` in the project root
 directory.
 
