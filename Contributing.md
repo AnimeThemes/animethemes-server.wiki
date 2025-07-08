@@ -1,4 +1,4 @@
-**Note:** WIP. Please contact staff in the
+**Note:** WIP. Please contact an admin in the
 [Discord](https://discordapp.com/invite/m9zbVyQ) for corrections or missing
 information.
 
