@@ -58,7 +58,7 @@ Make changes in the new feature branch. Once completed, run tests.
 
 Execute static code analysis.
 
-`./vendor/bin/phpstan analyse --memory-limit=-1`
+`composer test:types`
 
 Evaluate code changes against [conventions & standards](/AnimeThemes/animethemes-server/wiki/Coding-Conventions-&-Standards).
 
