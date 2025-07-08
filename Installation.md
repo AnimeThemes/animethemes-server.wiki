@@ -91,6 +91,15 @@ If we want to enable scout, we need to configure [Elasticsearch](/AnimeThemes/an
 * Install vendor dependencies with `composer install` in the project root
 directory.
 
+### Import via CLI
+
+* Import dumps automatically, migrate the database and run seeders.
+```bash
+php artisan db:sync
+```
+
+### Import manually
+
 * Import database from the `animethemes-db-dump-*.sql` wiki dump for the targeted release. Database dumps are hosted
   [here](https://api.animethemes.moe/dump/).
 
