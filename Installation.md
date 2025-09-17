@@ -31,13 +31,14 @@ also be used to set up Apache, MySQL, and PHP.
 
 ## Setup
 
-Clone the repository in the webserver's `htdocs/` or `www/` directory.
 ```bash
+# Clone the repository
 git clone git@github.com:AnimeThemes/animethemes-server.git
 cd animethemes-server
-```
 
-Copy the contents of the `.env.example` file to a new file `.env`.
+# Copy the contents of the `.env.example` file to a new file `.env`.
+cp .env.example .env
+```
 
 ### Web Server
 
@@ -88,24 +89,15 @@ If we want to enable discord notifications, we need to set the `allow_discord_no
 If we want to enable scout, we need to configure [Elasticsearch](/AnimeThemes/animethemes-server/wiki/Elasticsearch).
 
 ## Installation
-* Install vendor dependencies with `composer install` in the project root
-directory.
-
-### Import via CLI
-
-* Import dumps automatically, migrate the database and run seeders.
 ```bash
+# Install vendor dependencies
+composer install
+
+# Import dumps automatically, migrate the database and run seeders
 php artisan db:sync
 ```
 
 ### Import manually
-
-* Import database from the `animethemes-db-dump-*.sql` wiki dump for the targeted release. Database dumps are hosted
-  [here](https://api.animethemes.moe/dump/).
-
-* Migrate the database with `php artisan migrate`.
-
-* Seed the database with `php artisan db:seed --class=DatabaseSeeder`
 
 * If we have configured Elasticsearch, ensure an instance is running and execute the index migrations with `php artisan elastic:migrate`.
 
@@ -114,19 +106,6 @@ php artisan db:sync
 ```sh
 # Import Models with a seeder
 php artisan db:seed --class="Database\Seeders\Scout\ImportModelsSeeder"
-
-# or
-# Import Models manually
-php artisan scout:import "App\Models\List\Playlist"
-php artisan scout:import "App\Models\Wiki\Anime"
-php artisan scout:import "App\Models\Wiki\Anime\AnimeSynonym"
-php artisan scout:import "App\Models\Wiki\Anime\AnimeTheme"
-php artisan scout:import "App\Models\Wiki\Anime\Theme\AnimeThemeEntry"
-php artisan scout:import "App\Models\Wiki\Artist"
-php artisan scout:import "App\Models\Wiki\Series"
-php artisan scout:import "App\Models\Wiki\Song"
-php artisan scout:import "App\Models\Wiki\Studio"
-php artisan scout:import "App\Models\Wiki\Video"
 ```
 
 ## Local Storage
