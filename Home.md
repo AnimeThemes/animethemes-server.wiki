@@ -4,10 +4,6 @@ Welcome to the animethemes-server wiki! Here you will find a set of guides that 
 
 Guides to help developers set up a local instance of AnimeThemes.
 
-## [Getting Started](/AnimeThemes/animethemes-server/wiki/Getting-Started)
-
-Guides to help developers begin navigating their local instance of AnimeThemes.
-
 ## [Contributing](/AnimeThemes/animethemes-server/wiki/Contributing)
 
 Guides to help developers begin contributing to AnimeThemes.
