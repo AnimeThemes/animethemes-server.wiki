@@ -52,10 +52,6 @@ php artisan db:sync
 
 Next, we will configure our web server [here](/AnimeThemes/animethemes-server/wiki/Server-Setup) to serve the application.
 
-### Database
-
-Next, we will create the database for our development environment. Follow the configuration guide [here](/AnimeThemes/animethemes-server/wiki/Database-Setup) to define the database connection.
-
 ### PHP
 
 #### Required Extensions
@@ -75,6 +71,32 @@ In order to accept video uploads, we should ensure that php will accept requests
 Set `post_max_size` to `200M`.
 
 Set `upload_max_filesize` to `200M`.
+
+### Database
+
+Here we will create the database for our development environment. We will assume that we have installed MySQL.
+
+**Remark:** Version 5.7+ is required.
+
+**Remark:** Ensure that the `pdo_mysql` php extension is enabled in your `php.ini`.
+
+If we have installed mysql on our server, we simply create the database using the MySQL command-line client.
+
+In our `.env` file, configure the following for our local database access:
+
+```sh
+DB_CONNECTION=mysql
+DATABASE_URL=
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=animethemes
+DB_USERNAME=root
+DB_PASSWORD=
+DB_SOCKET=
+MYSQL_ATTR_SSL_CA=null
+```
+
+Where we can adjust the database, username and password to our liking.
 
 ## Configuration
 
