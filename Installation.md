@@ -105,6 +105,20 @@ php artisan elastic:migrate
 php artisan db:seed --class="Database\Seeders\Scout\ImportModelsSeeder"
 ```
 
+## Users
+
+```sh
+# Open the terminal of tinker
+php artisan tinker
+
+# Create the user
+$user = App\Models\Auth\User::factory()->create(['name' => 'User Name', 'email' => 'example@example.com', 'password' => 'password', 'email_verified_at' => now()]);
+
+# It is useful to create a user with the Admin role with permissions to all actions
+# Assign the Admin role to the user
+$user->assignRole('Admin');
+```
+
 ## Local Storage
 
 We are not required to set up s3 buckets in order to interact with media. We have the option to configure local filesystems that we can stream audio/video from and download scripts/dumps from.
