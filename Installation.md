@@ -38,6 +38,15 @@ cd animethemes-server
 
 # Copy the contents of the `.env.example` file to a new file `.env`.
 cp .env.example .env
+
+# Install vendor dependencies
+composer install
+
+# Set a value for `APP_KEY`
+php artisan key:generate
+
+# Import dumps automatically, migrate the database and run seeders
+php artisan db:sync
 ```
 
 ### Web Server
@@ -70,13 +79,9 @@ Set `upload_max_filesize` to `200M`.
 
 ## Configuration
 
-Ensure that the `.env` file has been created from the `.env.example` stub file. The `.env` file will be provided with sensible default values from the example file. Features that require external services are disabled by default.
+Features that require external services are disabled by default.
 
 Development needs will vary depending on the work being done. The list of custom configuration options can be found [here](/AnimeThemes/animethemes-server/wiki/Configuration) for review.
-
-### Required
-
-Run `php artisan key:generate` to set a value for `APP_KEY`.
 
 ### Optional
 
@@ -86,24 +91,16 @@ If we want to enable video streams, we need to set the `App\Features\AllowVideoS
 
 If we want to enable discord notifications, we need to set the `allow_discord_notifications` value on DB to `true`. We will need to configure a [Queue](/AnimeThemes/animethemes-server/wiki/Configuration#queue) to process the dispatched events through a worker. Finally, we will need to create a [Discord application](https://discord.com/developers/applications) and register it `config/services.php`.
 
+## Elasticsearch
+
 If we want to enable scout, we need to configure [Elasticsearch](/AnimeThemes/animethemes-server/wiki/Elasticsearch).
 
-## Installation
-```bash
-# Install vendor dependencies
-composer install
-
-# Import dumps automatically, migrate the database and run seeders
-php artisan db:sync
-```
-
-### Import manually
-
-* If we have configured Elasticsearch, ensure an instance is running and execute the index migrations with `php artisan elastic:migrate`.
-
-* If we have configured Elasticsearch, import models into our indices using:
+If we have configured Elasticsearch, migrate and import models into our indices using:
 
 ```sh
+# Run the elastic migrations
+php artisan elastic:migrate
+
 # Import Models with a seeder
 php artisan db:seed --class="Database\Seeders\Scout\ImportModelsSeeder"
 ```
