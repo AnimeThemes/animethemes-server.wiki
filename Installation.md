@@ -12,9 +12,8 @@ This guide exists to help developers set up a local instance of AnimeThemes.
   - [Database](#database)
   - [PHP](#php)
 - [Configuration](#configuration)
-  - [Required](#required)
-  - [Optional](#optional)
-- [Installation](#installation)
+- [Elasticsearch](#elasticsearch)
+- [Users](#users)
 - [Local Storage](#local-storage)
 - [Running](#running)
 
@@ -79,13 +78,9 @@ Set `upload_max_filesize` to `200M`.
 
 ## Configuration
 
-Features that require external services are disabled by default.
+Features that require external services are disabled by default. Here we will review the configuration options for enabling additional features.
 
 Development needs will vary depending on the work being done. The list of custom configuration options can be found [here](/AnimeThemes/animethemes-server/wiki/Configuration) for review.
-
-### Optional
-
-Here we will review the configuration options for enabling additional features.
 
 If we want to enable video streams, we need to set the `App\Features\AllowVideoStreams` value on DB to `true`. We recommend setting up a local archive for the `videos_local` disk.
 
