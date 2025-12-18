@@ -21,12 +21,14 @@ This guide exists to help developers set up a local instance of AnimeThemes.
 
 * A webserver such as [Apache](https://httpd.apache.org/download.cgi) or
 [Nginx](https://www.nginx.com/resources/wiki/start/topics/tutorials/install/)
-* PHP 8.4
-* An RDBMS such as MySQL, PostgreSQL or SQLite
+* PHP 8.5
+* MySQL
 * [composer](https://getcomposer.org/download/) for vendor dependencies
 
 A LAMP stack, such as [XAMPP](https://www.apachefriends.org/download.html), can
 also be used to set up Apache, MySQL, and PHP.
+Alternatively, you may use [Laravel Herd](https://herd.laravel.com), which
+provides a simple local development environment with PHP and a web server.
 
 ## Setup
 
