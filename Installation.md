@@ -19,7 +19,7 @@ This guide exists to help developers set up a local instance of AnimeThemes.
 
 ## Prerequisites
 
-* A webserver such as [Apache](https://httpd.apache.org/download.cgi) or
+* [Laravel Herd](https://herd.laravel.com/) or a webserver such as [Apache](https://httpd.apache.org/download.cgi) or
 [Nginx](https://www.nginx.com/resources/wiki/start/topics/tutorials/install/)
 * PHP 8.5
 * MySQL
