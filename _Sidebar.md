@@ -2,7 +2,6 @@
 - [Installation](/AnimeThemes/animethemes-server/wiki/Installation)
   - [Setup](/AnimeThemes/animethemes-server/wiki/Installation#setup)
   - [Configuration](/AnimeThemes/animethemes-server/wiki/Configuration)
-  - [Installation](/AnimeThemes/animethemes-server/wiki/Installation#installation)
 - [Getting Started](/AnimeThemes/animethemes-server/wiki/Getting-Started)
 - [Contributing](/AnimeThemes/animethemes-server/wiki/Contributing)
   - [Coding Conventions & Standards](/AnimeThemes/animethemes-server/wiki/Coding-Conventions-&-Standards)
