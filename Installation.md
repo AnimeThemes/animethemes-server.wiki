@@ -83,22 +83,6 @@ Here we will create the database for our development environment. We will assume
 
 If we have installed mysql on our server, we simply create the database using the MySQL command-line client.
 
-In our `.env` file, configure the following for our local database access:
-
-```sh
-DB_CONNECTION=mysql
-DATABASE_URL=
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=animethemes
-DB_USERNAME=root
-DB_PASSWORD=
-DB_SOCKET=
-MYSQL_ATTR_SSL_CA=null
-```
-
-Where we can adjust the database, username and password to our liking.
-
 ## Configuration
 
 Features that require external services are disabled by default. Here we will review the configuration options for enabling additional features.
