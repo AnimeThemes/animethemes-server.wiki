@@ -53,12 +53,13 @@ php artisan db:sync
 ### Web Server
 
 Next, we will configure our web server [here](/AnimeThemes/animethemes-server/wiki/Server-Setup) to serve the application.
+If you are using a local development environment such as **Laravel Herd**, the web server and PHP runtime are already configured for you, and you can skip most of the manual web server setup steps.
 
 ### PHP
 
-#### Required Extensions
+#### Required Configuration in `php.ini`
 
-We should ensure that we have the following extensions enabled for php. This can be verified in the `php.ini` file in our installation.
+We should ensure that we have the following extensions enabled for php.
 
 `fileinfo` - Needed to detect MIME type of files during seeding.
 
@@ -66,9 +67,7 @@ We should ensure that we have the following extensions enabled for php. This can
 
 `pdo_mysql` - Needed to use MySQL.
 
-#### Required Configuration
-
-In order to accept video uploads, we should ensure that php will accept requests of adequate sizes. This can be verified in the `php.ini` file in our installation.
+In order to accept video uploads, we should ensure that php will accept requests of adequate sizes.
 
 Set `post_max_size` to `200M`.
 
