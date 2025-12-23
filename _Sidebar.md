@@ -1,5 +1,0 @@
-- [Home](/AnimeThemes/animethemes-server/wiki)
-- [Installation](/AnimeThemes/animethemes-server?tab=readme-ov-file#installation)
-- [Getting Started](/AnimeThemes/animethemes-server/wiki/Getting-Started)
-- [Contributing](/AnimeThemes/animethemes-server/wiki/Contributing)
-  - [Coding Conventions & Standards](/AnimeThemes/animethemes-server/wiki/Coding-Conventions-&-Standards)
